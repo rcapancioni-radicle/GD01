@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://src/data/enemies/roberto.tres" id="2_data"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/lunch.gd" id="18_lunch"]
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/invoices.gd" id="19_invoices"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/upselling.gd" id="74_upsell"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(24, 80)
@@ -36,8 +37,8 @@ intro_key = "BOSS_ROBERTO_INTRO"
 defeat_key = "BOSS_ROBERTO_DEFEAT"
 stamp_key = "BOSS_ROBERTO_STAMP"
 taunt_keys = Array[String](["BOSS_ROBERTO_TAUNT_1", "BOSS_ROBERTO_TAUNT_2", "BOSS_ROBERTO_TAUNT_3"])
-phase1_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Lunch"])
-phase2_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Invoices"])
+phase1_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Lunch", &"Upselling"])
+phase2_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Invoices", &"Upselling"])
 
 [node name="Body" parent="." index="0"]
 position = Vector2(0, -40)
@@ -99,3 +100,6 @@ script = ExtResource("18_lunch")
 
 [node name="Invoices" type="Node" parent="StateMachine"]
 script = ExtResource("19_invoices")
+
+[node name="Upselling" type="Node" parent="StateMachine"]
+script = ExtResource("74_upsell")

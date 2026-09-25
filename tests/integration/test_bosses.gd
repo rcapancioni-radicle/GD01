@@ -181,3 +181,26 @@ func test_finale_adds_the_final_bonus() -> void:
 	finale.change_scene_when_done = false
 	add_child_autofree(finale)
 	assert_eq(finale.compute_bonus(), GameManager.records_percent() * 100 + 2000)
+
+
+func test_delete_removes_the_nearest_platform() -> void:
+	await _load(DATACENTER)
+	await _enter_arena()
+	level.boss.state_machine.transition_to(&"Delete")
+	var cell := Vector2i(58, 10)  # rack platform near the arena entrance
+	assert_ne(level.tiles.get_cell_source_id(cell), -1)
+	await wait_seconds(Crater.WARNING + 0.2)
+	assert_eq(level.tiles.get_cell_source_id(cell), -1, "platform deleted")
+	await wait_seconds(Crater.OPEN + 0.2)
+	assert_ne(level.tiles.get_cell_source_id(cell), -1, "and restored")
+
+
+func test_upselling_modules_home_in_on_the_client() -> void:
+	await _load(EXECUTIVE)
+	await _enter_arena()
+	level.boss.state_machine.transition_to(&"Upselling")
+	await wait_physics_frames(2)
+	var modules := get_tree().get_nodes_in_group(&"boss_fx").filter(func(n: Node) -> bool: return n is BossProjectile)
+	assert_eq(modules.size(), 2)
+	for m: BossProjectile in modules:
+		assert_gt(m.homing_turn, 0.0)

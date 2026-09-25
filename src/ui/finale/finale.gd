@@ -73,6 +73,11 @@ func _ready() -> void:
 	claim.reparent(_brand)
 	var thanks := _label(tr("FINALE_THANKS"), Vector2(0, 140), Color("#9FB4C8"), 8)
 	thanks.reparent(_brand)
+	var qr := TextureRect.new()
+	qr.texture = load("res://assets/brand/qr_radicle.png")
+	qr.scale = Vector2(2, 2)
+	qr.position = Vector2(163, 156)
+	_brand.add_child(qr)
 	AudioManager.music(&"finale")
 
 

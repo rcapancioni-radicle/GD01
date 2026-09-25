@@ -12,6 +12,8 @@ var lifetime: float = 4.0
 var return_after: float = -1.0
 ## Destroyed when touching the world (walls/floor).
 var breaks_on_world: bool = true
+## Radians per second toward the client (0 = straight). Upselling modules home in.
+var homing_turn: float = 0.0
 
 var _origin: Vector2
 var _time: float = 0.0
@@ -66,9 +68,19 @@ func _physics_process(delta: float) -> void:
 		velocity = back.normalized() * velocity.length()
 	else:
 		velocity.y += fall_gravity * delta
+		if homing_turn > 0.0:
+			_steer(delta)
 	position += velocity * delta
 	if _time >= lifetime:
 		queue_free()
+
+
+func _steer(delta: float) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or player.is_dead():
+		return
+	var aim := player.global_position + Vector2(0, -24) - global_position
+	velocity = Vector2.from_angle(rotate_toward(velocity.angle(), aim.angle(), homing_turn * delta)) * velocity.length()
 
 
 func _on_body_entered(_body: Node2D) -> void:

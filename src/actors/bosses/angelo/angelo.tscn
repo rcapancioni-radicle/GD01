@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://src/data/enemies/angelo.tres" id="2_data"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/deploy.gd" id="17_deploy"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/node_modules.gd" id="18_node"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/hotfix.gd" id="19_hotfix"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/delete_platform.gd" id="73_delete"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(24, 80)
@@ -33,7 +34,7 @@ defeat_key = "BOSS_ANGELO_DEFEAT"
 stamp_key = "BOSS_ANGELO_STAMP"
 taunt_keys = Array[String](["BOSS_ANGELO_TAUNT_1", "BOSS_ANGELO_TAUNT_2", "BOSS_ANGELO_TAUNT_3"])
 phase1_attacks = Array[StringName]([&"ApiVolley", &"DropTable", &"Suction"])
-phase2_attacks = Array[StringName]([&"ApiVolley", &"DropTable", &"Suction", &"Deploy", &"NodeModules"])
+phase2_attacks = Array[StringName]([&"ApiVolley", &"DropTable", &"Suction", &"Deploy", &"NodeModules", &"Delete"])
 
 [node name="Body" parent="." index="0"]
 position = Vector2(0, -40)
@@ -83,3 +84,6 @@ script = ExtResource("18_node")
 
 [node name="Hotfix" type="Node" parent="StateMachine"]
 script = ExtResource("19_hotfix")
+
+[node name="Delete" type="Node" parent="StateMachine"]
+script = ExtResource("73_delete")

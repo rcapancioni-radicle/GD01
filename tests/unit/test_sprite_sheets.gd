@@ -39,3 +39,9 @@ func test_built_frames_use_atlas_regions() -> void:
 	var first := frames.get_frame_texture(&"walk", 0) as AtlasTexture
 	assert_eq(first.region, Rect2(64, 0, 32, 48))
 	assert_false(frames.get_animation_loop(&"attack"))
+
+
+func test_qr_code_to_the_website_is_present() -> void:
+	var qr := load("res://assets/brand/qr_radicle.png") as Texture2D
+	assert_not_null(qr)
+	assert_eq(qr.get_width(), qr.get_height(), "square")

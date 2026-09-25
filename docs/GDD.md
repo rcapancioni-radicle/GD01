@@ -324,8 +324,10 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   (scudo che para un colpo, si ricarica in 8 s).
 - **Finale:** i record risalgono le radici nel Database, Angelo consegna il software, Roberto la fattura:
   "PROGETTO CONSEGNATO… E FATTURATO!". Bonus finale: dati % ×100, icone ×1000. Logo, claim, sito, grazie.
-- **Rimandate (idee per un seguito):** `PUT`/`DELETE` e DEADLOCK di Angelo; upselling e canone annuale di Roberto;
-  Radicle Low-Code.
+- **Aggiunte nel pacchetto 2:** `DELETE` di Angelo (fase 2: sparisce la piattaforma più vicina al cliente) e
+  **upselling** di Roberto ("E CI METTIAMO ANCHE IL CRM?": due moduli +CRM/+ERP che inseguono il cliente).
+- **QR code verso radicle.it** nel finale e in classifica (`tools/gen_qr.py`, verificato con il lettore di macOS).
+- **Rimandate (idee per un seguito):** `PUT` e DEADLOCK di Angelo; canone annuale di Roberto; Radicle Low-Code.
 
 ## 4quater. Migliorie per lo stand (pacchetto 1)
 - **Kiosk:** 60 s senza toccare i comandi durante una partita → "SEI ANCORA LÌ?" a 10 s dalla fine, poi titolo

@@ -36,6 +36,11 @@ func _ready() -> void:
 	site.size = Vector2(384, 8)
 	site.position = Vector2(0, 212)
 	add_child(site)
+	var qr := TextureRect.new()
+	qr.texture = load("res://assets/brand/qr_radicle.png")
+	qr.scale = Vector2(2, 2)
+	qr.position = Vector2(318, 142)
+	add_child(qr)
 	var table := SaveManager.get_high_scores()
 	for i in table.size():
 		var row := Label.new()

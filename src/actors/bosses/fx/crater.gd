@@ -7,8 +7,11 @@ const WARNING := 0.8
 const OPEN := 2.2
 
 var tiles: TileMapLayer
-## Cells of the top floor row to drop.
+## Cells to drop (a strip of floor, or a whole platform).
 var cells: Array[Vector2i] = []
+var label_text: String = "DROP TABLE"
+## Sparks in the hole (floor craters); platforms just vanish.
+var with_sparks: bool = true
 
 var _saved: Dictionary[Vector2i, Vector2i] = {}
 var _time: float = 0.0
@@ -24,7 +27,7 @@ func _ready() -> void:
 	_warning.position = first - global_position
 	_warning.size = Vector2(cells.size() * 16, 3)
 	add_child(_warning)
-	_label("DROP TABLE", first - global_position + Vector2(cells.size() * 8 - 40, -12))
+	_label(label_text, first - global_position + Vector2(cells.size() * 8 - label_text.length() * 4, -12))
 
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +48,8 @@ func _open() -> void:
 		tiles.erase_cell(cell)
 	Juice.shake(0.3)
 	AudioManager.sfx(&"hit")
+	if not with_sparks:
+		return
 	var first := tiles.map_to_local(cells[0]) - Vector2(8, 8)
 	_sparks = Hitbox.new()
 	_sparks.collision_layer = PhysicsLayers.ENEMY_HITBOX
