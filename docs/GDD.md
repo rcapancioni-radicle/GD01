@@ -240,13 +240,13 @@ Battute (tono: il commerciale B2B di una software house, niente cliché da vendi
 - Finale: *"Benvenuto in Radicle. Da qui in poi, il problema è nostro."*
 
 #### Scheda aspetto — Roberto
-Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).
-- **Capelli:** **corti ma pieni**, grigi, attaccatura leggermente alta.
+Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `roberto_3.png` (escluse da git).
+- **Capelli:** **corti ma pieni**, grigi, testa tonda; fronte alta e **tempie stempiate** (attaccatura a M).
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
-- **Barba:** **corta ma piena**, sale e pepe, con i baffi.
+- **Barba:** **corta**, sale e pepe: grigia su mascella e mento, **baffi e pizzetto più scuri**.
 - **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
   sicuro di sé, elegante ma informale.
-- **Espressione:** sorriso sicuro e un po' sornione, perfetto per un villain "gentile" della trattativa.
+- **Espressione:** sorriso sicuro e un po' sornione, **denti in vista e occhi socchiusi dal sorriso**; pelle abbronzata.
 - **In pixel art:** silhouette nera del blazer con triangolo bianco della camicia, occhiali neri su pelle calda, barba grigia.
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 - **Tic degli occhiali** (dalla seconda foto, con gli occhiali agganciati alla camicia): li **toglie e li rimette**.

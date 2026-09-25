@@ -80,6 +80,35 @@ FEATURES = """
 ..........................
 ..........................
 """
+# Roberto: a confident grin (teeth showing), the eyes narrowed by the smile.
+FEATURES_ROBERTO = """
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+...............eeee...ee..
+..............e.......e...
+.............eooee...ee...
+............s.sss.........
+......ssS...s.......l.....
+.....sSlSs..........lL....
+.....slsSs..........Sl....
+......sSs..........ssl....
+......s...........sss.....
+.................m....m...
+..................oooo....
+..................mmmm....
+..........................
+..........................
+..........................
+..........................
+..........................
+"""
 # The nose tip sticks out of the head box: drawn separately at x 24-25.
 NOSE = [(24, 12, ("skin", 2)), (24, 13, ("skin", 2)), (25, 13, ("skin", 1)), (24, 14, ("skin", 1)),
         (25, 14, ("skin", 2)), (24, 15, ("skin", 1)), (25, 15, ("skin", 0)), (24, 16, ("skin", 0))]
@@ -93,15 +122,21 @@ GLASSES = """
 """
 
 
-def hair_round(x, y):
-    """Short full hair following the skull, the hairline slightly high."""
+def hair_roberto(x, y):
+    """Short full grey hair on a round skull, the temples receding (M-shaped hairline)."""
     px, py = x + 0.5, y + 0.5
     inside = ((px - 12.5) / 12.3) ** 2 + ((py - 11.0) / 11.8) ** 2 <= 1.0
     if not inside:
         return False
-    front = py < 5.0 + max(0.0, (13.0 - px)) * 0.35      # forehead line
-    back = (px < 8.5 and py < 13.0) or (px < 5.0 and py < 17.0)   # back of the head, the ear stays visible
-    temple = 8.5 <= px < 11.0 and py < 12.5                # sideburn above the ear
+    if px < 12.0:
+        line = 5.5
+    elif px < 16.0:
+        line = 4.0
+    else:
+        line = 4.0 - (px - 16.0) * 0.9       # the temple recedes toward the front
+    front = py < line
+    back = (px < 8.5 and py < 13.0) or (px < 5.0 and py < 17.0)
+    temple = 8.5 <= px < 10.5 and py < 11.5
     return front or back or temple
 
 
@@ -117,21 +152,25 @@ def hair_receding(x, y):
     return top or back or temple
 
 
-def beard_full(x, y):
-    """Short full beard: jaw, chin, cheeks below the cheekbones and the moustache."""
+def beard_roberto(x, y):
+    """Short salt-and-pepper beard: darker moustache and goatee, grey jaw and chin,
+    sparse on the cheeks. Returns the tone ("dark", "grey", "sparse") or None."""
     px, py = x + 0.5, y + 0.5
-    if not head_mask(x, y):
-        return False
-    if py < 13.0:
-        return False
-    if px < 9.5 and py < 20.0:          # the ear and the neck stay clear
-        return False
-    if 9.0 <= px < 11.0 and py < 14.5:
-        return False
-    cheek = py > 17.0 or (py > 14.5 and px < 12.0)
-    moustache = 16.5 <= px <= 23.5 and 17.0 <= py <= 18.5
-    mouth = 17.5 <= px <= 22.5 and 19.0 <= py <= 20.0
-    return (cheek or moustache) and not mouth
+    if not head_mask(x, y) or py < 14.5:
+        return None
+    if px < 9.5 and py < 20.0:
+        return None
+    if 17.0 <= px <= 23.0 and 18.0 <= py <= 20.0:       # the smile stays clear
+        return None
+    if 16.0 <= px <= 23.5 and 16.5 <= py < 18.0:
+        return "dark"                                   # moustache
+    if 17.0 <= px <= 22.5 and 20.0 < py <= 25.0:
+        return "dark"                                   # goatee
+    if py > 19.5:
+        return "grey"
+    if py > 17.5 and px < 16.5:
+        return "sparse" if noise(x, y, 2) == 0 else "grey"
+    return None
 
 
 def draw_head(cv, x0, y0, spec, glasses):
@@ -142,24 +181,32 @@ def draw_head(cv, x0, y0, spec, glasses):
                 cv.put(x0 + x, y0 + y, ("skin", shade(nx, ny)))
     for x, y, v in NOSE:
         cv.put(x0 + x, y0 + y, v)
-    cv.stamp(FEATURES, x0, y0)
+    features = spec.get("features", FEATURES)
+    cv.stamp(features, x0, y0)
     beard = spec.get("beard")
     if beard:
         for y in range(26):
             for x in range(26):
-                if beard(x, y):
-                    nx, ny = head_normal(x, y)
-                    lvl = shade(nx, ny, top=2)
-                    # Salt and pepper: a fixed scatter of lighter hairs.
-                    r = noise(x, y, 7)
-                    if r == 0:
-                        lvl = min(3, lvl + 1)
-                    elif r == 1:
-                        lvl = max(0, lvl - 1)
-                    cv.put(x0 + x, y0 + y, ("beard", lvl))
-        # The lips show through the moustache.
-        for x in range(18, 23):
-            cv.put(x0 + x, y0 + 19, ("lips", 0))
+                tone = beard(x, y)
+                if not tone:
+                    continue
+                nx, ny = head_normal(x, y)
+                lvl = shade(nx, ny, top=2)
+                r = noise(x, y, 7)
+                if tone == "dark":
+                    lvl = 0 if r < 4 else 1
+                elif tone == "sparse":
+                    lvl = 3
+                elif tone == "grey":
+                    lvl = min(3, lvl + 1) if r != 1 else lvl
+                elif r == 0:                     # salt and pepper
+                    lvl = min(3, lvl + 1)
+                elif r == 1:
+                    lvl = max(0, lvl - 1)
+                cv.put(x0 + x, y0 + y, ("beard", lvl))
+        # The mouth is drawn over the beard.
+        cv.stamp("\n".join(row if 16 <= i <= 21 else "." * 26
+                           for i, row in enumerate(features.strip("\n").split("\n"))), x0, y0)
     hair = spec["hair"]
     for y in range(-2, 26):
         for x in range(-1, 27):
@@ -367,11 +414,12 @@ BOSSES = {
                      accent=ramp("#7E170F", "#AF2318"), paper=ramp("#AF2318", "#F2F4F6", "#3A4250"),
                      gold=ramp("#8A8A90", "#C8C8D0"), glass=ramp("#0C0C10", "#C4DCEE"))),
     "roberto": dict(
-        out="assets/sprites/bosses/roberto.png", hair=hair_round, beard=beard_full, torso=ROBERTO_TORSO,
+        out="assets/sprites/bosses/roberto.png", hair=hair_roberto, beard=beard_roberto,
+        features=FEATURES_ROBERTO, torso=ROBERTO_TORSO,
         torso_rows=32, glasses="hooked",
-        palette=dict(skin=ramp("#8A5036", "#C08058", "#E0A47C", "#F2C8A0"), feature=["#241410"],
-                     eye=["#F4F4F0"], lips=["#A0564A"], hair=ramp("#4A4A4E", "#7C7C82", "#A4A4AA", "#C8C8CE"),
-                     beard=ramp("#3E3E42", "#6A6A70", "#9A9AA0", "#C0C0C6"),
+        palette=dict(skin=ramp("#7E4428", "#B06C44", "#D2926A", "#E8B48C"), feature=["#241410"],
+                     eye=["#F4F4F0"], lips=["#8A4034"], hair=ramp("#4E4E52", "#7E7E84", "#A8A8AE", "#D0D0D6"),
+                     beard=ramp("#3A342E", "#5E5650", "#9A9A9C", "#C8C8CA"),
                      coat=ramp("#060608", "#141418", "#26262C", "#3A3A42"), shirt=ramp("#B4BECC", "#F0F2F4", "#FFFFFF"),
                      pants=ramp("#0A0A0C", "#18181C", "#2A2A30"), shoes=ramp("#060608", "#1E1E22", "#4A4A52"),
                      glass=ramp("#000000", "#C4DCEE"))),
