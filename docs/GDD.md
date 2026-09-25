@@ -6,26 +6,39 @@
 ## 1. Visione
 
 Action-platform 2D a scorrimento in stile coin-op Capcom di fine anni '80 (gameplay e struttura di
-_Black Tiger_), ambientato nel **mondo aziendale** e realizzato per **Radicle**.
+_Black Tiger_), ambientato nel **mondo aziendale e IT**. È un **gioco promozionale di Radicle**, la software
+house che sviluppa **gestionali** (ERP, CRM, database, backup…), pensato per un **pubblico esterno**:
+clienti, prospect, visitatori di fiere ed eventi.
 
-- **Tono:** epico e serio "recitato dritto", come il cavaliere di Black Tiger. Il gioco deve essere
-  **divertente ma non comico**: niente gag slapstick, l'ironia nasce dal riconoscersi nelle situazioni aziendali.
-- **Pubblico:** adulti che lavorano in azienda e devono ritrovarsi nelle dinamiche (riunioni, email, deadline, budget).
-- **Scopo:** intrattenere e **promuovere Radicle** (il gioco è anche uno strumento di comunicazione del brand).
-- **Nemici:** sono **manager**. I boss sono **Roberto e Angelo**, i soci di Radicle, che si prestano volentieri
-  a prendersi in giro. È una presa in giro affettuosa, mai offensiva.
-- **Nessuno muore:** i nemici sconfitti non vengono uccisi ma "messi fuori dalla riunione"
-  (spariscono in un turbine di fogli/post-it). I boss alla fine "firmano" o si convincono.
+- **Tono:** epico e serio "recitato dritto", come il cavaliere di Black Tiger. **Divertente ma non comico**:
+  l'ironia nasce dal riconoscersi nelle situazioni aziendali (Excel condivisi, reply-all, riunioni infinite).
+- **Protagonista:** un **cliente** che vuole acquistare un software gestionale.
+- **Nemici:** **manager** che ostacolano il progetto.
+- **Villain:** **Roberto e Angelo**, i soci di Radicle, da sconfiggere **separatamente**. Sono villain
+  "da arcade": gli ultimi e più duri guardiani del miglior software. È una presa in giro affettuosa e mai offensiva.
+- **Personaggi di supporto:** icone della Silicon Valley (vedi §4.3), bloccate in riunione e da liberare.
+- **Nessuno muore:** i nemici sconfitti "escono dalla riunione" in un turbine di fogli e post-it.
+  Roberto e Angelo, battuti, stringono la mano al cliente.
+
+### Premessa narrativa (proposta)
+L'azienda del protagonista affoga nel caos: Excel condivisi, dati persi, email infinite, backup mai fatti.
+Il cliente ha deciso: vuole **il gestionale Radicle**. Prima però deve farsi strada tra i manager della sua
+azienda, che resistono al cambiamento ("abbiamo sempre fatto così"), poi arrivare in Radicle e **superare la prova
+dei due soci**:
+- **Angelo** mette alla prova il cliente sul piano tecnico e di prodotto;
+- **Roberto** lo sfida nella trattativa finale.
+
+Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il messaggio promozionale e il sito di Radicle.
 
 ## 2. Decisioni prese
 
 | # | Tema | Decisione |
 |---|------|-----------|
-| 1 | Genere | Action-platform con negozio tra i livelli e nel livello (come Black Tiger) |
+| 1 | Genere | Action-platform con negozio nel livello e tra i livelli (come Black Tiger) |
 | 2 | Scorrimento | Principalmente orizzontale, con scale, ascensori e brevi tratti verticali |
 | 3 | Attacco | Melee (colpo di ventiquattrore) + a distanza (biglietti da visita lanciati) |
 | 4 | Difficoltà | Barra **Energia** con pochi HP, invulnerabilità temporanea dopo il colpo |
-| 5 | Scope M1 | **Vertical slice**: 1 livello completo, 3 tipi di nemici, 1 boss |
+| 5 | Scope | **Vertical slice**: 1 livello in 2 zone, 3 tipi di manager, **2 boss** (Angelo, Roberto) |
 | 6 | Multiplayer | No |
 | 7 | Insert Coin / Continue | Sì, stilistico (continue infiniti, punteggio azzerato) |
 | 9 | Asset | Placeholder procedurali ImageMagick, poi arte definitiva con brand Radicle |
@@ -36,82 +49,112 @@ _Black Tiger_), ambientato nel **mondo aziendale** e realizzato per **Radicle**.
 | 14 | Input | Tastiera + gamepad da subito |
 | 15 | Target | macOS; preset di export Windows/Linux predisposti |
 | 16 | Salvataggi | High score table locale, impostazioni, livello raggiunto |
-| 17 | Lingua | **Italiano in gioco con gergo corporate in inglese** ("call", "deadline", "KPI"), predisposto per traduzione; **codice e commenti in inglese**, documentazione in italiano |
+| 17 | Lingua | **Italiano in gioco con gergo IT/corporate in inglese**, predisposto per traduzione; **codice e commenti in inglese**, documentazione in italiano |
 | 18 | Test | Test automatici headless (GUT) sulle logiche core |
 | 19 | Git | Commit locali a ogni milestone, nessun push senza richiesta |
 | 20 | Workflow | Prima piano/architettura, poi scheletro giocabile |
 | 21 | Doc | `CLAUDE.md` + questo GDD nel repo |
 | 22 | Tono | Epico dritto, divertente ma non comico |
-| 23 | Nemici | Manager (archetipi) + **Roberto e Angelo** come boss |
-| 24 | Brand | **Radicle**; testi e nomi personalizzabili da file dati |
-| 25 | Protagonista | Due skin selezionabili (uomo/donna), stesso gameplay |
-| 26 | Sessione | Partite da 5–10 minuti, classifica locale (classifica online fuori scope per ora) |
+| 23 | Nemici | Archetipi di manager |
+| 24 | Brand | **Radicle**, software house di gestionali; testi e nomi personalizzabili da file dati |
+| 25 | Protagonista | **Il cliente**, con due skin selezionabili (uomo/donna) e stesso gameplay |
+| 26 | Sessione | Partite da 5–10 minuti, classifica locale; ideale per stand ed eventi |
+| 27 | Pubblico | **Esterno** (gioco promozionale) |
+| 28 | Villain | **Roberto e Angelo**, due boss separati |
+| 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3) |
 
 ## 3. Core gameplay
 
-### Protagonista
-Da definire (vedi §10): proposta di default **"il/la Consulente Radicle"**, in abito scuro, postura
-eroica, ventiquattrore in pugno.
+### Protagonista: il cliente
+In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager deciso a digitalizzare la sua azienda.
 - **Movimento:** cammina, salta (altezza variabile), si accovaccia, sale e scende le scale.
 - **Attacco primario:** colpo di ventiquattrore (hitbox corta, danno alto).
-- **Attacco secondario:** biglietti da visita Radicle lanciati insieme al colpo, munizioni infinite, danno basso.
-- **Energia:** 5 HP iniziali (aumentabili con l'abito migliore). Colpito → knockback + ~1 s di invulnerabilità.
+- **Attacco secondario:** biglietti da visita lanciati insieme al colpo, munizioni infinite, danno basso.
+- **Energia:** 5 HP iniziali. Colpito → knockback + ~1 s di invulnerabilità.
 - **Game over:** Energia a zero, caduta nel vuoto, **deadline scaduta**.
 
-### Trasposizione di Black Tiger
+### Oggetti e power-up (gergo IT e gestionali)
 
-| Black Tiger | GD01 |
-|---|---|
-| Vitality | **Energia**; la pozione diventa un **espresso** |
-| Monete (Zenny) | **Budget** |
-| Chiavi e forzieri | **Badge di accesso** e armadi/casseforti chiusi |
-| Saggi pietrificati | **Colleghi bloccati** in un loop di riunioni: liberati danno consigli, budget o oggetti |
-| Mercante | **Ufficio acquisti / distributore automatico**: abito (armatura), laptop (arma), caffè |
-| Timer | **La deadline** |
-| Dungeon | **La sede aziendale**, piano dopo piano |
-| Game Over | "INSERT COIN / CONTINUE?" |
+| Black Tiger | GD01 | Effetto |
+|---|---|---|
+| Monete (Zenny) | **Budget** | Valuta per il negozio |
+| Pozione | **Patch** (o espresso) | Recupera Energia |
+| Vita extra | **Backup** | Vita extra: morendo si riparte dall'ultimo backup |
+| Armatura | **Firewall** | +HP max e riduzione del danno |
+| Arma migliore | **Moduli: ERP, CRM…** | ERP = più danno, CRM = biglietti che inseguono il nemico, ecc. |
+| Chiavi | **Credenziali / badge** | Aprono armadi e server rack chiusi |
+| Timer | **La deadline** | Tempo del livello; "Proroga" = tempo extra |
+| Mercante | **Area break / Radicle Store** | Negozio a metà e a fine livello |
+| Saggi pietrificati | **Icone della Silicon Valley bloccate in riunione** | Liberate, danno budget, un oggetto o un consiglio |
 
 ### Promozione di Radicle (integrata nel gameplay, non invasiva)
-- **Attract mode** stile coin-op: logo Radicle, demo automatica, claim e high score in loop (adatto a stand e eventi).
-- **Power-up e oggetti del negozio** con i nomi di servizi/prodotti Radicle.
-- **Colleghi liberati:** frasi brevi che raccontano come lavora Radicle (valori, metodo, servizi).
-- **Biglietti da visita** Radicle come arma secondaria; logo sulla ventiquattrore.
-- **Fine livello:** "PROGETTO CONSEGNATO" con tally del punteggio e messaggio Radicle.
+- **Attract mode** stile coin-op: logo Radicle, demo automatica, claim e high score in loop (per stand ed eventi).
+- **Negozio = catalogo Radicle:** i potenziamenti sono i moduli e i servizi reali di Radicle (nomi da fornire).
+- **Messaggio di fondo:** il caos (Excel, carta, dati persi) è il vero nemico, e il gestionale Radicle ne è la soluzione.
+- **Biglietti da visita** Radicle come arma secondaria.
+- **Finale:** contratto firmato, "PROGETTO CONSEGNATO", tally del punteggio, claim e sito di Radicle.
 - Tutti i testi vivono in un file dati (`src/data/`) per poterli rivedere senza toccare il codice.
 
-## 4. Nemici (vertical slice)
+## 4. Personaggi
 
-Archetipi di manager riconoscibili, trattati con serietà (sono avversari, non macchiette).
+### 4.1 Manager (nemici comuni)
+Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 
 | Nemico | Ruolo | Comportamento (FSM) |
 |--------|-------|---------------------|
 | **Il Micromanager** | Melee a terra | Patrol → Chase quando vede il player → "Hai un minuto?" (presa che rallenta) → Hurt → Out |
 | **Il Manager in Call** | Volante | Finestra di videochiamata fluttuante: Idle → Swoop sinusoidale verso il player → Return |
-| **Il Reply-All** | Distanza | Idle → Aim → lancia email/buste in ventaglio → Cooldown; si allontana se il player è vicino |
-| **Boss: Roberto & Angelo** | Fine livello | Scontro a coppia nella sala del CdA, a fasi, con mosse "firma" dei due soci (vedi §10) |
+| **Il Custode dell'Excel** | Distanza | Idle → Aim → lancia fogli Excel/email in ventaglio → Cooldown; si allontana se il player è vicino |
 
-Tutti i nemici condividono componenti (Health, Hitbox, Hurtbox, DropTable) e sono configurati via Resource `.tres`.
+### 4.2 Villain: Angelo e Roberto
+- **Angelo** (boss di metà livello, zona Radicle): prova tecnica o di prodotto. Proposta di moveset:
+  "tempesta di acronimi" (blocchi ERP/CRM/DB/SQL che piovono), migrazione dati (piattaforme che si spostano),
+  fase 2 sotto il 50% degli HP.
+- **Roberto** (boss finale, sala riunioni Radicle): la trattativa. Proposta di moveset: preventivi lanciati
+  come proiettili, "clausole" (barriere da rompere), sconto finale (fase disperata veloce).
+- I moveset definitivi dipendono da ruoli, tratti fisici e frasi tipiche reali (vedi §10).
 
-## 5. Livello 1 (vertical slice) — "Head Office"
+### 4.3 Icone della Silicon Valley (NPC da liberare)
+Sono bloccate in una riunione infinita; liberate, danno un consiglio o un oggetto.
+Poiché il gioco è **promozionale e pubblico**, le icone sono rese come **omaggi riconoscibili ma non nominati**:
+- nessun nome reale o storpiato, nessun ritratto fedele, nessun logo di altre aziende;
+- nessuna frase che faccia pensare a un endorsement di Radicle.
+
+Proposte di archetipo:
+- **Il Visionario** (dolcevita nero, jeans, occhiali tondi);
+- **Il Fondatore in felpa** (felpa con cappuccio, sandali);
+- **Il Pioniere del PC** (maglione, occhiali grandi anni '80);
+- **Il Garage Founder** (camicia, due amici in un garage);
+- **Il Visionario dei razzi** (giacca di pelle).
+
+Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'immagine e di marchio.
+
+## 5. Livello 1 (vertical slice) — "Il Progetto"
+
+**Zona A — L'azienda del cliente** (il caos da cui fuggire)
 1. **Lobby**: tornelli, primi Micromanager, primo badge per aprire un armadio.
-2. **Open space**: scrivanie come piattaforme, Manager in Call, primo collega bloccato in riunione.
-3. **Area break / distributore** a metà livello (negozio + checkpoint).
-4. **Archivio e sala server**: scale, ascensori, Reply-All, percorso alternativo con budget extra.
-5. **Sala del CdA** (boss Roberto & Angelo) → tally "PROGETTO CONSEGNATO" → negozio di fine livello.
+2. **Open space**: scrivanie come piattaforme, Manager in Call, prima icona della Silicon Valley bloccata in riunione.
+3. **Archivio cartaceo**: pile di faldoni, scale, Custodi dell'Excel, percorso alternativo con budget extra.
 
-Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno di grattacieli, vetrate/uffici, primo piano.
+**Zona B — Radicle** (la meta)
+4. **Radicle Store / area break**: negozio e checkpoint.
+5. **Sala server**: rack come piattaforme, ascensori → **boss Angelo**.
+6. **Sala riunioni** → **boss Roberto** → contratto firmato, "PROGETTO CONSEGNATO", tally e finale promozionale.
+
+Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno, vetrate e uffici, primo piano.
+Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei colori Radicle.
 
 ## 6. Game feel ("juice")
 - **Hitstop:** 40–80 ms di freeze all'impatto (più lungo sui colpi forti e sui boss).
 - **Screen shake:** a trauma (decadimento quadratico), su colpi subiti e sulle mosse dei boss.
-- **Particelle:** fogli e post-it all'impatto, polvere su salto e atterraggio, budget che schizza.
-- **Luci 2D:** neon a strisce e monitor con `PointLight2D`, `CanvasModulate` notturno.
+- **Particelle:** fogli, post-it e celle Excel all'impatto; polvere su salto e atterraggio; budget che schizza.
+- **Luci 2D:** neon, monitor e LED dei server con `PointLight2D`, `CanvasModulate` notturno.
 - **Flash bianco** del nemico colpito (shader), popup dei punti.
 
 ## 7. Direzione artistica & pipeline asset
 - Pixel art a 384×224, tile 16×16, sprite del protagonista ~32×48.
-- Palette: uffici notturni blu/grigio freddo, neon bianchi e ciano, **accenti nei colori Radicle**, rosso per pericolo e danno.
-- **Roberto e Angelo** in pixel art riconoscibile (tratti distintivi da fornire, vedi §10).
+- Palette: zona A grigio/beige da ufficio con luce al neon; zona B pulita, con gli **accenti dei colori Radicle**; rosso per pericolo e danno.
+- **Roberto e Angelo** in pixel art riconoscibile (tratti da fornire, vedi §10).
 - Asset placeholder generati da script in `tools/` (ImageMagick) → output in `assets/`.
 - **Contratto di sostituzione:** dimensioni dei frame, numero di frame e nomi delle animazioni fissati in un file dati;
   l'arte definitiva sostituisce solo i PNG.
@@ -119,7 +162,7 @@ Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno di grattac
 ## 8. Architettura (sintesi)
 Dettagli in [../CLAUDE.md](../CLAUDE.md).
 
-- **Autoload:** `EventBus`, `GameManager` (punti, budget, vite, stato partita), `SaveManager` (JSON in `user://`),
+- **Autoload:** `EventBus`, `GameManager` (punti, budget, vite/backup, stato partita), `SaveManager` (JSON in `user://`),
   `AudioManager` (bus Music/SFX), `SceneLoader` (transizioni con fade).
 - **Componenti riutilizzabili:** `StateMachine`/`State`, `HealthComponent`, `Hitbox`/`Hurtbox`, `DropTable`, `CameraShake`, `HitStop`.
 - **Dati separati dalla logica:** Resource `.tres` per nemici, armi, oggetti del negozio, livelli; testi e brand in file dati.
@@ -131,14 +174,14 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M0 – Scaffolding** | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
 | **M1 – Player core** | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
 | **M2 – Nemici & juice** | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
-| **M3 – Livello** | TileMapLayer, parallasse, spawner, armadi/badge, budget, colleghi, deadline, checkpoint, luci | Level design, tilemap |
+| **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
-| **M5 – Boss & rifinitura** | Roberto & Angelo multi-fase, fine livello, bilanciamento, preset export | Boss FSM, export |
+| **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
-1. **Radicle:** di cosa si occupa (settore, servizi/prodotti, clienti tipo), claim, valori, colori e logo (file)?
-2. **Pubblico:** il gioco è per uso interno, per i clienti o per eventi e fiere?
-3. **Roberto & Angelo:** tratti fisici (barba, occhiali, capelli, abbigliamento), tic, frasi tipiche e mosse "firma" per il boss.
-   Scontro a coppia o due boss separati (Angelo a metà livello, Roberto alla fine)?
-4. **Protagonista:** va bene il/la "Consulente Radicle"? Chi è rispetto ai manager (un dipendente, un cliente)?
-5. **Altri colleghi reali** come nemici o NPC? (default: no, solo archetipi, più Roberto e Angelo)
+1. **Angelo e Roberto:** chi dei due è più tecnico e chi più commerciale (per assegnare prova tecnica e trattativa)?
+   Servono anche i tratti fisici (barba, occhiali, capelli, abbigliamento), i tic e le frasi tipiche.
+2. **Brand:** logo (file), colori, claim, sito, **nomi reali dei prodotti e moduli** Radicle da usare nel negozio.
+3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3), o verificarlo con un legale
+   se si vogliono nomi o volti reali.
+4. **Premessa narrativa** (§1): va bene?
