@@ -14,12 +14,12 @@ const DEADLINE_TICK_FROM := 10
 ## Look of each theme: ambient light (CanvasModulate), backdrop layer, music.
 const THEME_LOOK := {
 	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &"", "music": &"zone_a"},
-	&"lobby": {"ambient": Color(0.66, 0.7, 0.84), "backdrop": &"WindowsOffice", "music": &"zone_a"},
-	&"office": {"ambient": Color(0.58, 0.62, 0.78), "backdrop": &"WindowsOffice", "music": &"zone_a"},
-	&"archive": {"ambient": Color(0.4, 0.4, 0.47), "backdrop": &"WallArchive", "music": &"zone_a"},
-	&"radicle": {"ambient": Color(0.52, 0.52, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
-	&"datacenter": {"ambient": Color(0.4, 0.5, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
-	&"sales": {"ambient": Color(0.8, 0.68, 0.6), "backdrop": &"WindowsOffice", "music": &"radicle"},
+	&"lobby": {"ambient": Color(0.92, 0.94, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
+	&"office": {"ambient": Color(0.86, 0.9, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
+	&"archive": {"ambient": Color(0.74, 0.74, 0.8), "backdrop": &"WallArchive", "music": &"zone_a"},
+	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
+	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
+	&"sales": {"ambient": Color(1.0, 0.94, 0.86), "backdrop": &"WindowsOffice", "music": &"radicle"},
 }
 ## What the elevator does: level 1 shows the tally then the boss choice, the
 ## hub goes straight to the choice, a partner's floor returns (hub or finale).

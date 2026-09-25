@@ -381,9 +381,9 @@ magick -size 16x16 xc:none -fill "#7A5A3A" -draw "rectangle 0,0 15,3" \
   -fill "#946E48" -draw "rectangle 0,0 15,0" "PNG32:$TMP/t2.png"; t+=("$TMP/t2.png")                              # platform_a (desk)
 magick -size 16x16 xc:none -fill "#B0B4BA" -draw "rectangle 2,0 3,15" -draw "rectangle 12,0 13,15" \
   -draw "rectangle 4,3 11,3" -draw "rectangle 4,11 11,11" "PNG32:$TMP/t3.png"; t+=("$TMP/t3.png")                # ladder
-magick -size 16x16 xc:"#1C2230" -fill "#38C8E0" -draw "rectangle 0,0 15,0" \
-  -fill "#242B3C" -draw "rectangle 0,8 15,8" "PNG32:$TMP/t4.png"; t+=("$TMP/t4.png")                              # floor_b
-magick -size 16x16 xc:"#22324A" +antialias -fill "#2E4462" -draw "line 2,15 15,2" -draw "line 6,15 15,6" \
+magick -size 16x16 xc:"#34405A" -fill "#38C8E0" -draw "rectangle 0,0 15,0" \
+  -fill "#3E4A66" -draw "rectangle 0,8 15,8" "PNG32:$TMP/t4.png"; t+=("$TMP/t4.png")                              # floor_b
+magick -size 16x16 xc:"#3A4E6E" +antialias -fill "#4A6088" -draw "line 2,15 15,2" -draw "line 6,15 15,6" \
   "PNG32:$TMP/t5.png"; t+=("$TMP/t5.png")                                                                          # wall_b (glass)
 magick -size 16x16 xc:none -fill "#2A2E36" -draw "rectangle 0,0 15,5" \
   -fill "#38C8E0" -draw "point 3,3" -fill "#5CE08A" -draw "point 6,3" -draw "point 12,3" "PNG32:$TMP/t6.png"; t+=("$TMP/t6.png")  # platform_b (rack)
@@ -511,14 +511,14 @@ npc first_programmer "#5A3A6A" "skirt:#5A3A6A" "$SKIN" "bun:#2A1E18" none none  
 
 # --- Background: night skyline (384x224) -------------------------------------
 RANDOM=42
-sky=(-size 384x224 gradient:"#070A14"-"#141C33")
+sky=(-size 384x224 gradient:"#1A2A4E"-"#4A5A86")
 x=0
 while (( x < 384 )); do
   w=$(( 24 + RANDOM % 32 )); h=$(( 60 + RANDOM % 110 ))
-  sky+=(-fill "#0E1528" -draw "rectangle $x,$((224-h)) $((x+w-2)),223")
+  sky+=(-fill "#26345A" -draw "rectangle $x,$((224-h)) $((x+w-2)),223")
   for (( wy = 224-h+6; wy < 218; wy += 8 )); do
     for (( wx = x+3; wx < x+w-4; wx += 6 )); do
-      (( RANDOM % 4 == 0 )) && sky+=(-fill "#C9B26A" -draw "rectangle $wx,$wy $((wx+1)),$((wy+2))")
+      (( RANDOM % 4 == 0 )) && sky+=(-fill "#F2DA8A" -draw "rectangle $wx,$wy $((wx+1)),$((wy+2))")
     done
   done
   x=$(( x + w ))
@@ -531,29 +531,29 @@ mid=(-size 384x224 xc:none)
 x=0
 while (( x < 384 )); do
   w=$(( 40 + RANDOM % 40 )); h=$(( 90 + RANDOM % 90 ))
-  mid+=(-fill "#172038" -draw "rectangle $x,$((224-h)) $((x+w-3)),223")
+  mid+=(-fill "#2E3C62" -draw "rectangle $x,$((224-h)) $((x+w-3)),223")
   for (( wy = 224-h+8; wy < 216; wy += 10 )); do
-    (( RANDOM % 3 == 0 )) && mid+=(-fill "#2C3A5C" -draw "rectangle $((x+3)),$wy $((x+w-6)),$((wy+3))")
+    (( RANDOM % 3 == 0 )) && mid+=(-fill "#8A9AC0" -draw "rectangle $((x+3)),$wy $((x+w-6)),$((wy+3))")
   done
   x=$(( x + w ))
 done
 magick "${mid[@]}" "PNG32:assets/backgrounds/city_mid.png"
 
 # Office windows: transparent panes with mullions, wall band at the bottom (skyline shows through).
-win=(-size 384x224 xc:none +antialias -fill "#1E2430" -draw "rectangle 0,0 383,23" -draw "rectangle 0,176 383,223")
+win=(-size 384x224 xc:none +antialias -fill "#3A4458" -draw "rectangle 0,0 383,23" -draw "rectangle 0,176 383,223")
 for (( i = 0; i < 384; i += 64 )); do win+=(-draw "rectangle $i,0 $((i+5)),223"); done
-win+=(-fill "#252C3A" -draw "rectangle 0,176 383,178" -fill "#9FB4C81A" -draw "rectangle 6,24 383,175")
+win+=(-fill "#4A5468" -draw "rectangle 0,176 383,178" -fill "#CFE0F01A" -draw "rectangle 6,24 383,175")
 magick "${win[@]}" "PNG32:assets/backgrounds/windows_office.png"
 
 # Archive (basement): opaque concrete wall with pipes.
-arc=(-size 384x224 xc:"#262828" +antialias -fill "#2E3030")
+arc=(-size 384x224 xc:"#46494B" +antialias -fill "#52565A")
 for (( i = 0; i < 384; i += 48 )); do arc+=(-draw "rectangle $i,0 $((i+1)),223"); done
-arc+=(-fill "#3A3C3C" -draw "rectangle 0,30 383,35" -draw "rectangle 0,44 383,47" -fill "#4A4C4C" -draw "rectangle 0,30 383,30"
+arc+=(-fill "#5E6266" -draw "rectangle 0,30 383,35" -draw "rectangle 0,44 383,47" -fill "#72767A" -draw "rectangle 0,30 383,30"
       -fill "#FF9A3C" -draw "rectangle 60,33 63,33" -draw "rectangle 250,33 253,33")
 magick "${arc[@]}" "PNG32:assets/backgrounds/wall_archive.png"
 
 # Radicle interior: dark glass with a red accent stripe and faint root lines.
-rad=(-size 384x224 xc:"#10141F" +antialias -fill "#162034")
+rad=(-size 384x224 xc:"#34425E" +antialias -fill "#40506E")
 for (( i = 0; i < 384; i += 96 )); do rad+=(-draw "rectangle $i,0 $((i+2)),223"); done
 rad+=(-fill "$RADICLE_RED" -draw "rectangle 0,150 383,151" -fill none -stroke "#AF231866"
       -draw "line 192,0 192,60" -draw "line 192,60 160,100" -draw "line 192,60 224,100"
