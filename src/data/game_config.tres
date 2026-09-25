@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_cfg")
-brand_claim = "RADICLE"
+brand_claim = "RADICLE: SOFTWARE ENTERPRISE"
 brand_site = "radicle.it"
 free_play = true
 max_credits = 9
