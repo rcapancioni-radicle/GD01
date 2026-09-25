@@ -65,7 +65,7 @@ software** (i dati del cliente vi confluiscono lungo le radici), Roberto consegn
 | 22 | Tono | Epico dritto, divertente ma non comico |
 | 23 | Nemici | Archetipi di manager |
 | 24 | Brand | **Radicle**, software house di gestionali; testi e nomi personalizzabili da file dati |
-| 25 | Protagonista | **Il cliente**, con due skin selezionabili (uomo/donna) e stesso gameplay |
+| 25 | Protagonista | **Il cliente o la cliente**, scelta dopo GIOCA ("SCEGLI CHI GIOCA"), stesso gameplay |
 | 26 | Sessione | Partite da 5–10 minuti, classifica locale; ideale per stand ed eventi |
 | 27 | Pubblico | **Esterno** (gioco promozionale) |
 | 28 | Villain | **Angelo e Roberto**, due boss separati **di pari importanza**; il giocatore sceglie l'ordine |
@@ -156,6 +156,15 @@ Implementato in M2 (valori in `src/data/enemies/*.tres`):
 Pickup: **Budget** (+10 budget, +10 punti), **Record** (dati per il Database, +50 punti), **Patch** (+1 Energia,
 1000 punti se l'Energia è piena). L'HUD mostra Energia, punti, budget e percentuale di dati raccolti.
 
+### 4.1bis Donne nel cast
+- **La cliente** (protagonista selezionabile): tailleur petrolio, coda di cavallo.
+- **Manager donne:** la Micromanager (caschetto, gonna), la Custode dell'Excel (capelli lunghi biondi), la Manager in
+  Call (in videochiamata), la **Micromanager senior** (chignon grigio: 7 HP, più veloce, più drop).
+  Caratteri mappa: `u`, `y`, `v`, `M`.
+- **Icone dell'informatica** (omaggi non nominati): **L'Ammiraglia del codice** ("il primo bug era una falena vera")
+  e **La Prima Programmatrice** ("il primo programma l'ho scritto su carta"). Caratteri `6` e `7`; le icone sono 7.
+- La demo attract alterna il cliente e la cliente.
+
 ### 4.2 Villain: Angelo e Roberto
 
 #### Parità tra i due boss (regola di design)
@@ -230,9 +239,9 @@ Battute (proposte, da validare con Roberto):
 
 #### Scheda aspetto — Roberto
 Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).
-- **Capelli:** molto corti, **brizzolati tendenti al grigio**, fronte alta, taglio ordinato.
+- **Capelli:** **rasati corti**, grigi, con **attaccatura alta**.
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
-- **Barba:** corta e curata, **sale e pepe** (grigia con zone più scure), baffi uniti al pizzetto.
+- **Barba:** **rada**, sale e pepe, con baffi leggeri.
 - **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
   sicuro di sé, elegante ma informale.
 - **Espressione:** sorriso sicuro e un po' sornione, perfetto per un villain "gentile" della trattativa.
