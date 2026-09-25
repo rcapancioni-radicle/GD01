@@ -44,7 +44,8 @@ func test_theme_follows_the_player() -> void:
 	await _move_player_to(level.map.cell_bottom_center(Vector2i(120, 12)))
 	assert_eq(level.theme_name, &"archive")
 	await wait_seconds(0.8)
-	assert_almost_eq(level.ambient.color.r, 0.4, 0.02)
+	var expected: Color = Level.THEME_LOOK[&"archive"]["ambient"]
+	assert_almost_eq(level.ambient.color.r, expected.r, 0.02)
 
 
 func test_commit_then_rollback() -> void:
