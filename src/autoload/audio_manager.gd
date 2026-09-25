@@ -24,6 +24,8 @@ const MUSIC_FILES: Dictionary[StringName, String] = {
 	&"title": "title.wav",
 	&"zone_a": "zone_a.wav",
 	&"radicle": "radicle.wav",
+	&"boss": "boss.wav",
+	&"finale": "finale.wav",
 }
 
 var current_music: StringName = &""

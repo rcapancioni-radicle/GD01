@@ -32,6 +32,9 @@ var _continue_count: Label
 var _continue_prompt: Label
 var _continue_left: int = 0
 var _continue_timer: Timer
+var _boss_box: VBoxContainer
+var _boss_name: Label
+var _boss_fill: ColorRect
 
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
@@ -68,6 +71,7 @@ func _ready() -> void:
 	_select.visible = false
 	_build_pause_menu()
 	_build_continue_screen()
+	_build_boss_bar()
 	EventBus.score_changed.connect(_on_score_changed)
 	EventBus.budget_changed.connect(_on_budget_changed)
 	EventBus.records_changed.connect(_on_records_changed.unbind(2))
@@ -318,18 +322,16 @@ func dialogue_text() -> String:
 	return _line.text if _dialogue.visible else ""
 
 
-func show_tally(result: Dictionary) -> void:
+func show_tally(result: Dictionary, title: String = "") -> void:
 	_dialogue.hide()
 	var lines := PackedStringArray([
-		tr("TALLY_TITLE"),
+		title if title != "" else tr("TALLY_TITLE"),
 		"",
 		"%-18s %6d" % [tr("TALLY_TIME") + " %ds" % result["time_left"], result["time_bonus"]],
 		"%-18s %6d" % [tr("TALLY_DATA") % result["data_percent"], result["data_bonus"]],
 		"%-18s %6d" % [(tr("TALLY_ICONS") % result["icons"]) + "/%d" % result["icons_total"], result["icon_bonus"]],
 		"",
 		"%-18s %06d" % [tr("TALLY_TOTAL"), result["score"]],
-		"",
-		tr("TALLY_NEXT"),
 	])
 	_tally_text.text = "\n".join(lines)
 	_tally.visible = true
@@ -337,6 +339,42 @@ func show_tally(result: Dictionary) -> void:
 
 func is_tally_visible() -> bool:
 	return _tally.visible
+
+
+func hide_tally() -> void:
+	_tally.visible = false
+
+
+# --- Boss bar ---
+
+func _build_boss_bar() -> void:
+	_boss_box = VBoxContainer.new()
+	_boss_box.position = Vector2(92, 36)
+	_boss_box.visible = false
+	add_child(_boss_box)
+	_boss_name = Label.new()
+	_boss_name.add_theme_color_override(&"font_color", Color("#AF2318"))
+	_boss_box.add_child(_boss_name)
+	var frame := ColorRect.new()
+	frame.color = Color("#101420")
+	frame.custom_minimum_size = Vector2(200, 6)
+	_boss_box.add_child(frame)
+	_boss_fill = ColorRect.new()
+	_boss_fill.color = Color("#AF2318")
+	_boss_fill.size = Vector2(200, 6)
+	frame.add_child(_boss_fill)
+	EventBus.boss_started.connect(func(title: String, maximum: int) -> void:
+		_boss_name.text = title
+		_boss_fill.size.x = 200.0
+		_boss_box.visible = true)
+	EventBus.boss_health_changed.connect(func(current: int, maximum: int) -> void:
+		_boss_fill.size.x = 200.0 * current / maximum
+		if current <= 0:
+			get_tree().create_timer(1.5).timeout.connect(_boss_box.hide))
+
+
+func boss_bar_ratio() -> float:
+	return _boss_fill.size.x / 200.0 if _boss_box.visible else -1.0
 
 
 # --- Counters ---

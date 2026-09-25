@@ -299,6 +299,25 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   intro soffusa → pausa a metà → climax) si ispira al brano di riferimento "Il Dorso del Mostro", senza usarlo.
 - Brand a schermo: claim **CREATORI DI SOFTWARE** e sito **radicle.it** (`game_config.tres`), nella demo, nel titolo, in classifica e nel finale.
 
+## 4ter. I soci e il finale (implementati in M5)
+- **Flusso:** livello 1 → ascensore → tally → **SCEGLI IL TUO AVVERSARIO** (Angelo / Roberto, stessa dimensione,
+  ordine alfabetico) → piano del socio → scontro → tally ("SOFTWARE RILASCIATO" / "CONTRATTO FIRMATO") →
+  **atrio Radicle** (hub: Store, COMMIT, ascensore) → l'altro socio → **finale insieme** → iniziali → classifica.
+- **Parità:** 48 HP ciascuno, seconda fase sotto il 50%, 0,35 s di invulnerabilità dopo ogni colpo, chi viene
+  affrontato per secondo è più veloce del 15% (qualunque sia l'ordine). Morire nell'arena azzera lo scontro.
+- **Angelo (Data Center, davanti al Database):** API REST (`GET` a boomerang, `POST` a parabola), DROP TABLE
+  (cratere con scintille, poi il pavimento torna), "la logica sta nel DB" (risucchio); fase 2: DEPLOY 3-2-1 con
+  onda d'urto da saltare, pioggia di `node_modules`, Hotfix sotto il 30% (interrompibile colpendolo).
+- **Roberto (piano direzionale, sala riunioni):** preventivi a raffica, stretta di mano (danno + ruba 30 di budget),
+  "ti chiamo io" (sparisce e ricompare dall'altro lato), clausole (si infila gli occhiali: due pergamene da rompere,
+  intoccabile finché stanno in piedi), pranzo di lavoro (intoccabile, ma lascia una patch); fase 2: fatture dal cielo.
+- **Ricompense incrociate:** battere Angelo dà Radicle DB (SELECT); battere Roberto dà il **Contratto firmato**
+  (scudo che para un colpo, si ricarica in 8 s).
+- **Finale:** i record risalgono le radici nel Database, Angelo consegna il software, Roberto la fattura:
+  "PROGETTO CONSEGNATO… E FATTURATO!". Bonus finale: dati % ×100, icone ×1000. Logo, claim, sito, grazie.
+- **Rimandate (idee per un seguito):** `PUT`/`DELETE` e DEADLOCK di Angelo; upselling e canone annuale di Roberto;
+  Radicle Low-Code.
+
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
 **Zona A — L'azienda del cliente** (il caos da cui fuggire)
@@ -378,7 +397,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M2 – Nemici & juice** ✅ | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** ✅ | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** ✅ | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
-| **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
+| **M5 – Boss & rifinitura** ✅ | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
 1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.

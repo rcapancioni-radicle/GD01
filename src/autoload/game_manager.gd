@@ -12,6 +12,9 @@ var budget: int = 0
 var lives: int = 0
 var records_collected: int = 0
 var records_total: int = 0
+## Records of the levels already left (the data % of the finale covers the whole run).
+var banked_records_collected: int = 0
+var banked_records_total: int = 0
 ## Access badges (keys) carried in this run.
 var badges: int = 0
 ## Silicon Valley icons freed in this run.
@@ -73,6 +76,8 @@ func reset_run() -> void:
 	lives = config.starting_lives
 	records_collected = 0
 	records_total = 0
+	banked_records_collected = 0
+	banked_records_total = 0
 	badges = 0
 	icons_freed = 0
 	upgrades.clear()
@@ -205,19 +210,37 @@ func collect_record() -> void:
 	EventBus.records_changed.emit(records_collected, records_total)
 
 
-## Percentage of data migrated, 0..100 (shown in the end-of-level tally).
+## Percentage of data migrated in the whole run so far, 0..100.
 func records_percent() -> int:
-	if records_total == 0:
+	var total := banked_records_total + records_total
+	if total == 0:
 		return 0
-	return roundi(100.0 * records_collected / records_total)
+	return roundi(100.0 * (banked_records_collected + records_collected) / total)
+
+
+## Called when leaving a level: its records move to the run totals.
+func bank_records() -> void:
+	banked_records_collected += records_collected
+	banked_records_total += records_total
+	records_collected = 0
+	records_total = 0
+	EventBus.records_changed.emit(records_collected, records_total)
 
 
 # --- Bosses (peers, player-chosen order) ---
+
+## Cross rewards (Mega Man style): each victory helps against the other partner.
+const BOSS_REWARDS := {&"angelo": &"db", &"roberto": &"contract"}
+
 
 func defeat_boss(boss_id: StringName) -> void:
 	if boss_id not in config.boss_ids or boss_id in defeated_bosses:
 		return
 	defeated_bosses.append(boss_id)
+	var reward: StringName = BOSS_REWARDS.get(boss_id, &"")
+	if reward != &"" and not has_upgrade(reward):
+		upgrades[reward] = 1
+		EventBus.upgrade_bought.emit(reward)
 	EventBus.boss_defeated.emit(boss_id)
 	if are_all_bosses_defeated():
 		EventBus.all_bosses_defeated.emit()

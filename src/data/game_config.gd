@@ -23,3 +23,7 @@ extends Resource
 @export var boss_ids: Array[StringName] = [&"angelo", &"roberto"]
 ## Attack speed multiplier bonus applied to whichever boss is fought second (same for both).
 @export var second_boss_speed_bonus: float = 0.15
+
+@export_group("Game")
+## Silicon Valley icons in the whole game (for the final tally).
+@export var icons_total: int = 5

@@ -44,8 +44,11 @@ person() {
     climb1) arm=up; lx=2; rx=-2; dy=1 ;;
   esac
   # Roberto-style glasses hooked on the shirt unless in the "tell" pose.
+  # "hooked2x:" = the same, but the worn glasses are drawn later at 2x (bosses).
   if [[ $glasses == hooked:* ]]; then
     if [[ $pose == tell || $pose == swing ]]; then glasses=${glasses#hooked:}; else hooked=1; glasses=none; fi
+  elif [[ $glasses == hooked2x:* ]]; then
+    if [[ $pose == tell || $pose == swing ]]; then glasses=none; else hooked=1; glasses=none; fi
   fi
 
   local a=(-size 32x48 xc:none +antialias)
@@ -87,8 +90,11 @@ person() {
   [[ $beard != none ]] && a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((14+y))" \
                               -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
   a+=(-fill "$BLACK" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
-  [[ $glasses != none ]] && a+=(-fill "$glasses" -draw "rectangle 14,$((7+y)) 19,$((9+y))" \
-                                -fill "#A9C3D8" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
+  # Glasses as a real frame (not a mask): top bar, bridge and sides; clear lenses, eyes visible.
+  [[ $glasses != none ]] && a+=(-fill "$glasses" -draw "rectangle 13,$((7+y)) 19,$((7+y))" \
+                                -draw "point 13,$((8+y))" -draw "point 16,$((8+y))" -draw "point 19,$((8+y))" \
+                                -fill "#CFE0EE" -draw "point 14,$((8+y))" -draw "point 17,$((8+y))" \
+                                -fill "$BLACK" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
   # Front arm + prop
   local hand_x=22 prop_x=23 prop_y=29
   case $arm in
@@ -168,6 +174,13 @@ boss() { # id suit shirt skin hair beard glasses pants style
   for pose in idle0 idle1 tell swing hurt; do
     person "$TMP/${id}_$pose.png" $pose "$2" "$3" none "$4" "$5" "$6" "$7" "$8" "$9" none
     magick "$TMP/${id}_$pose.png" -scale 200% "PNG32:$TMP/${id}_${pose}_x2.png"
+    if [[ $7 == hooked2x:* && ( $pose == tell || $pose == swing ) ]]; then
+      # Thin frames at 2x: two lenses with a bridge, eyes visible through light lenses.
+      magick "$TMP/${id}_${pose}_x2.png" +antialias -fill "#CFE0EE66" -stroke "#141414" -strokewidth 1 \
+        -draw "rectangle 26,14 31,19" -draw "rectangle 34,14 39,19" -stroke none \
+        -fill "#141414" -draw "rectangle 32,15 33,15" -draw "rectangle 24,15 25,15" \
+        "PNG32:$TMP/${id}_${pose}_x2.png"
+    fi
     f+=("$TMP/${id}_${pose}_x2.png")
   done
   strip "assets/sprites/bosses/$id.png" "${f[@]}"
@@ -175,7 +188,7 @@ boss() { # id suit shirt skin hair beard glasses pants style
 # Angelo: light-blue shirt, rolled sleeves, clean-shaven, dark receding hair, no glasses, Radicle lanyard.
 boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "receding:#231A14" none none "#3A3F4A" shirt
 # Roberto: black blazer, open white shirt, salt-and-pepper beard, black glasses (hooked on shirt until the tell).
-boss roberto "#151515" "#F0F0F0" "$SKIN_R" "#8C8C8C" "#9A9A9A" "hooked:#000000" "#202020" jacket
+boss roberto "#151515" "#F0F0F0" "$SKIN_R" "#8C8C8C" "#9A9A9A" "hooked2x:#000000" "#202020" jacket
 
 # --- Projectiles & props ------------------------------------------------------
 mkdir -p assets/sprites/projectiles assets/sprites/props
@@ -318,6 +331,33 @@ strip assets/sprites/pickups/badge.png "$TMP/badge0.png" "$TMP/badge1.png"
 strip assets/sprites/pickups/extension.png "$TMP/ext0.png" "$TMP/ext1.png"
 strip assets/sprites/pickups/backup.png "$TMP/bkp0.png" "$TMP/bkp1.png"
 
+# --- M5: boss arenas ------------------------------------------------------------
+# The Database: big cylinder (64x112) with cyan rings, red roots at the base. 2 frames (pulse).
+for i in 0 1; do
+  ring="#38C8E0"; [[ $i == 1 ]] && ring="#9FF0FF"
+  magick -size 64x112 xc:none +antialias \
+    -fill "#1C2230" -draw "rectangle 6,12 57,92" -draw "ellipse 32,92 26,8 0,360" \
+    -fill "#2A3448" -draw "ellipse 32,12 26,8 0,360" -fill "#3A4660" -draw "ellipse 32,12 20,5 0,360" \
+    -fill none -stroke "$ring" -draw "arc 6,28 58,44 0,180" -draw "arc 6,48 58,64 0,180" -draw "arc 6,68 58,84 0,180" \
+    -stroke "$RADICLE_RED" -strokewidth 2 -draw "line 32,98 32,106" -draw "line 32,104 20,111" -draw "line 32,104 44,111" \
+    -draw "line 20,98 12,110" -draw "line 44,98 52,110" -stroke none \
+    -fill "$ring" -draw "point 14,20" -draw "point 18,20" -draw "point 22,20" "PNG32:$TMP/db$i.png"
+done
+strip assets/sprites/deco/database.png "$TMP/db0.png" "$TMP/db1.png"
+mkdir -p assets/sprites/boss_fx
+# Preventivo (quote) 12x10 and fattura (invoice, red stamp) 12x10
+magick -size 12x10 xc:none +antialias -fill "$WHITE" -draw "rectangle 1,0 10,9" -fill "#9FB4C8" \
+  -draw "rectangle 3,2 8,2" -draw "rectangle 3,4 8,4" -fill "#2FA35A" -draw "rectangle 6,6 8,8" "PNG32:assets/sprites/boss_fx/quote.png"
+magick -size 12x10 xc:none +antialias -fill "$WHITE" -draw "rectangle 1,0 10,9" -fill "#9FB4C8" \
+  -draw "rectangle 3,2 8,2" -fill "$DANGER" -draw "rectangle 3,5 9,8" -fill "$WHITE" -draw "point 5,6" -draw "point 7,7" "PNG32:assets/sprites/boss_fx/invoice.png"
+# node_modules package 12x12 (cardboard box with a hex badge)
+magick -size 12x12 xc:none +antialias -fill "#A07A4A" -draw "rectangle 0,1 11,11" -fill "#C8A070" -draw "rectangle 0,1 11,2" \
+  -fill "#5CE08A" -draw "polygon 6,4 9,6 9,9 6,10 3,9 3,6" "PNG32:assets/sprites/boss_fx/package.png"
+# Contract clause: a parchment barrier 16x32 (destructible)
+magick -size 16x32 xc:none +antialias -fill "#E8D8B0" -draw "rectangle 2,2 13,29" -fill "#C8B890" -draw "rectangle 1,0 14,3" -draw "rectangle 1,28 14,31" \
+  -fill "#6B5A4A" -draw "rectangle 4,7 11,7" -draw "rectangle 4,11 11,11" -draw "rectangle 4,15 9,15" -draw "rectangle 4,19 11,19" \
+  -fill "$RADICLE_RED" -draw "circle 10,24 10,22" "PNG32:assets/sprites/boss_fx/clause.png"
+
 # --- Silicon Valley icons (unnamed homages), 32x48: frozen, idle0, idle1 ---------
 npc() { # id shirt pants skin hair beard glasses style
   local id=$1 f=()
@@ -395,7 +435,7 @@ magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.t
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
-OUTPUTS=(assets/sprites/*/*.png assets/sprites/deco/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
+OUTPUTS=(assets/sprites/*/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
          assets/brand/radicle_logo_title.png icon.png)
 for f in "${OUTPUTS[@]}"; do
   magick "$f" -strip -define png:exclude-chunk=date,time "PNG32:$f"

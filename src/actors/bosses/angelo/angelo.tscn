@@ -1,0 +1,85 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/data/enemies/angelo.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/angelo.gd" id="3_boss"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/wait.gd" id="10_wait"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/intro.gd" id="11_intro"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/boss_idle.gd" id="12_idle"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/defeated.gd" id="13_defeated"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/api_volley.gd" id="14_api"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/drop_table.gd" id="15_drop"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/suction.gd" id="16_suction"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/deploy.gd" id="17_deploy"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/node_modules.gd" id="18_node"]
+[ext_resource type="Script" path="res://src/actors/bosses/angelo/hotfix.gd" id="19_hotfix"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(24, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(30, 84)
+
+[sub_resource type="RectangleShape2D" id="Shape_contact"]
+size = Vector2(22, 74)
+
+[node name="Angelo" instance=ExtResource("1_base")]
+script = ExtResource("3_boss")
+data = ExtResource("2_data")
+boss_id = &"angelo"
+title_key = "BOSS_ANGELO_TITLE"
+intro_key = "BOSS_ANGELO_INTRO"
+defeat_key = "BOSS_ANGELO_DEFEAT"
+stamp_key = "BOSS_ANGELO_STAMP"
+taunt_keys = Array[String](["BOSS_ANGELO_TAUNT_1", "BOSS_ANGELO_TAUNT_2", "BOSS_ANGELO_TAUNT_3"])
+phase1_attacks = Array[StringName]([&"ApiVolley", &"DropTable", &"Suction"])
+phase2_attacks = Array[StringName]([&"ApiVolley", &"DropTable", &"Suction", &"Deploy", &"NodeModules"])
+
+[node name="Body" parent="." index="0"]
+position = Vector2(0, -40)
+shape = SubResource("Shape_body")
+
+[node name="Sprite" parent="Facing" index="0"]
+position = Vector2(0, -48)
+
+[node name="Shape" parent="Hurtbox" index="0"]
+position = Vector2(0, -42)
+shape = SubResource("Shape_hurt")
+
+[node name="Shape" parent="ContactHitbox" index="0"]
+position = Vector2(0, -38)
+shape = SubResource("Shape_contact")
+
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wait")
+
+[node name="Wait" type="Node" parent="StateMachine"]
+script = ExtResource("10_wait")
+
+[node name="Intro" type="Node" parent="StateMachine"]
+script = ExtResource("11_intro")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("12_idle")
+
+[node name="Defeated" type="Node" parent="StateMachine"]
+script = ExtResource("13_defeated")
+
+[node name="ApiVolley" type="Node" parent="StateMachine"]
+script = ExtResource("14_api")
+
+[node name="DropTable" type="Node" parent="StateMachine"]
+script = ExtResource("15_drop")
+
+[node name="Suction" type="Node" parent="StateMachine"]
+script = ExtResource("16_suction")
+
+[node name="Deploy" type="Node" parent="StateMachine"]
+script = ExtResource("17_deploy")
+
+[node name="NodeModules" type="Node" parent="StateMachine"]
+script = ExtResource("18_node")
+
+[node name="Hotfix" type="Node" parent="StateMachine"]
+script = ExtResource("19_hotfix")

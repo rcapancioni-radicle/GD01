@@ -18,7 +18,13 @@ const THEME_LOOK := {
 	&"office": {"ambient": Color(0.58, 0.62, 0.78), "backdrop": &"WindowsOffice", "music": &"zone_a"},
 	&"archive": {"ambient": Color(0.4, 0.4, 0.47), "backdrop": &"WallArchive", "music": &"zone_a"},
 	&"radicle": {"ambient": Color(0.52, 0.52, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
+	&"datacenter": {"ambient": Color(0.4, 0.5, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
+	&"executive": {"ambient": Color(0.8, 0.68, 0.6), "backdrop": &"WindowsOffice", "music": &"radicle"},
 }
+## What the elevator does: level 1 shows the tally then the boss choice, the
+## hub goes straight to the choice, a partner's floor returns (hub or finale).
+enum ExitMode { TALLY_THEN_SELECT, SELECT, RETURN }
+
 ## Tally bonuses.
 const TIME_BONUS := 10
 const DATA_BONUS := 50
@@ -32,6 +38,8 @@ const ICON_BONUS := 1000
 @export var kill_margin: float = 48.0
 ## Disabled by tests: they must not change scene or write the save file.
 @export var end_of_level_side_effects: bool = true
+@export var exit_mode: ExitMode = ExitMode.TALLY_THEN_SELECT
+@export var tally_title_key: String = "TALLY_TITLE"
 
 var map: LevelMap
 var spawn_point: Vector2
@@ -41,6 +49,13 @@ var deadline: float = 0.0
 var time_left: float = 0.0
 var completed: bool = false
 var icons_total: int = 0
+## Boss arena (from @arena <first col> <last col>), if the level has one.
+var boss: Boss
+var arena_rect: Rect2
+var arena_started: bool = false
+var boss_select: BossSelect
+
+var _gate_cells: Array[Vector2i] = []
 
 var _last_shown_second: int = -1
 var _theme_tween: Tween
@@ -63,6 +78,7 @@ func _ready() -> void:
 	_build_ladders()
 	_spawn_entities()
 	_build_spawners()
+	_setup_arena()
 	GameManager.set_records_total(count_records())
 	spawn_point = map.cell_bottom_center(map.spawn)
 	player.global_position = spawn_point
@@ -89,6 +105,8 @@ func _physics_process(delta: float) -> void:
 		player.kill()
 	_update_theme()
 	_update_deadline(delta)
+	if boss and not arena_started and player.global_position.x > arena_rect.position.x + 40.0:
+		_start_arena()
 
 
 # --- Building ---
@@ -130,7 +148,7 @@ func _spawn_entities() -> void:
 		if node is CommitTerminal:
 			(node as CommitTerminal).committed.connect(_on_committed)
 		elif node is LevelExit:
-			(node as LevelExit).reached.connect(complete)
+			(node as LevelExit).reached.connect(_on_exit_reached)
 		elif node is SiliconIcon:
 			icons_total += 1
 
@@ -162,6 +180,64 @@ func count_records() -> int:
 		elif node.has_method(&"guaranteed_records"):
 			total += node.guaranteed_records()
 	return total
+
+
+# --- Boss arena ---
+
+func _setup_arena() -> void:
+	var found := map.directives_named("arena")
+	if found.is_empty():
+		return
+	for node in entities.get_children():
+		if node is Boss:
+			boss = node
+	if boss == null:
+		push_warning("Level %s: @arena without a boss" % level_id)
+		return
+	var first := int(found[0][1])
+	var last := int(found[0][2])
+	var floor_row := int(boss.position.y / LevelMap.TILE_SIZE)
+	arena_rect = Rect2(first * LevelMap.TILE_SIZE, LevelMap.TILE_SIZE,
+			(last - first + 1) * LevelMap.TILE_SIZE, (floor_row - 1) * LevelMap.TILE_SIZE)
+	boss.arena = arena_rect
+	boss.level = self
+	boss.finished.connect(_on_boss_finished)
+	for row in range(1, floor_row):
+		_gate_cells.append(Vector2i(first, row))
+	for node in entities.get_children():
+		if node is LevelExit:
+			(node as LevelExit).set_enabled(false)
+
+
+## The client entered the arena: gate closes behind, camera locks, fight starts.
+func _start_arena() -> void:
+	arena_started = true
+	var wall: Vector2i = LevelMap.THEME_TILES.get(map.theme_at(_gate_cells[0].x), LevelMap.THEME_TILES[LevelMap.DEFAULT_THEME])["wall"]
+	for cell in _gate_cells:
+		tiles.set_cell(cell, 0, wall)
+	var camera := player.get_node("Camera") as Camera2D
+	camera.limit_left = int(arena_rect.position.x)
+	camera.limit_right = int(arena_rect.end.x)
+	Juice.shake(0.3)
+	boss.activate()
+
+
+## Losing a life in the arena resets the fight (gate open, boss waiting).
+func _reset_arena() -> void:
+	arena_started = false
+	for cell in _gate_cells:
+		tiles.erase_cell(cell)
+	_set_camera_limits(player.get_node("Camera") as Camera2D)
+	boss.reset_fight()
+
+
+func _on_boss_finished(defeated: Boss) -> void:
+	GameManager.defeat_boss(defeated.boss_id)
+	for cell in _gate_cells:
+		tiles.erase_cell(cell)
+	for node in entities.get_children():
+		if node is LevelExit:
+			(node as LevelExit).set_enabled(true)
 
 
 func _set_camera_limits(camera: Camera2D) -> void:
@@ -244,6 +320,8 @@ func _on_player_died() -> void:
 
 
 func _respawn() -> void:
+	if boss and arena_started and not GameManager.is_boss_defeated(boss.boss_id):
+		_reset_arena()
 	player.respawn(spawn_point)
 	time_left = deadline
 	if spawn_point != map.cell_bottom_center(map.spawn):
@@ -274,16 +352,52 @@ func _on_quit_to_title() -> void:
 
 # --- End of level ---
 
-## Stops the action, adds the bonuses and shows the tally.
-func complete() -> void:
-	if completed:
-		return
+func _on_exit_reached() -> void:
+	if exit_mode == ExitMode.SELECT:
+		_stop_action()
+		show_boss_select()
+	else:
+		complete()
+
+
+func _stop_action() -> void:
 	completed = true
 	player.use_device_input = false
 	player.input = PlayerInput.new()
 	player.hurtbox.set_deferred(&"monitoring", false)
 	entities.process_mode = Node.PROCESS_MODE_DISABLED
 	projectiles.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## "SCEGLI IL TUO AVVERSARIO": the two partners side by side, as peers.
+func show_boss_select() -> BossSelect:
+	boss_select = BossSelect.new()
+	add_child(boss_select)
+	boss_select.chosen.connect(_on_boss_chosen)
+	return boss_select
+
+
+func _on_boss_chosen(boss_id: StringName) -> void:
+	GameManager.bank_records()
+	if end_of_level_side_effects:
+		SceneLoader.change_scene(Scenes.BRANCHES[boss_id])
+
+
+func _after_tally() -> void:
+	match exit_mode:
+		ExitMode.TALLY_THEN_SELECT:
+			show_boss_select()
+		ExitMode.RETURN:
+			GameManager.bank_records()
+			if end_of_level_side_effects:
+				SceneLoader.change_scene(Scenes.FINALE if GameManager.are_all_bosses_defeated() else Scenes.HUB)
+
+
+## Stops the action, adds the bonuses and shows the tally.
+func complete() -> void:
+	if completed:
+		return
+	_stop_action()
 	var result := {
 		"time_left": int(time_left),
 		"time_bonus": int(time_left) * TIME_BONUS,
@@ -295,11 +409,12 @@ func complete() -> void:
 	}
 	GameManager.add_score(result["time_bonus"] + result["data_bonus"] + result["icon_bonus"])
 	result["score"] = GameManager.score
-	hud.show_tally(result)
+	hud.show_tally(result, tr(tally_title_key))
 	AudioManager.music(&"")
 	AudioManager.sfx(&"level_clear")
 	EventBus.level_completed.emit(level_id)
 	if not end_of_level_side_effects:
 		return
 	await get_tree().create_timer(TALLY_SECONDS).timeout
-	SceneLoader.change_scene(Scenes.after_run())
+	hud.hide_tally()
+	_after_tally()

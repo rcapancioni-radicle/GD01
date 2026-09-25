@@ -16,6 +16,8 @@ signal hit_landed(hurtbox: Area2D)
 ## Optional status effect: target speed multiplier for `slow_time` seconds.
 @export var slow_factor: float = 1.0
 @export var slow_time: float = 0.0
+## Optional: budget taken from the client on hit (Roberto's handshake).
+@export var steal_budget: int = 0
 @export var active: bool = true:
 	set(value):
 		if value and not active:

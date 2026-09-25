@@ -8,6 +8,14 @@ const LEVEL_1 := "res://src/level/level_1/level_1.tscn"
 const LEADERBOARD := "res://src/ui/leaderboard/leaderboard.tscn"
 const INITIALS := "res://src/ui/initials/initials_entry.tscn"
 const DEMO := "res://src/ui/attract/attract_demo.tscn"
+## Radicle atrium, where the client comes back between the two partners.
+const HUB := "res://src/level/hub/hub.tscn"
+const FINALE := "res://src/ui/finale/finale.tscn"
+## Each partner's floor (the order is up to the player).
+const BRANCHES := {
+	&"angelo": "res://src/level/datacenter/datacenter.tscn",
+	&"roberto": "res://src/level/executive/executive.tscn",
+}
 
 
 ## After a run (game over or level complete): initials if it's a high score,

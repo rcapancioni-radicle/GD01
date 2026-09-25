@@ -11,6 +11,10 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
 - Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
 - Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
+- Export: `tools/export.sh [macOS|Windows|Linux|Web]` (preset in `export_presets.cfg`; esclude test, tool, docs e
+  GUT; servono i template di export di Godot installati una volta).
+- Scontri di prova: `godot --path . res://tests/visual/boss_fight.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60
+  --quit-after 2000` (aggiungere `-- roberto` per il piano direzionale; stampa gli stati del boss).
 - Rigenera la mappa dei controlli in `project.godot`: `godot --headless --path . -s tools/setup_input_map.gd`
   (non modificare a mano la sezione `[input]`: si cambia `tools/setup_input_map.gd`)
 - Verifica visiva senza intervento umano (Movie Maker, un PNG per frame a 384×224):
@@ -74,6 +78,10 @@ docs/          GDD e note di design
 - Nemici: `enemy.tscn` è la scena base (componenti, raycast, stati Hurt/Out); ogni manager è una scena ereditata in
   `src/actors/enemies/<id>/` con i suoi stati e un `EnemyData` in `src/data/enemies/<id>.tres` (HP, velocità, raggi,
   punti, battuta del fumetto, drop). Sconfitto = "fuori dalla riunione" (`Enemy.finish_defeat`): punti, fogli, drop.
+- Boss: `Boss` (estende `Enemy`) in `src/actors/bosses/`: stati comuni in `states/` (Wait, Intro, Idle, Defeated),
+  attacchi per socio (`angelo/`, `roberto/`), liste `phase1_attacks`/`phase2_attacks`, `timed()` applica il
+  bonus di velocità. Tutto ciò che il boss genera passa da `Boss.spawn()` (gruppo `boss_fx`, ripulito al reset).
+  Arena: direttiva `@arena`, cancello e camera gestiti da `Level`; l'ascensore compare a boss battuto.
 - Pickup: `Pickup` (budget / record / patch), piazzati nella mappa o lasciati dai nemici (`DropEntry`).
   Il totale dei record del livello = record piazzati + drop garantiti (`Level.count_records`).
 - Game feel: `Juice.hit_stop(s)` (freeze globale a frame), `Juice.shake(trauma)` (tramite `CameraShake` sulla

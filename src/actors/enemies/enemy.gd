@@ -111,9 +111,14 @@ func blocked_ahead() -> bool:
 	return _floor_ray != null and is_on_floor() and not _floor_ray.is_colliding()
 
 
+## Shows a line above the manager, replacing the previous one.
 func say(key: String) -> void:
-	if key != "":
-		SpeechBubble.show_line(self, tr(key), Vector2(0, -sprite_height()))
+	if key == "":
+		return
+	for child in get_children():
+		if child is SpeechBubble:
+			child.queue_free()
+	SpeechBubble.show_line(self, tr(key), Vector2(0, -sprite_height()))
 
 
 func sprite_height() -> float:

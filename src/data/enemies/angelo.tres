@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"angelo"
+sprite_id = &"angelo"
+max_health = 48
+score = 5000
+contact_damage = 1
+move_speed = 0.0
+chase_speed = 0.0
+detection_range = 400.0
+attack_range = 0.0
+knockback_scale = 0.0
+hurt_time = 0.0

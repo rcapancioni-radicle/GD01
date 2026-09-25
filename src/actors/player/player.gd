@@ -35,6 +35,9 @@ var _on_platform: bool = false
 var _slow_factor: float = 1.0
 var _slow_left: float = 0.0
 var _was_on_floor: bool = true
+## Horizontal push applied for one frame (e.g. the Database pulling the client).
+var _push: float = 0.0
+var _contract_cooldown_left: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var facing_pivot: Node2D = %Facing
@@ -65,6 +68,7 @@ func _ready() -> void:
 	apply_upgrades()
 	health.reset()
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
+	hurtbox.blocker = _try_contract_shield
 
 
 func _physics_process(delta: float) -> void:
@@ -112,7 +116,11 @@ func set_facing(direction: int) -> void:
 ## move_and_slide() plus bookkeeping (platform detection, landing dust).
 func move() -> void:
 	var fall_speed := velocity.y
+	var own_x := velocity.x
+	velocity.x += _push
+	_push = 0.0
 	move_and_slide()
+	velocity.x = own_x if is_on_wall() == false else 0.0
 	if is_on_floor() and not _was_on_floor and fall_speed > 150.0:
 		Fx.dust(self, global_position)
 		AudioManager.sfx(&"land", 0.1)
@@ -246,6 +254,31 @@ func set_crouching(crouching: bool) -> void:
 
 # --- Status ---
 
+## Pushes the client horizontally this frame (px/s); call every frame to keep pushing.
+func push(speed_x: float) -> void:
+	_push += speed_x
+
+
+# --- "Contratto firmato" shield ---
+
+func has_contract_shield() -> bool:
+	return GameManager.has_upgrade(&"contract")
+
+
+func contract_ready() -> bool:
+	return has_contract_shield() and _contract_cooldown_left <= 0.0
+
+
+func _try_contract_shield(_hitbox: Hitbox) -> bool:
+	if not contract_ready() or is_dead():
+		return false
+	_contract_cooldown_left = stats.contract_recharge
+	health.grant_iframes(0.5)
+	_flash.flash(Color("#5CE08A"))
+	Fx.sparks(self, global_position + Vector2(0, -24))
+	AudioManager.sfx(&"commit")
+	return true
+
 ## Slows the client (e.g. the Micromanager's "got a minute?"). Longest wins.
 func apply_slow(factor: float, seconds: float) -> void:
 	_slow_factor = minf(_slow_factor, factor) if _slow_left > 0.0 else factor
@@ -294,6 +327,7 @@ func _update_timers(delta: float) -> void:
 	_jump_buffer_left = stats.jump_buffer_time if input.jump_pressed else maxf(_jump_buffer_left - delta, 0.0)
 	_card_cooldown_left = maxf(_card_cooldown_left - delta, 0.0)
 	_select_cooldown_left = maxf(_select_cooldown_left - delta, 0.0)
+	_contract_cooldown_left = maxf(_contract_cooldown_left - delta, 0.0)
 	if _slow_left > 0.0:
 		_slow_left -= delta
 		if _slow_left <= 0.0:
@@ -328,6 +362,10 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	Juice.shake(stats.hurt_shake)
 	if hitbox.slow_time > 0.0:
 		apply_slow(hitbox.slow_factor, hitbox.slow_time)
+	if hitbox.steal_budget > 0:
+		var lost := GameManager.lose_budget(hitbox.steal_budget)
+		if lost > 0:
+			Fx.score_popup(self, global_position + Vector2(0, -52), "-%d" % lost, Color("#FF9A3C"))
 	var direction := signf(global_position.x - hitbox.global_position.x)
 	if direction == 0.0:
 		direction = -facing

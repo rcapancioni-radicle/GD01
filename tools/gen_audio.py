@@ -343,7 +343,55 @@ def music():
     tracks["radicle"] = mix(render_channel(bass, 120, "triangle", volume=0.45),
                             render_channel(lead, 120, "square", duty=0.5, volume=0.18),
                             render_channel(drums, 120, "noise", volume=0.16))
+    tracks["boss"] = boss_theme()
+    tracks["finale"] = finale_theme()
     return tracks
+
+
+def boss_theme():
+    """Boss fights: A minor, 144 bpm, relentless eighths, harmonic-minor stabs. 8 bars."""
+    bpm = 144
+    prog = ["Am", "Am", "F", "E", "Am", "Dm", "E", "E"]
+    bass, stabs, lead, drums = [], [], [], []
+    riff = [("A4", 0.5), ("C5", 0.5), ("E5", 0.5), ("A5", 0.5), ("G#5", 1), ("E5", 1)]
+    riff2 = [("F5", 0.5), ("E5", 0.5), ("D5", 0.5), ("C5", 0.5), ("B4", 1), ("G#4", 1)]
+    for i, chord in enumerate(prog):
+        root = BASS_ROOT[chord]
+        bass += [(root, 0.5), (root, 0.5), (octave_up(root), 0.5), (root, 0.5)] * 2
+        tones = [octave_up(n) for n in CHORDS[chord]]
+        stabs += [(tones[0], 0.25), ("-", 0.75), (tones[2], 0.25), ("-", 0.75)] * 2
+        lead += riff if i % 2 == 0 else riff2
+        drums += [("K", 0.5), ("H", 0.5), ("S", 0.5), ("K", 0.5), ("K", 0.5), ("H", 0.5), ("S", 0.5), ("S", 0.5)]
+    return mix(render_channel(bass, bpm, "saw", volume=0.3),
+               render_channel(stabs, bpm, "square", duty=0.5, volume=0.12),
+               render_channel(lead, bpm, "square", duty=0.25, volume=0.2),
+               render_channel(drums, bpm, "noise", volume=0.18))
+
+
+def finale_theme():
+    """Joint finale: triumphant A major, 108 bpm, 8 bars (loops under the credits)."""
+    bpm = 108
+    chords = {"A": ["A3", "C#4", "E4"], "D": ["D3", "F#3", "A3"], "E": ["E3", "G#3", "B3"], "F#m": ["F#3", "A3", "C#4"]}
+    roots = {"A": "A1", "D": "D2", "E": "E2", "F#m": "F#1"}
+    prog = ["A", "E", "F#m", "D", "A", "D", "E", "A"]
+    bass, arp, lead, drums = [], [], [], []
+    melody = [
+        [("E5", 1), ("A5", 1), ("C#6", 1.5), ("B5", 0.5)], [("B5", 2), ("G#5", 1), ("E5", 1)],
+        [("F#5", 1), ("A5", 1), ("C#6", 1), ("E6", 1)], [("D6", 2), ("A5", 2)],
+        [("C#6", 1.5), ("B5", 0.5), ("A5", 1), ("E5", 1)], [("F#5", 1), ("A5", 1), ("D6", 2)],
+        [("E6", 1), ("D6", 1), ("C#6", 1), ("B5", 1)], [("A5", 4)],
+    ]
+    for i, chord in enumerate(prog):
+        root = roots[chord]
+        bass += [(root, 1), (octave_up(root), 1), (root, 1), (octave_up(root), 1)]
+        tones = [octave_up(n) for n in chords[chord]]
+        arp += [(n, 0.5) for n in tones + [octave_up(tones[0])] + tones[::-1][:3] + [tones[1]]]
+        lead += melody[i]
+        drums += [("K", 1), ("H", 0.5), ("H", 0.5), ("S", 1), ("H", 0.5), ("K", 0.5)]
+    return mix(render_channel(bass, bpm, "triangle", volume=0.45),
+               render_channel(arp, bpm, "square", duty=0.125, volume=0.1),
+               render_channel(lead, bpm, "square", duty=0.5, volume=0.2),
+               render_channel(drums, bpm, "noise", volume=0.15))
 
 
 def main():

@@ -6,8 +6,12 @@ extends Area2D
 
 ## Emitted when a hit is accepted; `hitbox` tells the source (for knockback).
 signal hurt(hitbox: Hitbox, damage_taken: int)
+## Emitted when `blocker` stopped a hit (shields).
+signal blocked(hitbox: Hitbox)
 
 @export var health: HealthComponent
+## Optional shield: func(hitbox) -> bool. Returning true cancels the hit.
+var blocker: Callable = Callable()
 
 
 func _init() -> void:
@@ -27,6 +31,10 @@ func _physics_process(_delta: float) -> void:
 
 ## Applies a hit (also callable directly, e.g. by tests or scripted events).
 func receive(hitbox: Hitbox) -> void:
+	if blocker.is_valid() and blocker.call(hitbox):
+		hitbox.register_hit(self)
+		blocked.emit(hitbox)
+		return
 	var taken := health.damage(hitbox.damage)
 	hitbox.register_hit(self)
 	hurt.emit(hitbox, taken)

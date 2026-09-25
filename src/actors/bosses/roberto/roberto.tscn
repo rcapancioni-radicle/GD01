@@ -1,0 +1,101 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/data/enemies/roberto.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/roberto.gd" id="3_boss"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/wait.gd" id="10_wait"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/intro.gd" id="11_intro"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/boss_idle.gd" id="12_idle"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/defeated.gd" id="13_defeated"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/quotes.gd" id="14_quotes"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/handshake.gd" id="15_hand"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/call_back.gd" id="16_call"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/clauses.gd" id="17_clauses"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/lunch.gd" id="18_lunch"]
+[ext_resource type="Script" path="res://src/actors/bosses/roberto/invoices.gd" id="19_invoices"]
+[ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="4_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(24, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(30, 84)
+
+[sub_resource type="RectangleShape2D" id="Shape_contact"]
+size = Vector2(22, 74)
+
+[sub_resource type="RectangleShape2D" id="Shape_grab"]
+size = Vector2(28, 26)
+
+[node name="Roberto" instance=ExtResource("1_base")]
+script = ExtResource("3_boss")
+data = ExtResource("2_data")
+boss_id = &"roberto"
+title_key = "BOSS_ROBERTO_TITLE"
+intro_key = "BOSS_ROBERTO_INTRO"
+defeat_key = "BOSS_ROBERTO_DEFEAT"
+stamp_key = "BOSS_ROBERTO_STAMP"
+taunt_keys = Array[String](["BOSS_ROBERTO_TAUNT_1", "BOSS_ROBERTO_TAUNT_2", "BOSS_ROBERTO_TAUNT_3"])
+phase1_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Lunch"])
+phase2_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Invoices"])
+
+[node name="Body" parent="." index="0"]
+position = Vector2(0, -40)
+shape = SubResource("Shape_body")
+
+[node name="Sprite" parent="Facing" index="0"]
+position = Vector2(0, -48)
+
+[node name="Shape" parent="Hurtbox" index="0"]
+position = Vector2(0, -42)
+shape = SubResource("Shape_hurt")
+
+[node name="Shape" parent="ContactHitbox" index="0"]
+position = Vector2(0, -38)
+shape = SubResource("Shape_contact")
+
+[node name="GrabHitbox" type="Area2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(26, -50)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_hitbox")
+active = false
+hit_stop = 0.08
+steal_budget = 30
+
+[node name="Shape" type="CollisionShape2D" parent="Facing/GrabHitbox"]
+shape = SubResource("Shape_grab")
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wait")
+
+[node name="Wait" type="Node" parent="StateMachine"]
+script = ExtResource("10_wait")
+
+[node name="Intro" type="Node" parent="StateMachine"]
+script = ExtResource("11_intro")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("12_idle")
+
+[node name="Defeated" type="Node" parent="StateMachine"]
+script = ExtResource("13_defeated")
+
+[node name="Quotes" type="Node" parent="StateMachine"]
+script = ExtResource("14_quotes")
+
+[node name="Handshake" type="Node" parent="StateMachine"]
+script = ExtResource("15_hand")
+
+[node name="CallBack" type="Node" parent="StateMachine"]
+script = ExtResource("16_call")
+
+[node name="Clauses" type="Node" parent="StateMachine"]
+script = ExtResource("17_clauses")
+
+[node name="Lunch" type="Node" parent="StateMachine"]
+script = ExtResource("18_lunch")
+
+[node name="Invoices" type="Node" parent="StateMachine"]
+script = ExtResource("19_invoices")

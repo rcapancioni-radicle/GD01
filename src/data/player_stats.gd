@@ -51,6 +51,9 @@ extends Resource
 @export var card_homing_turn: float = 7.0
 @export var card_homing_range: float = 160.0
 
+## "Contratto firmato" (beating Roberto): a shield that stops one hit, then recharges.
+@export var contract_recharge: float = 8.0
+
 @export_group("SELECT (Radicle DB)")
 @export var select_damage: int = 2
 @export var select_length: float = 220.0

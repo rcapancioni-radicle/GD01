@@ -34,5 +34,7 @@ signal banner_requested(text: String)
 signal dialogue_requested(speaker: String, text: String)
 
 # --- Bosses ---
+signal boss_started(title: String, max_health: int)
+signal boss_health_changed(current: int, maximum: int)
 signal boss_defeated(boss_id: StringName)
 signal all_bosses_defeated

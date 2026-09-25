@@ -30,6 +30,14 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
+## Hidden and inactive until enabled (e.g. after the boss of the floor).
+func set_enabled(enabled: bool) -> void:
+	visible = enabled
+	set_deferred(&"monitoring", enabled)
+	if enabled:
+		Fx.sparks(self, global_position + Vector2(0, -24))
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if _done or not body is Player:
 		return

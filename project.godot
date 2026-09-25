@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="GD01"
+config/name="Radicle: Il Progetto"
 config/description="Radicle promotional coin-op action platformer (R&D)."
 run/main_scene="res://src/ui/boot/boot.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
