@@ -145,6 +145,20 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
   - sconfitto, **firma il contratto** e stringe la mano al cliente.
 - Le mosse vanno personalizzate con tratti fisici e frasi tipiche reali (vedi §10).
 
+#### Scheda aspetto — Roberto
+Foto di riferimento locale in `docs/reference/roberto.png` (esclusa da git).
+- **Capelli:** corti, castano scuro brizzolato, fronte alta, taglio ordinato.
+- **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
+- **Barba:** corta e curata, **sale e pepe** (grigia con zone più scure), baffi uniti al pizzetto.
+- **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
+  sicuro di sé, elegante ma informale.
+- **Espressione:** sorriso sicuro e un po' sornione, perfetto per un villain "gentile" della trattativa.
+- **In pixel art:** silhouette nera del blazer con triangolo bianco della camicia, occhiali neri su pelle calda, barba grigia.
+  In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
+
+#### Scheda aspetto — Angelo
+Da fornire (foto e tratti).
+
 ### 4.3 Icone della Silicon Valley (NPC da liberare)
 Sono bloccate in una riunione infinita; liberate, danno un consiglio o un oggetto.
 Poiché il gioco è **promozionale e pubblico**, le icone sono rese come **omaggi riconoscibili ma non nominati**:
@@ -211,7 +225,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
-1. **Angelo e Roberto:** tratti fisici (barba, occhiali, capelli, abbigliamento), tic e frasi tipiche per personalizzare sprite e mosse.
+1. **Angelo:** foto e tratti. **Roberto:** aspetto definito, mancano tic e frasi tipiche per le mosse e le battute pre-combattimento.
 2. **Brand:** file del logo, colori, claim e sito (fino ad allora si usano placeholder).
 3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?
