@@ -146,8 +146,8 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 - Le mosse vanno personalizzate con tratti fisici e frasi tipiche reali (vedi §10).
 
 #### Scheda aspetto — Roberto
-Foto di riferimento locale in `docs/reference/roberto.png` (esclusa da git).
-- **Capelli:** corti, castano scuro brizzolato, fronte alta, taglio ordinato.
+Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).
+- **Capelli:** molto corti, **brizzolati tendenti al grigio**, fronte alta, taglio ordinato.
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
 - **Barba:** corta e curata, **sale e pepe** (grigia con zone più scure), baffi uniti al pizzetto.
 - **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
@@ -155,6 +155,13 @@ Foto di riferimento locale in `docs/reference/roberto.png` (esclusa da git).
 - **Espressione:** sorriso sicuro e un po' sornione, perfetto per un villain "gentile" della trattativa.
 - **In pixel art:** silhouette nera del blazer con triangolo bianco della camicia, occhiali neri su pelle calda, barba grigia.
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
+- **Tic degli occhiali** (dalla seconda foto, con gli occhiali agganciati alla camicia): li **toglie e li rimette**.
+  In gioco diventa una meccanica leggibile:
+  - **occhiali agganciati alla camicia** = fase "cordiale": sorriso largo, occhi socchiusi, attacchi lenti;
+  - **si infila gli occhiali** = "leggiamo bene il contratto": parte l'attacco delle **clausole** ed è il segnale (tell) per il giocatore;
+  - fase 2 ("ultima offerta"): occhiali sempre indossati.
+- **Varianti di abbigliamento:** blazer nero + camicia bianca (look principale da boss) oppure camicia azzurra a
+  microfantasia con badge (look "evento"). Il boss usa il blazer; il look evento resta per un eventuale cameo.
 
 #### Scheda aspetto — Angelo
 Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escluse da git).
@@ -178,7 +185,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
 | Colore dominante | Azzurro camicia | Nero blazer + bianco |
-| Viso | Barba scura piena, niente occhiali | Occhiali neri, barba sale e pepe |
+| Viso | Barba scura piena, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
 | Stile | Maniche arrotolate, badge | Giacca, camicia aperta |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 
