@@ -144,4 +144,6 @@ func _on_tell_timeout() -> void:
 	var sprite := _angelo if _tell_turn == 0 else _roberto
 	_tell_turn = 1 - _tell_turn
 	sprite.play(&"tell")
-	get_tree().create_timer(TELL_TIME).timeout.connect(func() -> void: sprite.play(&"idle"))
+	# Bound method, not a lambda: if the title is freed first (START during the tell),
+	# Godot drops the connection instead of calling into a freed sprite (crash in release).
+	get_tree().create_timer(TELL_TIME).timeout.connect(sprite.play.bind(&"idle"))

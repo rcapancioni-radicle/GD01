@@ -111,6 +111,10 @@ docs/          GDD e note di design
   COMMIT/ROLLBACK, spawner, tally a fine livello (`end_of_level_side_effects = false` nei test).
 - Le entità che possono esporre `configure_from_map(map, cell)` e `guaranteed_records()` (conteggio dei dati %).
 - Ordine di disegno: sfondi (Parallax2D) a `z_index = -10`, decorazioni ed entità statiche a `-1`, attori a `0`.
+- **Mai lambda su timer della SceneTree o su segnali degli autoload** (`get_tree().create_timer(...).timeout.connect(func...)`,
+  `EventBus.x.connect(func...)`): sopravvivono al nodo che le ha create e, dopo un cambio scena, chiamano oggetti
+  distrutti, con **crash nelle build release**. Usare metodi (`sprite.play.bind(&"idle")`, `_on_evento`) o
+  `Boss.spawn_later()`. Lo verifica `test_code_rules.gd`.
 - Mai creare/aggiungere corpi fisici dentro un callback fisico (`body_entered`, ecc.): usare `call_deferred`
   (vedi `Pickup.spawn`, `LockedCabinet`, `LevelExit`).
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).

@@ -30,6 +30,8 @@ var level: Level
 var active: bool = false
 
 var _last_attack: StringName = &""
+## Nodes scheduled by spawn_later() and not in the tree yet.
+var _pending: Array[Node2D] = []
 
 
 ## Short i-frames after each hit: button mashing can't melt a partner.
@@ -98,8 +100,32 @@ func spawn(node: Node2D, at: Vector2) -> Node2D:
 	return node
 
 
+## Spawns `node` after `delay` seconds (game time). The timer is connected to a
+## method of the boss, so it is dropped automatically if the boss goes away.
+func spawn_later(node: Node2D, at: Vector2, delay: float) -> void:
+	_pending.append(node)
+	get_tree().create_timer(delay, false).timeout.connect(_spawn_pending.bind(node, at))
+
+
+func _spawn_pending(node: Node2D, at: Vector2) -> void:
+	if node in _pending:
+		_pending.erase(node)
+		spawn(node, at)
+
+
+func _exit_tree() -> void:
+	_free_pending()
+
+
+func _free_pending() -> void:
+	for node in _pending:
+		node.free()
+	_pending.clear()
+
+
 ## The client lost a life during the fight: back to the start, full health.
 func reset_fight() -> void:
+	_free_pending()
 	for node in get_tree().get_nodes_in_group(&"boss_fx"):
 		node.queue_free()
 	active = false

@@ -26,7 +26,6 @@ func physics_update(delta: float) -> void:
 			var x := clampf(b.global_position.x + offset, b.arena.position.x + 20.0, b.arena.end.x - 20.0)
 			var clause := ClauseBarrier.new()
 			b.spawn(clause, Vector2(x, b.floor_y()))
-			b.get_tree().create_timer(LIFETIME, false).timeout.connect(
-				func() -> void: if is_instance_valid(clause): clause.tear())
+			b.get_tree().create_timer(LIFETIME, false).timeout.connect(clause.tear)
 	if time >= b.timed(TELL) + 1.0:
 		back_to_idle()

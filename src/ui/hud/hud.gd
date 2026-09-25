@@ -363,14 +363,20 @@ func _build_boss_bar() -> void:
 	_boss_fill.color = Color("#AF2318")
 	_boss_fill.size = Vector2(200, 6)
 	frame.add_child(_boss_fill)
-	EventBus.boss_started.connect(func(title: String, maximum: int) -> void:
-		_boss_name.text = title
-		_boss_fill.size.x = 200.0
-		_boss_box.visible = true)
-	EventBus.boss_health_changed.connect(func(current: int, maximum: int) -> void:
-		_boss_fill.size.x = 200.0 * current / maximum
-		if current <= 0:
-			get_tree().create_timer(1.5).timeout.connect(_boss_box.hide))
+	EventBus.boss_started.connect(_on_boss_started)
+	EventBus.boss_health_changed.connect(_on_boss_health_changed)
+
+
+func _on_boss_started(title: String, _maximum: int) -> void:
+	_boss_name.text = title
+	_boss_fill.size.x = 200.0
+	_boss_box.visible = true
+
+
+func _on_boss_health_changed(current: int, maximum: int) -> void:
+	_boss_fill.size.x = 200.0 * current / maximum
+	if current <= 0:
+		get_tree().create_timer(1.5).timeout.connect(_boss_box.hide)
 
 
 func boss_bar_ratio() -> float:
