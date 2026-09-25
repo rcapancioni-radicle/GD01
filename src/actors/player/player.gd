@@ -357,6 +357,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
 	_flash.flash()
+	GameManager.break_combo()
 	AudioManager.sfx(&"hurt")
 	Juice.hit_stop(maxf(stats.hurt_hit_stop, hitbox.hit_stop))
 	Juice.shake(stats.hurt_shake)

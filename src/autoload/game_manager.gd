@@ -19,6 +19,9 @@ var banked_records_total: int = 0
 var badges: int = 0
 ## Silicon Valley icons freed in this run.
 var icons_freed: int = 0
+## Combo: hits in a row without being hit; raises the score multiplier.
+var combo_hits: int = 0
+var _combo_left: float = 0.0
 ## Store upgrades bought in this run: id -> count (kept on continue).
 var upgrades: Dictionary[StringName, int] = {}
 ## Game flow between scenes: score waiting for initials, rank to highlight.
@@ -81,11 +84,45 @@ func reset_run() -> void:
 	badges = 0
 	icons_freed = 0
 	upgrades.clear()
+	break_combo()
 	defeated_bosses.clear()
 	_emit_all()
 
 
 # --- Score ---
+
+func _process(delta: float) -> void:
+	if _combo_left > 0.0:
+		_combo_left -= delta
+		if _combo_left <= 0.0:
+			break_combo()
+
+
+## A hit landed on a manager or a partner: the combo grows.
+func register_hit() -> void:
+	combo_hits += 1
+	_combo_left = config.combo_window
+	EventBus.combo_changed.emit(combo_hits, combo_multiplier())
+
+
+## The client was hit (or the window expired): back to x1.
+func break_combo() -> void:
+	if combo_hits == 0:
+		return
+	combo_hits = 0
+	_combo_left = 0.0
+	EventBus.combo_changed.emit(0, 1)
+
+
+func combo_multiplier() -> int:
+	return mini(1 + combo_hits / config.combo_step, config.combo_max_multiplier)
+
+
+## Adds points multiplied by the combo. Returns the points actually gained.
+func add_combo_score(points: int) -> int:
+	var gained := points * combo_multiplier()
+	add_score(gained)
+	return gained
 
 func add_score(points: int) -> void:
 	if points <= 0:

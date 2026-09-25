@@ -8,6 +8,7 @@ const LEVEL_1 := "res://src/level/level_1/level_1.tscn"
 const LEADERBOARD := "res://src/ui/leaderboard/leaderboard.tscn"
 const INITIALS := "res://src/ui/initials/initials_entry.tscn"
 const DEMO := "res://src/ui/attract/attract_demo.tscn"
+const HOW_TO_PLAY := "res://src/ui/howto/how_to_play.tscn"
 ## Radicle atrium, where the client comes back between the two partners.
 const HUB := "res://src/level/hub/hub.tscn"
 const FINALE := "res://src/ui/finale/finale.tscn"

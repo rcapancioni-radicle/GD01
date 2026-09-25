@@ -21,6 +21,7 @@ signal budget_changed(budget: int)
 signal lives_changed(lives: int)
 signal records_changed(collected: int, total: int)
 signal badges_changed(badges: int)
+signal combo_changed(hits: int, multiplier: int)
 signal upgrade_bought(id: StringName)
 
 # --- Player ---

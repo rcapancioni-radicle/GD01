@@ -143,6 +143,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
 	flash.flash()
+	GameManager.register_hit()
 	AudioManager.sfx(&"hit", 0.1)
 	Fx.paper_burst(self, hitbox.global_position, 4)
 	Juice.hit_stop(hitbox.hit_stop)
@@ -159,6 +160,6 @@ func _on_died() -> void:
 
 ## Bosses are not "out of the meeting": the Defeated state handles the ending.
 func finish_defeat() -> void:
-	GameManager.add_score(data.score)
-	Fx.score_popup(self, global_position + Vector2(0, -sprite_height() - 8), "%d" % data.score)
+	var gained := GameManager.add_combo_score(data.score)
+	Fx.score_popup(self, global_position + Vector2(0, -sprite_height() - 8), "%d" % gained)
 	finished.emit(self)

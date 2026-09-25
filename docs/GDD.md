@@ -318,6 +318,15 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 - **Rimandate (idee per un seguito):** `PUT`/`DELETE` e DEADLOCK di Angelo; upselling e canone annuale di Roberto;
   Radicle Low-Code.
 
+## 4quater. Migliorie per lo stand (pacchetto 1)
+- **Kiosk:** 60 s senza toccare i comandi durante una partita → "SEI ANCORA LÌ?" a 10 s dalla fine, poi titolo
+  (`idle_return_seconds` in `game_config.tres`, 0 = disattivato).
+- **COME SI GIOCA:** comandi, oggetti e obiettivo; nel menu del titolo e nel ciclo attract
+  (titolo → classifica → come si gioca → demo).
+- **Combo:** ogni 5 colpi di fila senza essere colpiti il moltiplicatore sale (fino a ×4) e vale sui punti dei
+  manager, dei soci e delle sagome; si azzera se il cliente viene colpito o dopo 3 s senza colpi.
+- **Grafica:** contorno scuro di 1 px su personaggi, oggetti e proiettili; ombre a due toni sugli abiti.
+
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
 **Zona A — L'azienda del cliente** (il caos da cui fuggire)

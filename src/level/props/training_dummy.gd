@@ -18,7 +18,8 @@ func _ready() -> void:
 
 
 func _on_hurt(_hitbox: Hitbox, damage_taken: int) -> void:
-	GameManager.add_score(score_per_hit * damage_taken)
+	GameManager.register_hit()
+	GameManager.add_combo_score(score_per_hit * damage_taken)
 	_sprite.play(&"hit")
 	var tween := create_tween()
 	tween.tween_property(_sprite, "position:x", 2.0, 0.03)

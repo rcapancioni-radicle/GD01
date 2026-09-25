@@ -135,9 +135,10 @@ func play_animation(animation: StringName) -> void:
 ## Called by the Out state when its animation ends.
 func finish_defeat() -> void:
 	var center := global_position + Vector2(0, -sprite_height() * 0.5)
-	GameManager.add_score(data.score)
+	var gained := GameManager.add_combo_score(data.score)
+	var multiplier := gained / maxi(data.score, 1)
 	Fx.paper_burst(self, center, 18)
-	Fx.score_popup(self, center + Vector2(0, -12), "%d" % data.score)
+	Fx.score_popup(self, center + Vector2(0, -12), "%d" % gained + (" x%d" % multiplier if multiplier > 1 else ""))
 	Juice.shake(DEFEAT_SHAKE)
 	AudioManager.sfx(&"enemy_out", 0.05)
 	var parent := get_parent()
@@ -153,6 +154,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
 	flash.flash()
+	GameManager.register_hit()
 	AudioManager.sfx(&"hit", 0.1)
 	Fx.paper_burst(self, hitbox.global_position, 5)
 	Juice.hit_stop(DEFEAT_HIT_STOP if health.is_dead() else hitbox.hit_stop)

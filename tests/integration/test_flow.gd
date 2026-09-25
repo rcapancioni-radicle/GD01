@@ -183,3 +183,13 @@ func test_attract_demo_runs_without_errors() -> void:
 	await wait_physics_frames(120)
 	assert_true(demo.level.player.global_position.x > demo.level.map.cell_bottom_center(demo.level.map.spawn).x,
 		"the demo client moves on its own")
+
+
+func test_how_to_play_screen_builds() -> void:
+	var howto: Control = load("res://src/ui/howto/how_to_play.tscn").instantiate()
+	howto.change_scene_when_done = false
+	add_child_autofree(howto)
+	var texts := howto.get_children().filter(func(n: Node) -> bool: return n is Label).map(func(l: Label) -> String: return l.text)
+	assert_true(tr("HOWTO_GOAL") in texts)
+	for label: Label in howto.get_children().filter(func(n: Node) -> bool: return n is Label):
+		assert_lte(label.position.x + label.get_minimum_size().x, 384.0 + 1.0, "'%s' fits on screen" % label.text)

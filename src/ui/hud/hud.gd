@@ -54,6 +54,7 @@ var _boss_fill: ColorRect
 @onready var _debug: Label = %Debug
 @onready var _hi: Label = %Hi
 @onready var _select: Label = %Select
+@onready var _combo: Label = %Combo
 
 
 func _ready() -> void:
@@ -69,6 +70,8 @@ func _ready() -> void:
 	_hi.text = tr("HUD_HI") % SaveManager.top_score()
 	_select.text = tr("HUD_SELECT")
 	_select.visible = false
+	_combo.visible = false
+	EventBus.combo_changed.connect(_on_combo_changed)
 	_build_pause_menu()
 	_build_continue_screen()
 	_build_boss_bar()
@@ -411,6 +414,18 @@ func _on_deadline_changed(seconds_left: int) -> void:
 	_deadline.modulate = WARNING_COLOR if warning else Color.WHITE
 	# Blink in the last seconds.
 	_deadline.self_modulate.a = 0.35 if warning and seconds_left % 2 == 1 else 1.0
+
+
+func _on_combo_changed(hits: int, multiplier: int) -> void:
+	_combo.visible = multiplier > 1
+	_combo.text = tr("HUD_COMBO") % [multiplier, hits]
+	if multiplier > 1 and hits % GameManager.config.combo_step == 0:
+		_combo.scale = Vector2(1.5, 1.5)
+		create_tween().tween_property(_combo, "scale", Vector2.ONE, 0.15)
+
+
+func combo_text() -> String:
+	return _combo.text if _combo.visible else ""
 
 
 func _on_score_changed(score: int) -> void:

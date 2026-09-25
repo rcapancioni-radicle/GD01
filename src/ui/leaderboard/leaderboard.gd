@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	if GameManager.last_rank >= 0 and GameManager.last_rank < _rows.size():
 		_rows[GameManager.last_rank].visible = int(_time * 4.0) % 2 == 0
 	if _time >= SHOW_SECONDS:
-		_leave(Scenes.DEMO if GameManager.attract_mode else Scenes.TITLE)
+		_leave(Scenes.HOW_TO_PLAY if GameManager.attract_mode else Scenes.TITLE)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -16,6 +16,9 @@ RADICLE_RED="#AF2318"
 DANGER="#FF9A3C"      # hurt tint: danger is orange/yellow, never Radicle red
 SKIN="#E0A882"; SKIN_R="#D9A07E"; SKIN_A="#D29A74"
 BLACK="#141414"; WHITE="#EEEEEE"; SHOES="#1A1A1A"; NONE="none"
+INK="#0A0C12"         # 1px outline around sprites (readability on dark backdrops)
+SHADE="#00000040"     # back-side shading (two-tone pixel art)
+LIGHT="#FFFFFF33"     # small highlights
 
 # --- Person renderer (32x48 base frame) ------------------------------------
 # person OUT POSE SUIT SHIRT TIE SKIN HAIR BEARD GLASSES PANTS STYLE PROP
@@ -95,6 +98,11 @@ person() {
                                 -draw "point 13,$((8+y))" -draw "point 16,$((8+y))" -draw "point 19,$((8+y))" \
                                 -fill "#CFE0EE" -draw "point 14,$((8+y))" -draw "point 17,$((8+y))" \
                                 -fill "$BLACK" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
+  # Two-tone shading: the back side (left, the client faces right) is darker.
+  a+=(-fill "$SHADE" -draw "rectangle 9,$((15+y)) 10,$torso_bot" \
+      -draw "rectangle $((10+lx)),$legs_top $((11+lx)),$legs_bot" \
+      -draw "rectangle 12,$((5+y)) 12,$((12+y))" \
+      -fill "$LIGHT" -draw "rectangle 16,$((2+y)) 18,$((2+y))" -draw "rectangle 20,$((16+y)) 21,$((17+y))")
   # Front arm + prop
   local hand_x=22 prop_x=23 prop_y=29
   case $arm in
@@ -128,6 +136,20 @@ person() {
 
 # strip OUT FRAME...  -> horizontal sprite sheet
 strip() { local out=$1; shift; magick "$@" +repage +append +repage "PNG32:$out"; }
+
+# outline_sheet FILE FRAME_W FRAME_H: adds a 1px dark outline to every frame of a sheet
+# (frame by frame, so outlines never bleed into the next frame).
+outline_sheet() {
+  local file=$1 fw=$2 fh=$3 frames=() w i
+  w=$(magick identify -format "%w" "$file")
+  for (( i = 0; i < w / fw; i++ )); do
+    magick "$file" -crop "${fw}x${fh}+$((i*fw))+0" +repage \
+      \( +clone -channel A -morphology Dilate Diamond:1 +channel -fill "$INK" -colorize 100 \) \
+      +swap -compose over -composite "PNG32:$TMP/ol_$i.png"
+    frames+=("$TMP/ol_$i.png")
+  done
+  strip "$file" "${frames[@]}"
+}
 
 mkdir -p assets/sprites/{player,enemies,bosses,npc,deco,pickups} assets/tiles assets/backgrounds assets/brand
 
@@ -433,6 +455,34 @@ magick assets/brand/radicle_logo_white.png \( assets/brand/radicle_logo.png -cro
   -geometry +0+152 -composite -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_title.png"
 magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.ttf -pointsize 72 \
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
+
+# --- Outlines on characters, pickups and projectiles ---------------------------
+while read -r f fw fh; do outline_sheet "$f" "$fw" "$fh"; done <<'LIST'
+assets/sprites/player/client.png 32 48
+assets/sprites/enemies/micromanager.png 32 48
+assets/sprites/enemies/excel_keeper.png 32 48
+assets/sprites/enemies/manager_in_call.png 32 32
+assets/sprites/bosses/angelo.png 64 96
+assets/sprites/bosses/roberto.png 64 96
+assets/sprites/props/training_dummy.png 32 48
+assets/sprites/npc/visionary.png 32 48
+assets/sprites/npc/hoodie_founder.png 32 48
+assets/sprites/npc/pc_pioneer.png 32 48
+assets/sprites/npc/garage_founder.png 32 48
+assets/sprites/npc/rocket_founder.png 32 48
+assets/sprites/pickups/budget.png 10 10
+assets/sprites/pickups/record.png 10 10
+assets/sprites/pickups/patch.png 10 10
+assets/sprites/pickups/badge.png 10 10
+assets/sprites/pickups/extension.png 10 10
+assets/sprites/pickups/backup.png 10 10
+assets/sprites/projectiles/business_card.png 8 8
+assets/sprites/projectiles/excel_sheet.png 8 8
+assets/sprites/boss_fx/quote.png 12 10
+assets/sprites/boss_fx/invoice.png 12 10
+assets/sprites/boss_fx/package.png 12 12
+assets/sprites/boss_fx/clause.png 16 32
+LIST
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
 OUTPUTS=(assets/sprites/*/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png

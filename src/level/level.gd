@@ -100,6 +100,10 @@ func _ready() -> void:
 	hud.continue_expired.connect(_on_continue_expired)
 	hud.quit_to_title_requested.connect(_on_quit_to_title)
 	_apply_theme(map.theme_at(map.spawn.x), true)
+	if end_of_level_side_effects and GameManager.config.idle_return_seconds > 0.0:
+		var watchdog := IdleWatchdog.new()
+		watchdog.limit = GameManager.config.idle_return_seconds
+		add_child(watchdog)
 	EventBus.level_started.emit(level_id)
 
 

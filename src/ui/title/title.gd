@@ -1,8 +1,8 @@
 extends Control
 ## Coin-op title screen: logo, hi score, the two partners as peers and the
-## client; menu (play, high scores, options, quit). With no credits (and free
-## play off) it shows INSERT COIN. Idle for a while -> attract mode
-## (leaderboard -> demo -> title).
+## client; menu (play, how to play, high scores, options, quit). With no credits
+## (and free play off) it shows INSERT COIN. Idle for a while -> attract mode
+## (leaderboard -> how to play -> demo -> title).
 
 const BLINK_TIME := 0.5
 ## Seconds between the bosses' idle "tell" animations (they alternate).
@@ -38,11 +38,12 @@ func _ready() -> void:
 		sprite.sprite_frames = SpriteSheets.get_frames(pair[1])
 		sprite.play(&"idle")
 	_menu = MenuList.new()
-	_menu.position = Vector2(150, 102)
+	_menu.position = Vector2(142, 100)
 	_menu.add_theme_constant_override(&"separation", 3)
 	add_child(_menu)
 	var rows: Array[Callable] = [
 		func() -> String: return tr("MENU_PLAY"),
+		func() -> String: return tr("MENU_HOW_TO"),
 		func() -> String: return tr("MENU_LEADERBOARD"),
 		func() -> String: return tr("MENU_OPTIONS"),
 	]
@@ -110,12 +111,15 @@ func _on_chosen(row: int) -> void:
 			_try_start()
 		1:
 			if change_scene_on_start:
+				SceneLoader.change_scene(Scenes.HOW_TO_PLAY)
+		2:
+			if change_scene_on_start:
 				GameManager.last_rank = -1
 				SceneLoader.change_scene(Scenes.LEADERBOARD)
-		2:
+		3:
 			_menu.active = false
 			_options.open()
-		3:
+		4:
 			get_tree().quit()
 
 

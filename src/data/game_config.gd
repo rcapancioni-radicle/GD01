@@ -12,6 +12,17 @@ extends Resource
 @export var free_play: bool = true
 @export var max_credits: int = 9
 
+@export_group("Kiosk")
+## Nobody touching the controls for this long during a game -> back to the title (0 = off).
+@export var idle_return_seconds: float = 60.0
+
+@export_group("Combo")
+## Hits in a row (without being hit) to raise the score multiplier by one.
+@export var combo_step: int = 5
+@export var combo_max_multiplier: int = 4
+## Seconds without a hit before the combo ends.
+@export var combo_window: float = 3.0
+
 @export_group("Run")
 @export var starting_lives: int = 3
 @export var starting_budget: int = 0
