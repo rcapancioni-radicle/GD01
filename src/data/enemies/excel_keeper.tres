@@ -28,5 +28,6 @@ detection_range = 190.0
 attack_range = 56.0
 knockback_scale = 0.8
 hurt_time = 0.25
+weakness = &"select"
 bubble_key = "BUBBLE_WHO_EDITED"
 drops = Array[ExtResource("2_drop")]([SubResource("Drop_record"), SubResource("Drop_budget")])

@@ -16,6 +16,10 @@ extends Resource
 @export var knockback_scale: float = 1.0
 @export var hurt_time: float = 0.25
 @export var flying: bool = false
+## Attack kind (Hitbox.kind) that hits this manager's weak spot, "" = none.
+## Tied to the Radicle modules: charged swing (ERP), SELECT (DB), cards (CRM).
+@export var weakness: StringName = &""
+@export var weakness_multiplier: int = 2
 ## Localization key of the line shown in the speech bubble ("" = none).
 @export var bubble_key: String = ""
 @export var drops: Array[DropEntry] = []

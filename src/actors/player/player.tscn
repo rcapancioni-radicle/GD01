@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="2_hitbox"]
@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://src/core/juice/hit_flash.gd" id="14_flash"]
 [ext_resource type="Script" path="res://src/core/juice/camera_shake.gd" id="15_shake"]
 [ext_resource type="Script" path="res://src/actors/player/states/select.gd" id="16_select"]
+[ext_resource type="Script" path="res://src/actors/player/states/dash.gd" id="17_dash"]
+[ext_resource type="Script" path="res://src/actors/player/states/charge.gd" id="18_charge"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(12, 40)
@@ -139,3 +141,9 @@ script = ExtResource("13_dead")
 
 [node name="Select" type="Node" parent="StateMachine"]
 script = ExtResource("16_select")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("17_dash")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("18_charge")

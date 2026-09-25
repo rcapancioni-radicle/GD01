@@ -12,6 +12,8 @@ signal blocked(hitbox: Hitbox)
 @export var health: HealthComponent
 ## Optional shield: func(hitbox) -> bool. Returning true cancels the hit.
 var blocker: Callable = Callable()
+## Optional: func(hitbox) -> int, the damage actually dealt (weak spots).
+var damage_modifier: Callable = Callable()
 
 
 func _init() -> void:
@@ -35,6 +37,7 @@ func receive(hitbox: Hitbox) -> void:
 		hitbox.register_hit(self)
 		blocked.emit(hitbox)
 		return
-	var taken := health.damage(hitbox.damage)
+	var amount := int(damage_modifier.call(hitbox)) if damage_modifier.is_valid() else hitbox.damage
+	var taken := health.damage(amount)
 	hitbox.register_hit(self)
 	hurt.emit(hitbox, taken)

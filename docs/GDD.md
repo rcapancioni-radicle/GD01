@@ -96,6 +96,24 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 - **Colpito:** contraccolpo, 0,35 s senza controllo, 1 s di invulnerabilità lampeggiante. Caduta nel vuoto = morte.
 - Tutti i valori sono in `src/data/player_stats.tres`.
 
+### 3.0bis Profondità del combattimento
+Tre mosse in più, senza aggiungere tasti obbligatori (vanno bene anche sul touch):
+- **Scatto:** tasto dedicato (Shift/L, gamepad B) oppure **doppio tocco** su una direzione. 0,16 s veloce con
+  invulnerabilità (si passa attraverso una presa o un proiettile), uno per salto in aria, cooldown 0,45 s.
+  Finisce con un colpo se si attacca a metà scatto.
+- **Colpo caricato:** tenendo premuto l'attacco dopo il colpo la ventiquattrore si carica (si illumina d'oro
+  quando è pronta, 0,35 s); al rilascio parte un colpo più lento con danno 5, più portata e contraccolpo, senza
+  biglietto. Rilasciato prima non succede niente.
+- **Parata, "Obiezione gestita!":** un colpo nemico che arriva nei primi 0,12 s di un attacco viene annullato:
+  il manager barcolla, i proiettili spariscono, combo e 100 punti. Non si parano i pericoli fissi (cavi, onde
+  di DEPLOY, crateri); i boss non barcollano ma il colpo è comunque annullato.
+- **Punti deboli, legati ai moduli Radicle** (danno doppio, scritta "PUNTO DEBOLE!"):
+  | Manager | Punto debole | Perché |
+  |---|---|---|
+  | Micromanager (tutte le varianti) | colpo caricato | ERP: processi e decisioni nette battono il microcontrollo |
+  | Custode dell'Excel | SELECT | DB: i dati stanno nel database, non nel foglio |
+  | Manager in Call | biglietti da visita | CRM: il contatto giusto chiude la call |
+
 ### 3.1 Il Database come protagonista
 Radicle sviluppa su database relazionale e low-code, quindi il DB è il cuore del gioco, trattato in modo **generico**
 (SQL standard, concetti universali, nessun vendor citato).

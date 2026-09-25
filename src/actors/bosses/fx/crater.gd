@@ -54,6 +54,7 @@ func _open() -> void:
 	_sparks = Hitbox.new()
 	_sparks.collision_layer = PhysicsLayers.ENEMY_HITBOX
 	_sparks.repeat_hits = true
+	_sparks.parryable = false
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
 	(shape.shape as RectangleShape2D).size = Vector2(cells.size() * 16 - 4, 6)

@@ -15,6 +15,7 @@ var _homing_range: float = 0.0
 
 func setup(direction: int, stats: PlayerStats) -> void:
 	damage = stats.card_damage
+	kind = &"card"
 	knockback = 0.5
 	hit_stop = 0.025
 	velocity = Vector2(direction * stats.card_speed, 0.0)

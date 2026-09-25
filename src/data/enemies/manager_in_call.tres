@@ -23,5 +23,6 @@ attack_range = 0.0
 knockback_scale = 0.0
 hurt_time = 0.15
 flying = true
+weakness = &"card"
 bubble_key = "BUBBLE_CAN_YOU_HEAR"
 drops = Array[ExtResource("2_drop")]([SubResource("Drop_record")])

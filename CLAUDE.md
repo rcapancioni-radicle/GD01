@@ -27,6 +27,7 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (i file sono `f00000000.png`, 8 cifre). Stessa demo con trace testuale headless di player e nemici, per tarare i tempi:
   `godot --headless --path . res://tests/visual/combat_trace.tscn --fixed-fps 60 --quit-after 1250`.
   Gli input scriptati usano `InputTimeline` (passi con `t`, `move`, `jump`, `attack`, `call`).
+  Mosse (scatto, colpo caricato, punto debole, parata): `tests/visual/moves_demo.tscn` (`--quit-after 600`).
   Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
   `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`).
   Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
@@ -36,9 +37,11 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 |---|---|---|
 | move_left/right/up/down | Frecce / WASD | D-pad / stick sinistro |
 | (giù) accovacciarsi · (su/giù) scale · (giù + salto) scendere da una piattaforma | | |
+| (tieni attack) colpo caricato · (attack al momento giusto) parata | | |
 | jump | Z / Spazio | A |
 | attack | X / J | X |
 | special (`SELECT`) | C / K | Y |
+| dash (scatto; anche doppio tocco su una direzione) | Shift / L | B |
 | start | Invio / 1 | Start |
 | insert_coin | 5 | Back/Select |
 | pause | Esc / P | Start |
@@ -88,6 +91,9 @@ docs/          GDD e note di design
   5 enemy_hitbox, 6 pickup, 7 ladder, 8 platform (one-way). Il player collide con world + platform.
 - Combattimento a componenti: `Hitbox` (danno, una volta per attivazione; `repeat_hits` per i pericoli fissi) →
   `Hurtbox` (legge le sovrapposizioni ogni frame) → `HealthComponent` (HP, i-frames, `kill()`).
+  `Hitbox.kind` (`melee`, `charged`, `card`, `select`) incontra `EnemyData.weakness` (danno ×2 via
+  `Hurtbox.damage_modifier`); `Hitbox.parryable = false` per i pericoli fissi; parata e scudo passano da
+  `Hurtbox.blocker`. Stati del player in più: `Dash`, `Charge`.
 - Player: `Player` espone primitive (movimento, salto con buffer e coyote time, scale, lancio), gli stati in
   `src/actors/player/states/` decidono. L'input passa da `PlayerInput`: dispositivi, test o `InputTimeline`.
   La StateMachine del player è in `manual_physics`: ordine input → stato → reset dei tasti premuti.

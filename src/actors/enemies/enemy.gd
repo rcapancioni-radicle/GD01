@@ -12,6 +12,8 @@ const DEFEAT_HIT_STOP := 0.08
 const DEFEAT_SHAKE := 0.25
 ## Vertical band (px) in which the player counts as "on the same floor".
 const SAME_FLOOR_BAND := 40.0
+## Extra knockback when the weak spot is hit.
+const WEAK_KNOCKBACK := 1.5
 
 @export var data: EnemyData
 ## Initial facing: -1 left, 1 right.
@@ -24,6 +26,8 @@ var spawn_position: Vector2
 var rng := RandomNumberGenerator.new()
 
 var _player: Player
+## The last hit accepted by the hurtbox matched `data.weakness`.
+var _weak_hit: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var facing_pivot: Node2D = %Facing
@@ -45,6 +49,7 @@ func _ready() -> void:
 	health.reset()
 	contact_hitbox.damage = data.contact_damage
 	contact_hitbox.repeat_hits = true
+	hurtbox.damage_modifier = damage_for
 	hurtbox.hurt.connect(_on_hurt)
 	health.died.connect(_on_died)
 	set_facing(start_facing)
@@ -130,6 +135,22 @@ func play_animation(animation: StringName) -> void:
 		sprite.play(animation)
 
 
+# --- Combat ---
+
+## Damage a hit deals to this manager: doubled on the weak spot (Radicle module).
+func damage_for(hitbox: Hitbox) -> int:
+	_weak_hit = data.weakness != &"" and hitbox.kind == data.weakness
+	return hitbox.damage * (data.weakness_multiplier if _weak_hit else 1)
+
+
+## Parried by the client ("obiezione gestita"): a long stagger, no damage.
+## Bosses (no Hurt state) only flash.
+func stagger(direction: float, strength: float) -> void:
+	flash.flash(Palette.CYAN)
+	if not health.is_dead() and state_machine.has_node(^"Hurt"):
+		state_machine.transition_to(&"Hurt", {"direction": direction, "strength": strength})
+
+
 # --- Defeat ---
 
 ## Called by the Out state when its animation ends.
@@ -157,11 +178,15 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	GameManager.register_hit()
 	AudioManager.sfx(&"hit", 0.1)
 	Fx.paper_burst(self, hitbox.global_position, 5)
+	var knockback := hitbox.knockback
+	if _weak_hit:
+		knockback *= WEAK_KNOCKBACK
+		Fx.score_popup(self, global_position + Vector2(0, -sprite_height() - 4), tr("POPUP_WEAK"), Palette.GOLD)
 	Juice.hit_stop(DEFEAT_HIT_STOP if health.is_dead() else hitbox.hit_stop)
 	if not health.is_dead():
 		var direction := signf(global_position.x - hitbox.global_position.x)
 		state_machine.transition_to(&"Hurt", {"direction": direction if direction != 0.0 else -facing,
-				"strength": hitbox.knockback})
+				"strength": knockback})
 
 
 func _on_died() -> void:

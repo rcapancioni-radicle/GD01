@@ -13,6 +13,7 @@ func _ready() -> void:
 	collision_layer = PhysicsLayers.ENEMY_HITBOX
 	collision_mask = 0
 	hit_stop = 0.06
+	parryable = false        # a wave along the floor: jump it, don't parry it
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
 	(shape.shape as RectangleShape2D).size = Vector2(14, 10)

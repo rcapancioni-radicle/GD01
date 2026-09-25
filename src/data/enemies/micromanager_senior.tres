@@ -28,5 +28,6 @@ detection_range = 150.0
 attack_range = 26.0
 knockback_scale = 1.0
 hurt_time = 0.25
+weakness = &"charged"
 bubble_key = "BUBBLE_GOT_A_MINUTE"
 drops = Array[ExtResource("2_drop")]([SubResource("Drop_budget"), SubResource("Drop_patch")])

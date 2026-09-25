@@ -18,6 +18,11 @@ signal hit_landed(hurtbox: Area2D)
 @export var slow_time: float = 0.0
 ## Optional: budget taken from the client on hit (Roberto's handshake).
 @export var steal_budget: int = 0
+## What kind of attack this is (&"melee", &"charged", &"card", &"select"...):
+## enemies take extra damage from their weakness (EnemyData.weakness).
+@export var kind: StringName = &""
+## The client can parry it ("obiezione gestita"). Fixed hazards are not parryable.
+@export var parryable: bool = true
 @export var active: bool = true:
 	set(value):
 		if value and not active:

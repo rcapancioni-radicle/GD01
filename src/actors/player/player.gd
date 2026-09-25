@@ -6,6 +6,8 @@ extends CharacterBody2D
 
 signal died
 signal health_changed(current: int, maximum: int)
+## A hit was parried ("obiezione gestita").
+signal parried(hitbox: Hitbox)
 
 const CARD_SCENE := preload("res://src/actors/projectiles/business_card.tscn")
 const SELECT_BEAM_SCENE := preload("res://src/actors/projectiles/select_beam.tscn")
@@ -14,6 +16,8 @@ const MELEE_Y_CROUCH := -14.0
 const BLINK_PERIOD_MS := 60
 ## Tolerance (px) to decide if the feet are at the top of a ladder.
 const LADDER_TOP_EPSILON := 2.0
+const AFTERIMAGE_COLOR := Color(0.55, 0.85, 1.0, 0.55)
+const AFTERIMAGE_FADE := 0.18
 
 @export var stats: PlayerStats = preload("res://src/data/player_stats.tres")
 ## Read keyboard/gamepad. Disable to drive `input` from code (tests, attract demo).
@@ -38,6 +42,14 @@ var _was_on_floor: bool = true
 ## Horizontal push applied for one frame (e.g. the Database pulling the client).
 var _push: float = 0.0
 var _contract_cooldown_left: float = 0.0
+var _dash_cooldown_left: float = 0.0
+var _air_dash_used: bool = false
+## Double tap: direction of the first tap and time left for the second one.
+var _tap_dir: int = 0
+var _tap_left: float = 0.0
+var _held_dir: int = 0
+var _double_tap: bool = false
+var _parry_left: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var facing_pivot: Node2D = %Facing
@@ -68,17 +80,19 @@ func _ready() -> void:
 	apply_upgrades()
 	health.reset()
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)
-	hurtbox.blocker = _try_contract_shield
+	hurtbox.blocker = _block
 
 
 func _physics_process(delta: float) -> void:
 	if use_device_input:
 		input.read_from_devices()
+	_update_double_tap(delta)
 	_update_timers(delta)
 	_update_ladder()
 	state_machine.physics_step(delta)
 	_update_blink()
 	input.clear_presses()
+	_double_tap = false
 
 
 # --- Movement primitives (used by states) ---
@@ -204,6 +218,75 @@ func throw_card() -> void:
 	AudioManager.sfx(&"card", 0.05)
 
 
+# --- Dash ---
+
+## A dash was asked (button or double tap) and is available now.
+func wants_dash() -> bool:
+	return (input.dash_pressed or _double_tap) and can_dash()
+
+
+## Once per jump in the air, with a short cooldown.
+func can_dash() -> bool:
+	return _dash_cooldown_left <= 0.0 and (is_on_floor() or not _air_dash_used)
+
+
+## Direction of a dash: the held direction, else the facing.
+func dash_direction() -> int:
+	if input.move.x > 0.3:
+		return 1
+	if input.move.x < -0.3:
+		return -1
+	return facing
+
+
+func start_dash() -> void:
+	_dash_cooldown_left = stats.dash_cooldown
+	if is_on_floor():
+		Fx.dust(self, global_position)
+	else:
+		_air_dash_used = true
+	health.grant_iframes(stats.dash_iframes)
+	AudioManager.sfx(&"dash", 0.05)
+
+
+## A fading copy of the current frame (dash trail).
+func spawn_afterimage() -> void:
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var parent := get_parent()
+	if texture == null or parent == null:
+		return
+	var ghost := Sprite2D.new()
+	ghost.texture = texture
+	ghost.modulate = AFTERIMAGE_COLOR
+	ghost.scale = Vector2(facing, 1)
+	ghost.z_index = z_index - 1
+	parent.add_child(ghost)
+	ghost.global_position = sprite.global_position
+	var fade := ghost.create_tween()
+	fade.tween_property(ghost, "modulate:a", 0.0, AFTERIMAGE_FADE)
+	fade.tween_callback(ghost.queue_free)
+
+
+# --- Swing: normal, charged; parry window ---
+
+## Configures the briefcase hitbox for a normal or a charged swing (plus ERP upgrades).
+func configure_swing(charged: bool) -> void:
+	melee_hitbox.kind = &"charged" if charged else &"melee"
+	melee_hitbox.damage = (stats.charged_damage if charged else stats.melee_damage) + GameManager.upgrade_count(&"erp")
+	melee_hitbox.knockback = stats.charged_knockback if charged else 1.0
+	melee_hitbox.hit_stop = stats.charged_hit_stop if charged else stats.melee_hit_stop
+	melee_hitbox.scale = stats.charged_reach if charged else Vector2.ONE
+
+
+## Opened by every normal swing: a hit landing now is parried.
+func open_parry_window() -> void:
+	_parry_left = stats.parry_window
+
+
+func is_parrying() -> bool:
+	return _parry_left > 0.0
+
+
 # --- SELECT (Radicle DB) ---
 
 func has_select() -> bool:
@@ -231,7 +314,7 @@ func fire_select() -> void:
 
 ## Applies the store upgrades of this run (ERP damage, Firewall max energy).
 func apply_upgrades() -> void:
-	melee_hitbox.damage = stats.melee_damage + GameManager.upgrade_count(&"erp")
+	configure_swing(false)
 	health.max_health = stats.max_health + GameManager.upgrade_count(&"firewall")
 
 
@@ -257,6 +340,46 @@ func set_crouching(crouching: bool) -> void:
 ## Pushes the client horizontally this frame (px/s); call every frame to keep pushing.
 func push(speed_x: float) -> void:
 	_push += speed_x
+
+
+# --- Blocking: parry first, then the "Contratto firmato" shield ---
+
+func _block(hitbox: Hitbox) -> bool:
+	return _try_parry(hitbox) or _try_contract_shield(hitbox)
+
+
+## "Obiezione gestita": no damage, the manager staggers, projectiles vanish (the
+## hit is registered, so they free themselves), combo and a few points.
+func _try_parry(hitbox: Hitbox) -> bool:
+	if not is_parrying() or not hitbox.parryable or is_dead():
+		return false
+	_parry_left = 0.0
+	health.grant_iframes(stats.parry_iframes)
+	Juice.hit_stop(stats.parry_hit_stop)
+	Juice.shake(0.2)
+	_flash.flash(Palette.CYAN)
+	var at := global_position + Vector2(facing * 14, -28)
+	Fx.sparks(self, at)
+	Fx.score_popup(self, at + Vector2(0, -12), tr("POPUP_PARRY"), Palette.CYAN)
+	AudioManager.sfx(&"parry")
+	GameManager.register_hit()
+	GameManager.add_combo_score(stats.parry_score)
+	var attacker := _enemy_of(hitbox)
+	if attacker:
+		var direction := signf(attacker.global_position.x - global_position.x)
+		attacker.stagger(direction if direction != 0.0 else float(facing), stats.parry_stagger)
+	parried.emit(hitbox)
+	return true
+
+
+## The Enemy owning a hitbox (grab, contact), or null for projectiles and hazards.
+func _enemy_of(hitbox: Hitbox) -> Enemy:
+	var node: Node = hitbox
+	while node != null:
+		if node is Enemy:
+			return node
+		node = node.get_parent()
+	return null
 
 
 # --- "Contratto firmato" shield ---
@@ -328,6 +451,10 @@ func _update_timers(delta: float) -> void:
 	_card_cooldown_left = maxf(_card_cooldown_left - delta, 0.0)
 	_select_cooldown_left = maxf(_select_cooldown_left - delta, 0.0)
 	_contract_cooldown_left = maxf(_contract_cooldown_left - delta, 0.0)
+	_dash_cooldown_left = maxf(_dash_cooldown_left - delta, 0.0)
+	_parry_left = maxf(_parry_left - delta, 0.0)
+	if is_on_floor():
+		_air_dash_used = false
 	if _slow_left > 0.0:
 		_slow_left -= delta
 		if _slow_left <= 0.0:
@@ -336,6 +463,24 @@ func _update_timers(delta: float) -> void:
 		_drop_through_left -= delta
 		if _drop_through_left <= 0.0 and state_machine.current_state_name() != &"Climb":
 			set_platform_collision(true)
+
+
+## Two taps on the same direction within `double_tap_window` ask for a dash.
+func _update_double_tap(delta: float) -> void:
+	_tap_left = maxf(_tap_left - delta, 0.0)
+	var dir := 0
+	if input.move.x > 0.5:
+		dir = 1
+	elif input.move.x < -0.5:
+		dir = -1
+	if dir != 0 and dir != _held_dir:
+		if dir == _tap_dir and _tap_left > 0.0:
+			_double_tap = true
+			_tap_left = 0.0
+		else:
+			_tap_dir = dir
+			_tap_left = stats.double_tap_window
+	_held_dir = dir
 
 
 func _update_ladder() -> void:
@@ -347,7 +492,8 @@ func _update_ladder() -> void:
 
 
 func _update_blink() -> void:
-	var blinking := health.has_iframes() and state_machine.current_state_name() != &"Hurt"
+	var state := state_machine.current_state_name()
+	var blinking := health.has_iframes() and state != &"Hurt" and state != &"Dash"
 	sprite.visible = not blinking or (Time.get_ticks_msec() / BLINK_PERIOD_MS) % 2 == 0
 	# Slowed: a cold tint, so the player understands why they're sluggish.
 	sprite.self_modulate = Color(0.7, 0.8, 1.0) if is_slowed() else Color.WHITE

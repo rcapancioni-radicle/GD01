@@ -13,6 +13,7 @@ var actions := {
 	"jump":       {"keys": [KEY_Z, KEY_SPACE], "buttons": [JOY_BUTTON_A], "axes": []},
 	"attack":     {"keys": [KEY_X, KEY_J], "buttons": [JOY_BUTTON_X], "axes": []},
 	"special":    {"keys": [KEY_C, KEY_K], "buttons": [JOY_BUTTON_Y], "axes": []},
+	"dash":       {"keys": [KEY_SHIFT, KEY_L], "buttons": [JOY_BUTTON_B], "axes": []},
 	"start":      {"keys": [KEY_ENTER, KEY_1], "buttons": [JOY_BUTTON_START], "axes": []},
 	"insert_coin": {"keys": [KEY_5], "buttons": [JOY_BUTTON_BACK], "axes": []},
 	"pause":      {"keys": [KEY_ESCAPE, KEY_P], "buttons": [JOY_BUTTON_START], "axes": []},

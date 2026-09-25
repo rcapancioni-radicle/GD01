@@ -54,6 +54,33 @@ extends Resource
 ## "Contratto firmato" (beating Roberto): a shield that stops one hit, then recharges.
 @export var contract_recharge: float = 8.0
 
+@export_group("Dash")
+## Short burst with i-frames: the "dash" button or a double tap on a direction.
+@export var dash_speed: float = 250.0
+@export var dash_time: float = 0.16
+@export var dash_iframes: float = 0.2
+@export var dash_cooldown: float = 0.45
+## Max seconds between the two taps of a double tap.
+@export var double_tap_window: float = 0.22
+
+@export_group("Charged swing")
+## Keep attack held after a swing: after `charge_time` the release is a charged swing.
+@export var charge_time: float = 0.35
+@export var charged_damage: int = 5
+@export var charged_knockback: float = 2.4
+@export var charged_hit_stop: float = 0.12
+@export var charged_duration: float = 0.36
+@export var charged_active_end: float = 0.24
+@export var charged_reach: Vector2 = Vector2(1.6, 1.5)
+
+@export_group("Parry")
+## "Obiezione gestita": a hit that lands in the first moments of a swing is parried.
+@export var parry_window: float = 0.12
+@export var parry_iframes: float = 0.35
+@export var parry_hit_stop: float = 0.1
+@export var parry_score: int = 100
+@export var parry_stagger: float = 1.6
+
 @export_group("SELECT (Radicle DB)")
 @export var select_damage: int = 2
 @export var select_length: float = 220.0

@@ -16,6 +16,7 @@ var _label: Label
 
 func setup(stats: PlayerStats) -> void:
 	damage = stats.select_damage
+	kind = &"select"
 	_duration = stats.select_duration
 	_length = stats.select_length
 	hit_stop = 0.05

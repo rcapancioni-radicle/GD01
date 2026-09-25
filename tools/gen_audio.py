@@ -142,6 +142,11 @@ def sfx():
         "land": tone(0.06, 400, 200, "noise", volume=0.25),
         "hurt": tone(0.24, 420, 140, duty=0.5, volume=0.5, vibrato=30),
         "death": seq(*[tone(0.12, note_freq(n), duty=0.5, volume=0.45) for n in ["E5", "C5", "A4", "F4", "D4", "A3"]]),
+        "dash": mix(tone(0.12, 1800, 500, "noise", volume=0.4), tone(0.1, 330, 660, duty=0.125, volume=0.2)),
+        "charge_ready": arpeggio(["E6", "B6"], 0.05, wave_fn="triangle", volume=0.35),
+        "heavy_swing": mix(tone(0.18, 700, 120, "noise", volume=0.55), tone(0.16, 160, 60, duty=0.5, volume=0.4)),
+        "parry": mix(tone(0.05, 4000, 2500, "noise", volume=0.35),
+                     arpeggio(["A6", "E6", "A6"], 0.045, wave_fn="triangle", volume=0.45)),
         "select_beam": mix(tone(0.32, 1800, 300, "saw", volume=0.35), tone(0.32, 900, 150, duty=0.25, volume=0.25)),
         # Combat
         "hit": mix(tone(0.08, 3000, 600, "noise", volume=0.55), tone(0.07, 180, 90, volume=0.4)),

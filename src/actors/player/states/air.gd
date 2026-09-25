@@ -23,7 +23,9 @@ func physics_update(delta: float) -> void:
 	if p.try_jump():  # coyote jump
 		_cut_done = false
 		return
-	if p.input.attack_pressed:
+	if p.wants_dash():
+		finish(&"Dash")
+	elif p.input.attack_pressed:
 		finish(&"Attack", {"crouch": false})
 	elif p.input.special_pressed and p.can_select():
 		finish(&"Select")

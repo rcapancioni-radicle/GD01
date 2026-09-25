@@ -7,6 +7,9 @@ var move: Vector2 = Vector2.ZERO
 var jump_pressed: bool = false
 var jump_held: bool = false
 var attack_pressed: bool = false
+## Held attack charges the swing (see the Charge state).
+var attack_held: bool = false
+var dash_pressed: bool = false
 var special_pressed: bool = false
 
 
@@ -17,6 +20,8 @@ func read_from_devices() -> void:
 	jump_pressed = Input.is_action_just_pressed(&"jump")
 	jump_held = Input.is_action_pressed(&"jump")
 	attack_pressed = Input.is_action_just_pressed(&"attack")
+	attack_held = Input.is_action_pressed(&"attack")
+	dash_pressed = InputMap.has_action(&"dash") and Input.is_action_just_pressed(&"dash")
 	special_pressed = Input.is_action_just_pressed(&"special")
 
 
@@ -25,6 +30,7 @@ func clear_presses() -> void:
 	jump_pressed = false
 	attack_pressed = false
 	special_pressed = false
+	dash_pressed = false
 
 
 func wants_up() -> bool:

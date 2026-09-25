@@ -13,6 +13,9 @@ func try_ground_transitions() -> bool:
 	if not p.is_on_floor() and not p.has_coyote():
 		finish(&"Air")
 		return true
+	if p.wants_dash():
+		finish(&"Dash")
+		return true
 	if p.input.attack_pressed:
 		finish(&"Attack", {"crouch": false})
 		return true

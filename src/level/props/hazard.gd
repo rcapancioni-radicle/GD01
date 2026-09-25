@@ -3,6 +3,7 @@ extends Hitbox
 
 
 func _ready() -> void:
+	parryable = false
 	var sprite: AnimatedSprite2D = $Sprite
 	sprite.sprite_frames = SpriteSheets.get_frames(&"hazard")
 	sprite.play(&"idle")

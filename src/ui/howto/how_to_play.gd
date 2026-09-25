@@ -3,7 +3,9 @@ extends Control
 ## (leaderboard -> how to play -> demo) and reachable from the title menu.
 
 const SHOW_SECONDS := 9.0
-const CONTROLS: Array[String] = ["HOWTO_MOVE", "HOWTO_JUMP", "HOWTO_ATTACK", "HOWTO_SELECT", "HOWTO_DOWN", "HOWTO_UP", "HOWTO_PAUSE"]
+const CONTROLS: Array[String] = ["HOWTO_MOVE", "HOWTO_JUMP", "HOWTO_ATTACK", "HOWTO_CHARGE", "HOWTO_PARRY",
+		"HOWTO_DASH", "HOWTO_SELECT", "HOWTO_DOWN", "HOWTO_UP", "HOWTO_PAUSE"]
+const ROW_STEP := 9
 ## [sprite id, animation, text key]
 const ITEMS: Array = [
 	[&"budget", &"idle", "HOWTO_BUDGET"], [&"record", &"idle", "HOWTO_RECORD"],
@@ -21,8 +23,8 @@ func _ready() -> void:
 	UiKit.background(self, "res://assets/backgrounds/skyline_far.png", Color(0.45, 0.45, 0.55))
 	UiKit.label(self, tr("HOWTO_TITLE"), Vector2(0, 8), Palette.RADICLE_RED)
 	for i in CONTROLS.size():
-		UiKit.label(self, tr(CONTROLS[i]), Vector2(16, 30 + i * 13), Color.WHITE, 8, false)
-	UiKit.label(self, tr("HOWTO_PAD"), Vector2(16, 126), Palette.STEEL, 8, false)
+		UiKit.label(self, tr(CONTROLS[i]), Vector2(16, 28 + i * ROW_STEP), Color.WHITE, 8, false)
+	UiKit.label(self, tr("HOWTO_PAD"), Vector2(16, 122), Palette.STEEL, 8, false)
 	for i in ITEMS.size():
 		var item: Array = ITEMS[i]
 		var icon := SpriteSheets.make(item[0], item[1], Vector2(218, 34 + i * 15))
