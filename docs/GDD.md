@@ -28,6 +28,10 @@ dei due soci**:
 - **Angelo** mette alla prova il cliente sul piano tecnico e di prodotto;
 - **Roberto** lo sfida nella trattativa finale.
 
+Filo conduttore: **i dati**. Nella zona A i dati del cliente sono sparsi e corrotti (fogli Excel, faldoni,
+chiavette USB). Il cliente li raccoglie come **record** lungo il livello; nella zona B li porta al cuore di Radicle,
+**il Database**, dove confluiscono e finalmente si mettono in ordine.
+
 Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il messaggio promozionale e il sito di Radicle.
 
 ## 2. Decisioni prese
@@ -62,6 +66,10 @@ Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il
 | 27 | Pubblico | **Esterno** (gioco promozionale) |
 | 28 | Villain | **Roberto e Angelo**, due boss separati |
 | 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3) |
+| 30 | Ruoli boss | **Angelo = tecnico** (boss di metà livello), **Roberto = commerciale** (boss finale) |
+| 31 | Prodotti | Nomi generici: **Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code**… |
+| 32 | Database protagonista | Il **database** è l'elemento centrale di storia, meccaniche e grafica (§3.1) |
+| 33 | Vincolo brand | **Mai citare Oracle o APEX** (né nomi, né loghi, né il rosso Oracle, né termini proprietari come PL/SQL); solo SQL e concetti DB generici |
 
 ## 3. Core gameplay
 
@@ -73,15 +81,30 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 - **Energia:** 5 HP iniziali. Colpito → knockback + ~1 s di invulnerabilità.
 - **Game over:** Energia a zero, caduta nel vuoto, **deadline scaduta**.
 
-### Oggetti e power-up (gergo IT e gestionali)
+### 3.1 Il Database come protagonista
+Radicle sviluppa su database relazionale e low-code, quindi il DB è il cuore del gioco, trattato in modo **generico**
+(SQL standard, concetti universali, nessun vendor citato).
+- **Record:** frammenti di dati raccolti nel livello, sparsi nel caos (celle Excel, fogli, chiavette). Danno punti e
+  riempiono l'indicatore **Integrità dati** nell'HUD. A fine livello c'è un bonus "Dati migrati: 97%".
+- **COMMIT = checkpoint:** i terminali nel livello salvano la posizione. Se il cliente muore c'è un
+  **ROLLBACK** all'ultimo COMMIT, con la scritta a schermo in stile coin-op.
+- **Query SQL come arma speciale:** `SELECT` è un raggio che colpisce tutti i nemici sulla linea, con cooldown.
+- **Il Database, cuore di Radicle:** il classico cilindro del DB, gigante e luminoso, al centro della zona B. È il fondale
+  dell'arena di Angelo e l'immagine del finale, quando i record raccolti vi confluiscono.
+- **Radicle Low-Code:** power-up che "costruisce" all'istante una piattaforma o un ponte (costruire applicazioni velocemente).
+
+### 3.2 Oggetti e power-up (gergo IT e gestionali)
 
 | Black Tiger | GD01 | Effetto |
 |---|---|---|
 | Monete (Zenny) | **Budget** | Valuta per il negozio |
 | Pozione | **Patch** (o espresso) | Recupera Energia |
-| Vita extra | **Backup** | Vita extra: morendo si riparte dall'ultimo backup |
+| Vita extra | **Radicle Backup** | Vita extra |
 | Armatura | **Firewall** | +HP max e riduzione del danno |
-| Arma migliore | **Moduli: ERP, CRM…** | ERP = più danno, CRM = biglietti che inseguono il nemico, ecc. |
+| Arma migliore | **Radicle ERP / Radicle CRM** | ERP = colpo più potente, CRM = biglietti che inseguono il nemico |
+| — | **Radicle DB** | Potenzia la Query `SELECT` (più raggio, meno cooldown) |
+| — | **Radicle Low-Code** | Crea al volo una piattaforma o un ponte |
+| Checkpoint | **Terminale COMMIT** | Salva la posizione; alla morte ROLLBACK qui |
 | Chiavi | **Credenziali / badge** | Aprono armadi e server rack chiusi |
 | Timer | **La deadline** | Tempo del livello; "Proroga" = tempo extra |
 | Mercante | **Area break / Radicle Store** | Negozio a metà e a fine livello |
@@ -89,8 +112,9 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 
 ### Promozione di Radicle (integrata nel gameplay, non invasiva)
 - **Attract mode** stile coin-op: logo Radicle, demo automatica, claim e high score in loop (per stand ed eventi).
-- **Negozio = catalogo Radicle:** i potenziamenti sono i moduli e i servizi reali di Radicle (nomi da fornire).
-- **Messaggio di fondo:** il caos (Excel, carta, dati persi) è il vero nemico, e il gestionale Radicle ne è la soluzione.
+- **Negozio = catalogo Radicle:** Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code.
+- **Il Database al centro:** i dati del cliente, raccolti e messi in ordine, sono il vero premio della partita.
+- **Messaggio di fondo:** il caos (Excel, carta, dati persi) è il vero nemico; database e gestionali Radicle sono la soluzione.
 - **Biglietti da visita** Radicle come arma secondaria.
 - **Finale:** contratto firmato, "PROGETTO CONSEGNATO", tally del punteggio, claim e sito di Radicle.
 - Tutti i testi vivono in un file dati (`src/data/`) per poterli rivedere senza toccare il codice.
@@ -107,12 +131,19 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 | **Il Custode dell'Excel** | Distanza | Idle → Aim → lancia fogli Excel/email in ventaglio → Cooldown; si allontana se il player è vicino |
 
 ### 4.2 Villain: Angelo e Roberto
-- **Angelo** (boss di metà livello, zona Radicle): prova tecnica o di prodotto. Proposta di moveset:
-  "tempesta di acronimi" (blocchi ERP/CRM/DB/SQL che piovono), migrazione dati (piattaforme che si spostano),
-  fase 2 sotto il 50% degli HP.
-- **Roberto** (boss finale, sala riunioni Radicle): la trattativa. Proposta di moveset: preventivi lanciati
-  come proiettili, "clausole" (barriere da rompere), sconto finale (fase disperata veloce).
-- I moveset definitivi dipendono da ruoli, tratti fisici e frasi tipiche reali (vedi §10).
+- **Angelo, il tecnico** (boss di metà livello): combatte davanti al grande Database, che è la sua arena. Moveset proposto:
+  - `DROP TABLE`: porzioni del pavimento (tabelle) crollano e vanno evitate;
+  - `JOIN`: catene di luce che collegano due punti dell'arena e fanno da barriera;
+  - **tempesta di acronimi**: blocchi ERP/CRM/SQL/DB che piovono dall'alto;
+  - **DEADLOCK** (fase 2, sotto il 50%): due blocchi si chiudono sul giocatore da lati opposti;
+  - sconfitto, "approva la migrazione" e apre la strada verso la sala riunioni.
+- **Roberto, il commerciale** (boss finale, sala riunioni): la trattativa. Moveset proposto:
+  - **preventivi** lanciati come proiettili;
+  - **clausole contrattuali**: barriere di pergamena da rompere per raggiungerlo;
+  - **"ti chiamo io"**: sparisce e ricompare in un altro punto dell'arena;
+  - **"ultima offerta"** (fase 2): attacchi più rapidi;
+  - sconfitto, **firma il contratto** e stringe la mano al cliente.
+- Le mosse vanno personalizzate con tratti fisici e frasi tipiche reali (vedi §10).
 
 ### 4.3 Icone della Silicon Valley (NPC da liberare)
 Sono bloccate in una riunione infinita; liberate, danno un consiglio o un oggetto.
@@ -138,8 +169,9 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 
 **Zona B — Radicle** (la meta)
 4. **Radicle Store / area break**: negozio e checkpoint.
-5. **Sala server**: rack come piattaforme, ascensori → **boss Angelo**.
-6. **Sala riunioni** → **boss Roberto** → contratto firmato, "PROGETTO CONSEGNATO", tally e finale promozionale.
+5. **Sala server → il cuore del Database**: rack come piattaforme, ascensori, terminali COMMIT → **boss Angelo** davanti al grande cilindro del DB.
+6. **Sala riunioni** → **boss Roberto** → contratto firmato; i record raccolti confluiscono nel Database;
+   "PROGETTO CONSEGNATO", tally (punti, budget, dati migrati %) e finale promozionale.
 
 Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno, vetrate e uffici, primo piano.
 Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei colori Radicle.
@@ -179,9 +211,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
-1. **Angelo e Roberto:** chi dei due è più tecnico e chi più commerciale (per assegnare prova tecnica e trattativa)?
-   Servono anche i tratti fisici (barba, occhiali, capelli, abbigliamento), i tic e le frasi tipiche.
-2. **Brand:** logo (file), colori, claim, sito, **nomi reali dei prodotti e moduli** Radicle da usare nel negozio.
-3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3), o verificarlo con un legale
-   se si vogliono nomi o volti reali.
+1. **Angelo e Roberto:** tratti fisici (barba, occhiali, capelli, abbigliamento), tic e frasi tipiche per personalizzare sprite e mosse.
+2. **Brand:** file del logo, colori, claim e sito (fino ad allora si usano placeholder).
+3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?

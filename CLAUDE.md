@@ -42,6 +42,7 @@ docs/          GDD e note di design
 - Collision layer con nome in `project.godot`: 1 world, 2 player, 3 enemy, 4 player_hitbox, 5 enemy_hitbox, 6 pickup, 7 ladder.
 - Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
 - Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
+- **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, colori, termini proprietari come PL/SQL) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
 - Testi di gioco via `tr()` con chiavi, per la localizzazione futura.
 
 ## Asset
