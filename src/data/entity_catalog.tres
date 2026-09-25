@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="EntityCatalog" load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://src/data/entity_catalog.gd" id="1_catalog"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/budget.tscn" id="2_e"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/record.tscn" id="3_e"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/patch.tscn" id="4_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_visionary.tscn" id="5_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_pc_pioneer.tscn" id="6_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_hoodie_founder.tscn" id="7_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_garage_founder.tscn" id="8_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_rocket_founder.tscn" id="9_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_admiral_coder.tscn" id="10_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_first_programmer.tscn" id="11_e"]
+[ext_resource type="PackedScene" path="res://src/actors/bosses/angelo/angelo.tscn" id="12_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/locked_cabinet.tscn" id="13_e"]
+[ext_resource type="PackedScene" path="res://src/level/props/training_dummy.tscn" id="14_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/level_exit.tscn" id="15_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/commit_terminal.tscn" id="16_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager_senior.tscn" id="17_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/database.tscn" id="18_e"]
+[ext_resource type="PackedScene" path="res://src/actors/bosses/roberto/roberto.tscn" id="19_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/store.tscn" id="20_e"]
+[ext_resource type="PackedScene" path="res://src/level/props/hazard.tscn" id="21_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/manager_in_call/manager_in_call.tscn" id="22_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/filing_cabinet.tscn" id="23_e"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/badge.tscn" id="24_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager.tscn" id="25_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/neon_lamp.tscn" id="26_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/plant.tscn" id="27_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager_f.tscn" id="28_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/manager_in_call/manager_in_call_f.tscn" id="29_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/monitor.tscn" id="30_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper.tscn" id="31_e"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper_f.tscn" id="32_e"]
+
+[resource]
+script = ExtResource("1_catalog")
+scenes = {
+"$": ExtResource("2_e"),
+"*": ExtResource("3_e"),
+"+": ExtResource("4_e"),
+"1": ExtResource("5_e"),
+"2": ExtResource("6_e"),
+"3": ExtResource("7_e"),
+"4": ExtResource("8_e"),
+"5": ExtResource("9_e"),
+"6": ExtResource("10_e"),
+"7": ExtResource("11_e"),
+"A": ExtResource("12_e"),
+"C": ExtResource("13_e"),
+"D": ExtResource("14_e"),
+"E": ExtResource("15_e"),
+"K": ExtResource("16_e"),
+"M": ExtResource("17_e"),
+"Q": ExtResource("18_e"),
+"R": ExtResource("19_e"),
+"S": ExtResource("20_e"),
+"^": ExtResource("21_e"),
+"c": ExtResource("22_e"),
+"f": ExtResource("23_e"),
+"k": ExtResource("24_e"),
+"m": ExtResource("25_e"),
+"o": ExtResource("26_e"),
+"p": ExtResource("27_e"),
+"u": ExtResource("28_e"),
+"v": ExtResource("29_e"),
+"w": ExtResource("30_e"),
+"x": ExtResource("31_e"),
+"y": ExtResource("32_e")
+}

@@ -32,7 +32,9 @@ const ICON_BONUS := 1000
 
 @export var level_id: StringName = &"level"
 @export_file("*.txt") var map_path: String
-## Map character -> PackedScene spawned at that cell (feet on the cell bottom).
+## Shared map character -> scene table (see src/data/entity_catalog.tres).
+@export var catalog: EntityCatalog = preload("res://src/data/entity_catalog.tres")
+## Per-level additions or overrides of the catalog (feet on the cell bottom).
 @export var entity_scenes: Dictionary = {}
 ## Falling this far below the map kills the player.
 @export var kill_margin: float = 48.0
@@ -143,7 +145,7 @@ func _build_ladders() -> void:
 
 func _spawn_entities() -> void:
 	for entity in map.entities:
-		var scene: PackedScene = entity_scenes.get(entity["char"])
+		var scene := scene_for(entity["char"])
 		if scene == null:
 			push_warning("Level %s: no scene for entity '%s'" % [level_id, entity["char"]])
 			continue
@@ -165,7 +167,7 @@ func _spawn_entities() -> void:
 ## @spawner <col> <row> <entity char> <interval> <max alive>
 func _build_spawners() -> void:
 	for d in map.directives_named("spawner"):
-		var scene: PackedScene = entity_scenes.get(d[3])
+		var scene := scene_for(d[3])
 		if scene == null:
 			push_warning("Level %s: spawner for unknown entity '%s'" % [level_id, d[3]])
 			continue
@@ -175,6 +177,11 @@ func _build_spawners() -> void:
 		spawner.max_alive = int(d[5])
 		spawner.position = entities.to_local(map.cell_bottom_center(Vector2i(int(d[1]), int(d[2]))))
 		entities.add_child(spawner)
+
+
+func scene_for(character: String) -> PackedScene:
+	var scene: PackedScene = entity_scenes.get(character)
+	return scene if scene else catalog.scene_for(character)
 
 
 ## Records available in the level: placed ones plus guaranteed drops
