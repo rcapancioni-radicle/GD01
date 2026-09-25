@@ -23,7 +23,7 @@ var _sparks: Hitbox
 func _ready() -> void:
 	var first := tiles.map_to_local(cells[0]) - Vector2(8, 8)
 	_warning = ColorRect.new()
-	_warning.color = Color("#FF9A3C")
+	_warning.color = Palette.DANGER
 	_warning.position = first - global_position
 	_warning.size = Vector2(cells.size() * 16, 3)
 	add_child(_warning)
@@ -81,7 +81,7 @@ func _close() -> void:
 func _label(text: String, at: Vector2) -> void:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_color_override(&"font_color", Color("#FF9A3C"))
+	label.add_theme_color_override(&"font_color", Palette.DANGER)
 	label.position = at
 	add_child(label)
 	var tween := label.create_tween()

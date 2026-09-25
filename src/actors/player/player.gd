@@ -274,7 +274,7 @@ func _try_contract_shield(_hitbox: Hitbox) -> bool:
 		return false
 	_contract_cooldown_left = stats.contract_recharge
 	health.grant_iframes(0.5)
-	_flash.flash(Color("#5CE08A"))
+	_flash.flash(Palette.GREEN)
 	Fx.sparks(self, global_position + Vector2(0, -24))
 	AudioManager.sfx(&"commit")
 	return true
@@ -366,7 +366,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if hitbox.steal_budget > 0:
 		var lost := GameManager.lose_budget(hitbox.steal_budget)
 		if lost > 0:
-			Fx.score_popup(self, global_position + Vector2(0, -52), "-%d" % lost, Color("#FF9A3C"))
+			Fx.score_popup(self, global_position + Vector2(0, -52), "-%d" % lost, Palette.DANGER)
 	var direction := signf(global_position.x - hitbox.global_position.x)
 	if direction == 0.0:
 		direction = -facing

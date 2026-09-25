@@ -13,7 +13,7 @@ func enter(data: Dictionary = {}) -> void:
 	_hp_at_start = b.health.current
 	b.play_animation(&"tell")
 	b.say("BOSS_ANGELO_HOTFIX")
-	b.sprite.self_modulate = Color("#5CE08A")
+	b.sprite.self_modulate = Palette.GREEN
 
 
 func exit() -> void:
@@ -30,5 +30,5 @@ func physics_update(delta: float) -> void:
 	elif time >= CHANNEL:
 		b.health.heal(HEAL)
 		AudioManager.sfx(&"patch")
-		Fx.score_popup(b, b.global_position + Vector2(0, -100), "+%d" % HEAL, Color("#5CE08A"))
+		Fx.score_popup(b, b.global_position + Vector2(0, -100), "+%d" % HEAL, Palette.GREEN)
 		back_to_idle()

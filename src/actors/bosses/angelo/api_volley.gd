@@ -34,13 +34,13 @@ func _fire(get_request: bool) -> void:
 	var hand := b.global_position + Vector2(b.facing * 20, -60)
 	AudioManager.sfx(&"card")
 	if get_request:
-		var p := BossProjectile.make("GET", Color("#38C8E0"))
+		var p := BossProjectile.make("GET", Palette.CYAN)
 		p.velocity = Vector2(b.facing * 170.0 * b.speed, 0)
 		p.return_after = 1.1
 		p.breaks_on_world = false
 		b.spawn(p, hand + Vector2(0, 34))
 	else:
-		var p := BossProjectile.make("POST", Color("#5CE08A"))
+		var p := BossProjectile.make("POST", Palette.GREEN)
 		var dx := clampf(absf(b.vector_to_player().x), 60.0, 220.0)
 		p.velocity = Vector2(b.facing * dx * 0.9, -220.0)
 		p.fall_gravity = 420.0

@@ -23,7 +23,7 @@ func _ready() -> void:
 	sprite.sprite_frames = SpriteSheets.get_frames(&"store_sign")
 	sprite.position = Vector2(0, -16)
 	add_child(sprite)
-	var light := Lights.point(Color("#AF2318"), 0.9, 40.0)
+	var light := Lights.point(Palette.RADICLE_RED, 0.9, 40.0)
 	light.position = Vector2(0, -26)
 	add_child(light)
 	var shape := CollisionShape2D.new()

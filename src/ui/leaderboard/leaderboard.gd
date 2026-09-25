@@ -3,7 +3,7 @@ extends Control
 ## Leaves after a while (to the demo in attract mode) or on any button.
 
 const SHOW_SECONDS := 8.0
-const HIGHLIGHT := Color("#FFE27A")
+const HIGHLIGHT := Palette.GOLD
 
 @export var change_scene_when_done: bool = true
 
@@ -13,29 +13,14 @@ var _rows: Array[Label] = []
 
 func _ready() -> void:
 	get_tree().paused = false
-	var bg := TextureRect.new()
-	bg.texture = load("res://assets/backgrounds/skyline_far.png")
-	bg.modulate = Color(0.5, 0.5, 0.6)
-	add_child(bg)
+	UiKit.background(self, "res://assets/backgrounds/skyline_far.png", Color(0.5, 0.5, 0.6))
 	var logo := TextureRect.new()
 	logo.texture = load("res://assets/brand/radicle_logo_title.png")
 	logo.position = Vector2(144, 8)
 	logo.scale = Vector2(0.5, 0.5)
 	add_child(logo)
-	var title := Label.new()
-	title.text = tr("LEADERBOARD_TITLE")
-	title.add_theme_color_override(&"font_color", Color("#AF2318"))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size = Vector2(384, 8)
-	title.position = Vector2(0, 48)
-	add_child(title)
-	var site := Label.new()
-	site.text = GameManager.brand_line()
-	site.add_theme_color_override(&"font_color", Color("#9FB4C8"))
-	site.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	site.size = Vector2(384, 8)
-	site.position = Vector2(0, 212)
-	add_child(site)
+	UiKit.label(self, tr("LEADERBOARD_TITLE"), Vector2(0, 48), Palette.RADICLE_RED)
+	UiKit.label(self, GameManager.brand_line(), Vector2(0, 212), Palette.STEEL)
 	var qr := TextureRect.new()
 	qr.texture = load("res://assets/brand/qr_radicle.png")
 	qr.scale = Vector2(2, 2)

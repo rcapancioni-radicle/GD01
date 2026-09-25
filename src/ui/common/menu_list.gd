@@ -9,7 +9,7 @@ signal adjusted(index: int, direction: int)
 signal moved(index: int)
 signal cancelled
 
-const SELECTED := Color("#FFE27A")
+const SELECTED := Palette.GOLD
 const NORMAL := Color.WHITE
 
 @export var active: bool = true

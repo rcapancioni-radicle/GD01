@@ -5,7 +5,7 @@ extends Hitbox
 
 const HEIGHT := 10.0
 const Y := -26.0
-const COLOR := Color("#38C8E0")
+const COLOR := Palette.CYAN
 
 var _duration: float = 0.3
 var _time: float = 0.0

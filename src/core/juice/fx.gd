@@ -4,9 +4,9 @@ extends RefCounted
 ## bursts and floating score popups. Spawned into the "fx_layer" group node
 ## (the level's Effects node) or, as a fallback, the current scene.
 
-const PAPER_COLORS: Array[Color] = [Color("#F4F1E8"), Color("#FFFFFF"), Color("#FFE27A"), Color("#CFEBD9")]
+const PAPER_COLORS: Array[Color] = [Color("#F4F1E8"), Color("#FFFFFF"), Palette.GOLD, Color("#CFEBD9")]
 const DUST_COLORS: Array[Color] = [Color("#B8B0A0"), Color("#8C8578")]
-const SPARK_COLORS: Array[Color] = [Color("#FFF3A0"), Color("#FF9A3C")]
+const SPARK_COLORS: Array[Color] = [Color("#FFF3A0"), Palette.DANGER]
 
 
 ## Sheets of paper and post-its flying out (hits and "out of the meeting").

@@ -21,7 +21,7 @@ var _returning: bool = false
 
 
 ## Factory. `look` is a sprite id (sprites.json) or a text token like "GET".
-static func make(look: String, token_color: Color = Color("#38C8E0")) -> BossProjectile:
+static func make(look: String, token_color: Color = Palette.CYAN) -> BossProjectile:
 	var p := BossProjectile.new()
 	p.collision_layer = PhysicsLayers.ENEMY_HITBOX
 	p.collision_mask = PhysicsLayers.WORLD
@@ -38,7 +38,7 @@ static func make(look: String, token_color: Color = Color("#38C8E0")) -> BossPro
 	else:
 		var label := Label.new()
 		label.text = look
-		label.add_theme_color_override(&"font_color", Color("#101420"))
+		label.add_theme_color_override(&"font_color", Palette.INK)
 		var style := StyleBoxFlat.new()
 		style.bg_color = token_color
 		style.set_content_margin_all(1)

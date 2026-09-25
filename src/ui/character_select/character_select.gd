@@ -22,22 +22,11 @@ func _init() -> void:
 
 func _ready() -> void:
 	index = maxi(SKINS.find(GameManager.client_skin), 0)
-	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.04, 0.07, 0.92)
-	shade.size = Vector2(384, 224)
-	add_child(shade)
-	var title := Label.new()
-	title.text = tr("CHOOSE_TITLE")
-	title.add_theme_color_override(&"font_color", Color("#AF2318"))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size = Vector2(384, 8)
-	title.position = Vector2(0, 24)
-	add_child(title)
+	UiKit.veil(self, 0.92)
+	UiKit.label(self, tr("CHOOSE_TITLE"), Vector2(0, 24), Palette.RADICLE_RED)
 	for i in SKINS.size():
 		var card := PanelContainer.new()
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#10141F")
-		style.set_border_width_all(2)
+		var style := UiKit.panel_style(Palette.BORDER_IDLE, Palette.NIGHT, 0, 2)
 		card.add_theme_stylebox_override(&"panel", style)
 		card.position = Vector2(84 + i * 120, 48)
 		card.custom_minimum_size = Vector2(96, 120)
@@ -89,5 +78,5 @@ func choose() -> void:
 
 func _refresh() -> void:
 	for i in _cards.size():
-		(_cards[i].get_theme_stylebox(&"panel") as StyleBoxFlat).border_color = Color("#FFE27A") if i == index else Color("#3A4250")
+		(_cards[i].get_theme_stylebox(&"panel") as StyleBoxFlat).border_color = Palette.GOLD if i == index else Palette.BORDER_IDLE
 		_sprites[i].play(&"walk" if i == index else &"idle")

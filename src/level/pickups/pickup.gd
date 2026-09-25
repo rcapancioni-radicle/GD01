@@ -85,4 +85,4 @@ func collect(player: Player) -> void:
 		&"backup":
 			GameManager.add_life()
 	GameManager.add_score(gained_score)
-	Fx.score_popup(self, global_position + Vector2(0, -8), "+%d" % gained_score, Color("#FFE27A"))
+	Fx.score_popup(self, global_position + Vector2(0, -8), "+%d" % gained_score, Palette.GOLD)

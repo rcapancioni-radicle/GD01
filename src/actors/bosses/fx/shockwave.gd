@@ -19,7 +19,7 @@ func _ready() -> void:
 	shape.position = Vector2(0, -5)
 	add_child(shape)
 	_bar = ColorRect.new()
-	_bar.color = Color("#FF9A3C")
+	_bar.color = Palette.DANGER
 	_bar.position = Vector2(-7, -10)
 	_bar.size = Vector2(14, 10)
 	add_child(_bar)

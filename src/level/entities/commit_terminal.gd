@@ -5,8 +5,8 @@ extends Area2D
 
 signal committed(terminal: CommitTerminal)
 
-const IDLE_LIGHT := Color("#38C8E0")
-const COMMITTED_LIGHT := Color("#AF2318")
+const IDLE_LIGHT := Palette.CYAN
+const COMMITTED_LIGHT := Palette.RADICLE_RED
 
 var is_committed: bool = false
 

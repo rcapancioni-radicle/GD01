@@ -27,17 +27,8 @@ func _init() -> void:
 func _ready() -> void:
 	get_tree().paused = true
 	boss_ids = GameManager.config.boss_ids.duplicate()
-	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.04, 0.07, 0.9)
-	shade.size = Vector2(384, 224)
-	add_child(shade)
-	var title := Label.new()
-	title.text = tr("SELECT_TITLE")
-	title.add_theme_color_override(&"font_color", Color("#AF2318"))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size = Vector2(384, 8)
-	title.position = Vector2(0, 14)
-	add_child(title)
+	UiKit.veil(self, 0.9)
+	UiKit.label(self, tr("SELECT_TITLE"), Vector2(0, 14), Palette.RADICLE_RED)
 	for i in boss_ids.size():
 		_cards.append(_card(boss_ids[i], Vector2(40 + i * 164, 36)))
 	# Start on the first partner still to face.
@@ -83,15 +74,12 @@ func choose() -> bool:
 func _refresh() -> void:
 	for i in _cards.size():
 		var style := _cards[i].get_theme_stylebox(&"panel") as StyleBoxFlat
-		style.border_color = Color("#FFE27A") if i == index else Color("#3A4250")
+		style.border_color = Palette.GOLD if i == index else Palette.BORDER_IDLE
 
 
 func _card(id: StringName, at: Vector2) -> PanelContainer:
 	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#10141F")
-	style.set_border_width_all(2)
-	style.set_content_margin_all(6)
+	var style := UiKit.panel_style(Palette.BORDER_IDLE, Palette.NIGHT, 6, 2)
 	card.add_theme_stylebox_override(&"panel", style)
 	card.position = at
 	card.custom_minimum_size = CARD_SIZE
@@ -109,13 +97,13 @@ func _card(id: StringName, at: Vector2) -> PanelContainer:
 		label.text = line
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(label)
-	(box.get_child(1) as Label).add_theme_color_override(&"font_color", Color("#FFE27A"))
-	(box.get_child(3) as Label).add_theme_color_override(&"font_color", Color("#9FB4C8"))
+	(box.get_child(1) as Label).add_theme_color_override(&"font_color", Palette.GOLD)
+	(box.get_child(3) as Label).add_theme_color_override(&"font_color", Palette.STEEL)
 	if GameManager.is_boss_defeated(id):
 		portrait.modulate = Color(0.45, 0.45, 0.5)
 		var stamp := Label.new()
 		stamp.text = tr(INFO[id]["stamp"])
-		stamp.add_theme_color_override(&"font_color", Color("#AF2318"))
+		stamp.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
 		stamp.add_theme_color_override(&"font_outline_color", Color.WHITE)
 		stamp.add_theme_constant_override(&"outline_size", 3)
 		stamp.add_theme_font_size_override(&"font_size", 16)

@@ -18,14 +18,11 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	get_tree().paused = false
-	var bg := TextureRect.new()
-	bg.texture = load("res://assets/backgrounds/skyline_far.png")
-	bg.modulate = Color(0.45, 0.45, 0.55)
-	add_child(bg)
-	_label(tr("HOWTO_TITLE"), Vector2(0, 8), Color("#AF2318"), true)
+	UiKit.background(self, "res://assets/backgrounds/skyline_far.png", Color(0.45, 0.45, 0.55))
+	UiKit.label(self, tr("HOWTO_TITLE"), Vector2(0, 8), Palette.RADICLE_RED)
 	for i in CONTROLS.size():
-		_label(tr(CONTROLS[i]), Vector2(16, 30 + i * 13), Color.WHITE)
-	_label(tr("HOWTO_PAD"), Vector2(16, 126), Color("#9FB4C8"))
+		UiKit.label(self, tr(CONTROLS[i]), Vector2(16, 30 + i * 13), Color.WHITE, 8, false)
+	UiKit.label(self, tr("HOWTO_PAD"), Vector2(16, 126), Palette.STEEL, 8, false)
 	for i in ITEMS.size():
 		var item: Array = ITEMS[i]
 		var icon := AnimatedSprite2D.new()
@@ -35,7 +32,7 @@ func _ready() -> void:
 		if item[0] == &"commit_terminal":
 			icon.scale = Vector2(0.5, 0.5)
 		add_child(icon)
-		_label(tr(item[2]), Vector2(228, 30 + i * 15), Color("#FFE27A"))
+		UiKit.label(self, tr(item[2]), Vector2(228, 30 + i * 15), Palette.GOLD, 8, false)
 	var goal := Label.new()
 	goal.text = tr("HOWTO_GOAL")
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -49,7 +46,7 @@ func _ready() -> void:
 	client.play(&"walk")
 	client.position = Vector2(192, 196)
 	add_child(client)
-	_label(GameManager.brand_line(), Vector2(0, 212), Color("#9FB4C8"), true)
+	UiKit.label(self, GameManager.brand_line(), Vector2(0, 212), Palette.STEEL)
 	AudioManager.music(&"title")
 
 
@@ -69,15 +66,3 @@ func _leave(path: String) -> void:
 	if change_scene_when_done and not SceneLoader.is_busy():
 		set_process(false)
 		SceneLoader.change_scene(path)
-
-
-func _label(text: String, at: Vector2, color: Color, centered: bool = false) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.add_theme_color_override(&"font_color", color)
-	if centered:
-		label.size = Vector2(384, 8)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(label)
-	return label

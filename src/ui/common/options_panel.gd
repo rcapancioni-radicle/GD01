@@ -13,18 +13,13 @@ var _title: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.063, 0.078, 0.122, 0.96)
-	style.border_color = Color("#AF2318")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(10)
-	add_theme_stylebox_override(&"panel", style)
+	add_theme_stylebox_override(&"panel", UiKit.panel_style(Palette.RADICLE_RED, Palette.PANEL, 10))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override(&"separation", 8)
 	add_child(box)
 	_title = Label.new()
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_color_override(&"font_color", Color("#AF2318"))
+	_title.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
 	box.add_child(_title)
 	_menu = MenuList.new()
 	_menu.add_theme_constant_override(&"separation", 4)

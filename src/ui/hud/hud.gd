@@ -15,7 +15,7 @@ const PIP_SIZE := Vector2(6, 6)
 const PIP_FULL := Color(1, 1, 1, 1)
 const PIP_EMPTY := Color(1, 1, 1, 0.2)
 const DEADLINE_WARNING := 30
-const WARNING_COLOR := Color("#FF9A3C")
+const WARNING_COLOR := Palette.DANGER
 const BANNER_SECONDS := 1.2
 const DIALOGUE_SECONDS := 4.5
 const TYPEWRITER_CPS := 40.0
@@ -106,7 +106,7 @@ func _process(_delta: float) -> void:
 	if _debug.visible:
 		_debug.text = String(_player.state_machine.current_state_name())
 	_select.visible = _player.has_select()
-	_select.modulate = Color("#38C8E0") if _player.can_select() else Color(1, 1, 1, 0.35)
+	_select.modulate = Palette.CYAN if _player.can_select() else Color(1, 1, 1, 0.35)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -227,7 +227,7 @@ func _build_continue_screen() -> void:
 	_continue_count = Label.new()
 	_continue_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_continue_count.add_theme_font_size_override(&"font_size", 32)
-	_continue_count.add_theme_color_override(&"font_color", Color("#AF2318"))
+	_continue_count.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
 	box.add_child(_continue_count)
 	_continue_prompt = Label.new()
 	_continue_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -272,17 +272,8 @@ func _hide_continue() -> void:
 
 
 func _panel(at: Vector2, size: Vector2) -> PanelContainer:
-	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.063, 0.078, 0.122, 0.95)
-	style.border_color = Color("#AF2318")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(8)
-	panel.add_theme_stylebox_override(&"panel", style)
-	panel.position = at
-	panel.custom_minimum_size = size
+	var panel := UiKit.panel(self, at, size)
 	panel.visible = false
-	add_child(panel)
 	return panel
 
 
@@ -356,14 +347,14 @@ func _build_boss_bar() -> void:
 	_boss_box.visible = false
 	add_child(_boss_box)
 	_boss_name = Label.new()
-	_boss_name.add_theme_color_override(&"font_color", Color("#AF2318"))
+	_boss_name.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
 	_boss_box.add_child(_boss_name)
 	var frame := ColorRect.new()
-	frame.color = Color("#101420")
+	frame.color = Palette.INK
 	frame.custom_minimum_size = Vector2(200, 6)
 	_boss_box.add_child(frame)
 	_boss_fill = ColorRect.new()
-	_boss_fill.color = Color("#AF2318")
+	_boss_fill.color = Palette.RADICLE_RED
 	_boss_fill.size = Vector2(200, 6)
 	frame.add_child(_boss_fill)
 	EventBus.boss_started.connect(_on_boss_started)

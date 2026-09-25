@@ -56,9 +56,9 @@ func _ready() -> void:
 	var overlay := CanvasLayer.new()
 	overlay.layer = 30
 	add_child(overlay)
-	_demo_label = _label(overlay, tr("DEMO_LABEL"), Vector2(0, 50), Color("#AF2318"), 16)
-	_label(overlay, GameManager.brand_line(), Vector2(0, 196), Color.WHITE, 8)
-	_start_label = _label(overlay, tr("TITLE_PRESS_START"), Vector2(0, 208), Color("#FFE27A"), 8)
+	_demo_label = UiKit.outline(UiKit.label(overlay, tr("DEMO_LABEL"), Vector2(0, 50), Palette.RADICLE_RED, 16))
+	UiKit.outline(UiKit.label(overlay, GameManager.brand_line(), Vector2(0, 196), Color.WHITE, 8))
+	_start_label = UiKit.outline(UiKit.label(overlay, tr("TITLE_PRESS_START"), Vector2(0, 208), Palette.GOLD, 8))
 
 
 func _process(delta: float) -> void:
@@ -82,17 +82,3 @@ func _leave() -> void:
 	if change_scene_when_done and not SceneLoader.is_busy():
 		AudioManager.music(&"")
 		SceneLoader.change_scene(Scenes.TITLE)
-
-
-func _label(parent: Node, text: String, at: Vector2, color: Color, font_size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.size = Vector2(384, font_size)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_color_override(&"font_color", color)
-	label.add_theme_font_size_override(&"font_size", font_size)
-	label.add_theme_color_override(&"font_outline_color", Color("#101420"))
-	label.add_theme_constant_override(&"outline_size", 4)
-	parent.add_child(label)
-	return label

@@ -11,7 +11,7 @@ func enter(data: Dictionary = {}) -> void:
 	b.play_animation(&"attack")
 	b.say("BOSS_ROBERTO_UPSELL")
 	for i in MODULES.size():
-		var p := BossProjectile.make(MODULES[i], Color("#FFE27A"))
+		var p := BossProjectile.make(MODULES[i], Palette.GOLD)
 		p.velocity = Vector2(b.facing * 80.0 * b.speed, -60.0 + i * 120.0)
 		p.homing_turn = 2.4
 		p.lifetime = 3.5

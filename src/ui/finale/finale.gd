@@ -32,46 +32,41 @@ var _steps_done: Dictionary[String, bool] = {}
 
 func _ready() -> void:
 	get_tree().paused = false
-	var bg := TextureRect.new()
-	bg.texture = load("res://assets/backgrounds/wall_radicle.png")
-	add_child(bg)
+	UiKit.background(self, "res://assets/backgrounds/wall_radicle.png")
 	var floor_rect := ColorRect.new()
-	floor_rect.color = Color("#10141F")
+	floor_rect.color = Palette.NIGHT
 	floor_rect.position = Vector2(0, 200)
-	floor_rect.size = Vector2(384, 24)
+	floor_rect.size = Vector2(UiKit.SCREEN.x, 24)
 	add_child(floor_rect)
 	var line := ColorRect.new()
-	line.color = Color("#AF2318")
+	line.color = Palette.RADICLE_RED
 	line.position = Vector2(0, 200)
-	line.size = Vector2(384, 1)
+	line.size = Vector2(UiKit.SCREEN.x, 1)
 	add_child(line)
-	_sprite(&"database", Vector2(192, 144))
-	_sprite(&"angelo", Vector2(84, 152))
-	_roberto = _sprite(&"roberto", Vector2(300, 152))
+	UiKit.sprite(self, &"database", Vector2(192, 144))
+	UiKit.sprite(self, &"angelo", Vector2(84, 152))
+	_roberto = UiKit.sprite(self, &"roberto", Vector2(300, 152))
 	_roberto.flip_h = true
-	_client = _sprite(GameManager.client_skin, Vector2(150, 176))
-	_line = _label("", Vector2(0, 8), Color.WHITE, 8)
+	_client = UiKit.sprite(self, GameManager.client_skin, Vector2(150, 176))
+	_line = UiKit.label(self, "", Vector2(0, 8), Color.WHITE, 8)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_line.size = Vector2(344, 24)
 	_line.position = Vector2(20, 8)
-	_big = _label("", Vector2(0, 36), Color.WHITE, 16)
-	_big.add_theme_color_override(&"font_outline_color", Color("#AF2318"))
+	_big = UiKit.label(self, "", Vector2(0, 36), Color.WHITE, 16)
+	_big.add_theme_color_override(&"font_outline_color", Palette.RADICLE_RED)
 	_big.add_theme_constant_override(&"outline_size", 4)
-	_tally = _label("", Vector2(0, 36), Color("#FFE27A"), 8)
+	_tally = UiKit.label(self, "", Vector2(0, 36), Palette.GOLD, 8)
 	_brand = Control.new()
 	_brand.visible = false
 	add_child(_brand)
-	var veil := ColorRect.new()
-	veil.color = Color(0.03, 0.04, 0.07, 0.85)
-	veil.size = Vector2(384, 224)
-	_brand.add_child(veil)
+	UiKit.veil(_brand, 0.85)
 	var logo := TextureRect.new()
 	logo.texture = load("res://assets/brand/radicle_logo_title.png")
 	logo.position = Vector2(96, 60)
 	_brand.add_child(logo)
-	var claim := _label(GameManager.brand_line(), Vector2(0, 126), Color.WHITE, 8)
+	var claim := UiKit.label(self, GameManager.brand_line(), Vector2(0, 126), Color.WHITE, 8)
 	claim.reparent(_brand)
-	var thanks := _label(tr("FINALE_THANKS"), Vector2(0, 140), Color("#9FB4C8"), 8)
+	var thanks := UiKit.label(self, tr("FINALE_THANKS"), Vector2(0, 140), Palette.STEEL, 8)
 	thanks.reparent(_brand)
 	var qr := TextureRect.new()
 	qr.texture = load("res://assets/brand/qr_radicle.png")
@@ -175,24 +170,3 @@ func _at(when: float, key: String, action: Callable) -> void:
 	if _time >= when and not _steps_done.get(key, false):
 		_steps_done[key] = true
 		action.call()
-
-
-func _sprite(id: StringName, at: Vector2) -> AnimatedSprite2D:
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = SpriteSheets.get_frames(id)
-	sprite.play(&"idle")
-	sprite.position = at
-	add_child(sprite)
-	return sprite
-
-
-func _label(text: String, at: Vector2, color: Color, font_size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.size = Vector2(384, font_size)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_color_override(&"font_color", color)
-	label.add_theme_font_size_override(&"font_size", font_size)
-	add_child(label)
-	return label
