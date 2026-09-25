@@ -26,6 +26,11 @@ var attract_mode: bool = false
 var defeated_bosses: Array[StringName] = []
 
 
+## "RADICLE - RADICLE.IT": claim and website for on-screen credits.
+func brand_line() -> String:
+	return "%s - %s" % [config.brand_claim.to_upper(), config.brand_site.to_upper()]
+
+
 func _exit_tree() -> void:
 	# Static caches outlive scenes: release them so the engine exits cleanly.
 	SpriteSheets.clear_cache()

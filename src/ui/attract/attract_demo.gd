@@ -51,7 +51,7 @@ func _ready() -> void:
 	overlay.layer = 30
 	add_child(overlay)
 	_demo_label = _label(overlay, tr("DEMO_LABEL"), Vector2(0, 50), Color("#AF2318"), 16)
-	_label(overlay, tr("DEMO_CLAIM"), Vector2(0, 196), Color.WHITE, 8)
+	_label(overlay, GameManager.brand_line(), Vector2(0, 196), Color.WHITE, 8)
 	_start_label = _label(overlay, tr("TITLE_PRESS_START"), Vector2(0, 208), Color("#FFE27A"), 8)
 
 

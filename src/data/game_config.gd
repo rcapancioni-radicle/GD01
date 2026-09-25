@@ -2,6 +2,11 @@ class_name GameConfig
 extends Resource
 ## Run-wide balance values. Edit game_config.tres, not the scripts.
 
+@export_group("Brand")
+## Radicle claim and website, shown in the demo, title, leaderboard and finale.
+@export var brand_claim: String = "RADICLE"
+@export var brand_site: String = "radicle.it"
+
 @export_group("Cabinet")
 ## Free play (events/booths): START works without inserting a coin.
 @export var free_play: bool = true

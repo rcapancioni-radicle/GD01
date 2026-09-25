@@ -122,7 +122,7 @@ func _on_chosen(row: int) -> void:
 func _refresh_texts() -> void:
 	_hi_score.text = tr("TITLE_HI_SCORE") % SaveManager.top_score()
 	_subtitle.text = tr("TITLE_SUBTITLE")
-	_copyright.text = tr("TITLE_COPYRIGHT")
+	_copyright.text = tr("TITLE_COPYRIGHT") % GameManager.config.brand_site.to_upper()
 	_menu.refresh()
 	_refresh_prompt()
 

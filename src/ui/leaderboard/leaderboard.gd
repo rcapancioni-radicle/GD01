@@ -29,6 +29,13 @@ func _ready() -> void:
 	title.size = Vector2(384, 8)
 	title.position = Vector2(0, 48)
 	add_child(title)
+	var site := Label.new()
+	site.text = GameManager.brand_line()
+	site.add_theme_color_override(&"font_color", Color("#9FB4C8"))
+	site.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	site.size = Vector2(384, 8)
+	site.position = Vector2(0, 212)
+	add_child(site)
 	var table := SaveManager.get_high_scores()
 	for i in table.size():
 		var row := Label.new()

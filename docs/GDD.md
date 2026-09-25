@@ -297,7 +297,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   Radicle Backup 250 (vita), Patch 40 (Energia piena), Proroga 60 (+60 s). Gli acquisti valgono per la partita.
 - **Audio:** 31 effetti e 3 temi chiptune generati. Il tema della zona A (La minore, 96 bpm, minore armonico,
   intro soffusa → pausa a metà → climax) si ispira al brano di riferimento "Il Dorso del Mostro", senza usarlo.
-- Claim provvisorio della demo: "GESTIONALI RADICLE. I TUOI DATI IN ORDINE." (da validare).
+- Brand a schermo: claim **RADICLE** e sito **radicle.it** (`game_config.tres`), nella demo, nel titolo, in classifica e nel finale.
 
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
@@ -382,6 +382,6 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 
 ## 10. Domande aperte
 1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.
-2. **Brand:** logo e colore acquisiti; mancano **claim** e **sito** da mostrare nel finale.
+2. **Brand:** completo (logo, colore `#AF2318`, claim RADICLE, sito radicle.it).
 3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?
