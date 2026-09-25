@@ -97,6 +97,11 @@ person() {
       bun)      a+=(-draw "rectangle 10,$((1+y)) 12,$((3+y))") ;;
     esac
     a+=(-fill "#B8625E" -draw "rectangle 16,$((11+y)) 17,$((11+y))")   # lips
+  elif [[ $hair == short:* ]]; then
+    # Short but full hair, slightly high hairline: a solid cap, bare corners of the forehead.
+    hair=${hair#short:}
+    a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((3+y))" -draw "rectangle 13,$((4+y)) 18,$((4+y))" \
+        -draw "rectangle 12,$((5+y)) 12,$((8+y))")
   elif [[ $hair == buzz:* ]]; then
     # Buzz cut with a high hairline: a thin cap, short sideburns, bare temples.
     hair=${hair#buzz:}
@@ -112,7 +117,12 @@ person() {
     a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))")
   fi
   [[ $style == turtleneck ]] && a+=(-fill "$shirt" -draw "rectangle 13,$((13+y)) 18,$((15+y))")
-  if [[ $beard == stubble:* ]]; then
+  if [[ $beard == short:* ]]; then
+    # Short but full beard: a compact block on the jaw with the moustache, mouth visible.
+    beard=${beard#short:}
+    a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((13+y))" -draw "rectangle 13,$((14+y)) 18,$((14+y))" \
+        -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
+  elif [[ $beard == stubble:* ]]; then
     # Sparse beard: scattered pixels on the jaw, a light moustache.
     beard=${beard#stubble:}
     local st=(-fill "$beard")
@@ -273,7 +283,7 @@ boss() { # id suit shirt skin hair beard glasses pants style
 # Angelo: light-blue shirt, rolled sleeves, clean-shaven, dark receding hair, no glasses, Radicle lanyard.
 boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "receding:#231A14" none none "#3A3F4A" shirt
 # Roberto: black blazer, open white shirt, salt-and-pepper beard, black glasses (hooked on shirt until the tell).
-boss roberto "#151515" "#F0F0F0" "$SKIN_R" "buzz:#8C8C8C" "stubble:#9A9A9A" "hooked2x:#000000" "#202020" jacket
+boss roberto "#151515" "#F0F0F0" "$SKIN_R" "short:#8C8C8C" "short:#9A9A9A" "hooked2x:#000000" "#202020" jacket
 
 # --- Projectiles & props ------------------------------------------------------
 mkdir -p assets/sprites/projectiles assets/sprites/props

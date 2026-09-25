@@ -239,9 +239,9 @@ Battute (proposte, da validare con Roberto):
 
 #### Scheda aspetto — Roberto
 Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).
-- **Capelli:** **rasati corti**, grigi, con **attaccatura alta**.
+- **Capelli:** **corti ma pieni**, grigi, attaccatura leggermente alta.
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
-- **Barba:** **rada**, sale e pepe, con baffi leggeri.
+- **Barba:** **corta ma piena**, sale e pepe, con i baffi.
 - **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
   sicuro di sé, elegante ma informale.
 - **Espressione:** sorriso sicuro e un po' sornione, perfetto per un villain "gentile" della trattativa.
