@@ -1,0 +1,177 @@
+extends Node
+## Owns the state of the current run: score, budget, lives (backups),
+## collected records and defeated bosses. Emits changes through EventBus.
+
+const CONFIG_PATH := "res://src/data/game_config.tres"
+
+var config: GameConfig
+## Coin-op credits; they survive between runs (the cabinet keeps them).
+var credits: int = 0
+var score: int = 0
+var budget: int = 0
+var lives: int = 0
+var records_collected: int = 0
+var records_total: int = 0
+var defeated_bosses: Array[StringName] = []
+
+
+func _ready() -> void:
+	if config == null:
+		config = load(CONFIG_PATH) as GameConfig
+	reset_run()
+
+
+# --- Cabinet (credits) ---
+
+func insert_coin() -> void:
+	credits = mini(credits + 1, config.max_credits)
+	EventBus.credits_changed.emit(credits)
+
+
+func can_start() -> bool:
+	return config.free_play or credits > 0
+
+
+## Starts a fresh run from the title screen, consuming a credit unless free play.
+## Returns false if there are no credits.
+func new_game() -> bool:
+	if not can_start():
+		return false
+	if not config.free_play:
+		credits -= 1
+		EventBus.credits_changed.emit(credits)
+	reset_run()
+	EventBus.game_started.emit()
+	return true
+
+
+func reset_run() -> void:
+	score = 0
+	budget = config.starting_budget
+	lives = config.starting_lives
+	records_collected = 0
+	records_total = 0
+	defeated_bosses.clear()
+	_emit_all()
+
+
+# --- Score ---
+
+func add_score(points: int) -> void:
+	if points <= 0:
+		return
+	score = mini(score + points, config.max_score)
+	EventBus.score_changed.emit(score)
+
+
+# --- Budget ---
+
+func add_budget(amount: int) -> void:
+	if amount <= 0:
+		return
+	budget = mini(budget + amount, config.max_budget)
+	EventBus.budget_changed.emit(budget)
+
+
+## Spends budget in the shop. Returns false (and spends nothing) if not enough.
+func spend_budget(amount: int) -> bool:
+	if amount < 0 or amount > budget:
+		return false
+	budget -= amount
+	EventBus.budget_changed.emit(budget)
+	return true
+
+
+## Takes budget away (e.g. Roberto's handshake). Returns the amount actually lost.
+func lose_budget(amount: int) -> int:
+	var lost: int = clampi(amount, 0, budget)
+	if lost > 0:
+		budget -= lost
+		EventBus.budget_changed.emit(budget)
+	return lost
+
+
+# --- Lives (Radicle Backup) ---
+
+func add_life() -> void:
+	lives += 1
+	EventBus.lives_changed.emit(lives)
+
+
+## Consumes a life. Returns true when the run is over (no lives left).
+func lose_life() -> bool:
+	lives = maxi(lives - 1, 0)
+	EventBus.lives_changed.emit(lives)
+	if lives == 0:
+		EventBus.game_over.emit()
+		return true
+	return false
+
+
+## Coin-op continue: score is reset, lives restored, progress and budget kept.
+func continue_game() -> void:
+	score = 0
+	lives = config.starting_lives
+	EventBus.score_changed.emit(score)
+	EventBus.lives_changed.emit(lives)
+	EventBus.game_continued.emit()
+
+
+# --- Records (data collected for the Database) ---
+
+func set_records_total(total: int) -> void:
+	records_total = maxi(total, 0)
+	records_collected = mini(records_collected, records_total)
+	EventBus.records_changed.emit(records_collected, records_total)
+
+
+func collect_record() -> void:
+	if records_collected >= records_total:
+		return
+	records_collected += 1
+	EventBus.records_changed.emit(records_collected, records_total)
+
+
+## Percentage of data migrated, 0..100 (shown in the end-of-level tally).
+func records_percent() -> int:
+	if records_total == 0:
+		return 0
+	return roundi(100.0 * records_collected / records_total)
+
+
+# --- Bosses (peers, player-chosen order) ---
+
+func defeat_boss(boss_id: StringName) -> void:
+	if boss_id not in config.boss_ids or boss_id in defeated_bosses:
+		return
+	defeated_bosses.append(boss_id)
+	EventBus.boss_defeated.emit(boss_id)
+	if are_all_bosses_defeated():
+		EventBus.all_bosses_defeated.emit()
+
+
+func is_boss_defeated(boss_id: StringName) -> bool:
+	return boss_id in defeated_bosses
+
+
+func are_all_bosses_defeated() -> bool:
+	for id in config.boss_ids:
+		if id not in defeated_bosses:
+			return false
+	return true
+
+
+## Attack speed multiplier for a boss. Whoever is fought after the other
+## gets the same bonus, so neither boss is "the final one".
+func boss_speed_multiplier(boss_id: StringName) -> float:
+	for id in defeated_bosses:
+		if id != boss_id:
+			return 1.0 + config.second_boss_speed_bonus
+	return 1.0
+
+
+func _emit_all() -> void:
+	EventBus.score_changed.emit(score)
+	EventBus.budget_changed.emit(budget)
+	EventBus.lives_changed.emit(lives)
+	EventBus.records_changed.emit(records_collected, records_total)

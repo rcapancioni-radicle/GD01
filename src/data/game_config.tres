@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/game_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+free_play = true
+max_credits = 9
+starting_lives = 3
+starting_budget = 0
+max_budget = 99999
+max_score = 999999
+boss_ids = Array[StringName]([&"angelo", &"roberto"])
+second_boss_speed_bonus = 0.15

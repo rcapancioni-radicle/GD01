@@ -328,7 +328,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 
 | Milestone | Contenuto | Pattern R&D coperti |
 |-----------|-----------|---------------------|
-| **M0 – Scaffolding** | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
+| **M0 – Scaffolding** ✅ | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
 | **M1 – Player core** | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
 | **M2 – Nemici & juice** | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |

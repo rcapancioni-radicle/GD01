@@ -5,11 +5,27 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Design e decisioni: [docs/GDD.md](docs/GDD.md) (aggiornarlo quando cambia una decisione)
 
 ## Ambiente
-- Godot **4.7.x** CLI: `godot` (Homebrew). ImageMagick 7: `magick`.
+- Godot **4.7.x** CLI: `godot` (Homebrew). ImageMagick 7: `magick`. Test: GUT 9.7.1 in `addons/gut`.
 - Apri l'editor: `godot -e --path .`
 - Avvia il gioco: `godot --path .`
-- Check sintassi/import headless: `godot --headless --path . --import`
-- Test (GUT): `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
+- Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
+- Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
+- Rigenera asset placeholder: `tools/gen_placeholders.sh`
+- Rigenera la mappa dei controlli in `project.godot`: `godot --headless --path . -s tools/setup_input_map.gd`
+  (non modificare a mano la sezione `[input]`: si cambia `tools/setup_input_map.gd`)
+- Verifica visiva senza intervento umano (Movie Maker, un PNG per frame a 384×224):
+  `godot --path . --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 480`
+
+## Controlli (input map)
+| Azione | Tastiera | Gamepad |
+|---|---|---|
+| move_left/right/up/down | Frecce / WASD | D-pad / stick sinistro |
+| jump | Z / Spazio | A |
+| attack | X / J | X |
+| special (`SELECT`) | C / K | Y |
+| start | Invio / 1 | Start |
+| insert_coin | 5 | Back/Select |
+| pause | Esc / P | Start |
 
 ## Parametri tecnici
 - Risoluzione interna 384×224, stretch mode `viewport`, aspect `keep`, **integer scaling**, filtro texture `nearest`.
@@ -20,7 +36,7 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 ```
 assets/        PNG, audio, font generati o importati (niente sorgenti)
   sprites/ tiles/ backgrounds/ fx/ audio/{music,sfx}/ fonts/
-tools/         script CLI (ImageMagick, generatori SFX) che producono assets/
+tools/         script CLI: gen_placeholders.sh, setup_input_map.gd, run_tests.sh
 src/
   autoload/    EventBus, GameManager, SaveManager, AudioManager, SceneLoader
   core/        fsm/ (StateMachine, State), components/ (Health, Hitbox, Hurtbox, DropTable), juice/ (CameraShake, HitStop)
@@ -28,7 +44,7 @@ src/
   level/       livelli, spawner, pickup, forzieri, NPC
   ui/          menu, hud, game_over, shop, pause
   data/        classi Resource (EnemyData, WeaponData, ShopItemData, LevelData) e relativi .tres
-tests/         test GUT (test_*.gd)
+tests/         test GUT: unit/ (logica), integration/ (scene)
 docs/          GDD e note di design
 ```
 
@@ -43,11 +59,17 @@ docs/          GDD e note di design
 - Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
 - Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
 - **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, termini proprietari come PL/SQL), né nomi o loghi di framework JS (Angular, React…) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
-- Testi di gioco via `tr()` con chiavi, per la localizzazione futura.
+- Testi di gioco via `tr()` con chiavi in `src/data/i18n/strings.csv` (colonne `it`, `en`); locale di default `it`.
 
 ## Asset
-- Asset placeholder generati da `tools/*.sh` con ImageMagick; rigenerabili, mai modificati a mano.
-- Gli asset del brand sostituiranno i PNG mantenendo dimensioni e layout dei frame.
+- Asset placeholder generati da `tools/gen_placeholders.sh` con ImageMagick; rigenerabili, mai modificati a mano.
+- **Contratto di sostituzione:** `assets/sprites/sprites.json` dichiara, per ogni sprite sheet, path, `frame_size` e
+  animazioni (indici dei frame, fps, loop). `SpriteSheets.get_frames(&"id")` costruisce gli `SpriteFrames`.
+  L'arte definitiva sostituisce i PNG mantenendo layout e dimensioni; `test_sprite_sheets.gd` verifica la coerenza.
+- Frame: personaggi 32×48, Manager in Call 32×32, boss 64×96 (Angelo e Roberto: stesso layout e stesse animazioni).
+- Logo: `assets/brand/` (`radicle_logo.png` originale, `_white`, `_pixel` 192 px, `_title` con lettere bianche e radici rosse).
+- Font: Press Start 2P (OFL, licenza in `assets/fonts/`), 8 px, import senza antialiasing.
+- Foto di riferimento di Angelo e Roberto: `docs/reference/`, **solo in locale** (in `.gitignore`).
 
 ## Git
 - Commit locali a fine milestone (o sotto-step stabili). **Nessun push** senza richiesta esplicita.
