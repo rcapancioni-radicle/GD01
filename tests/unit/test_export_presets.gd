@@ -2,7 +2,7 @@ extends GutTest
 ## Export presets must ship the plain files the game reads with FileAccess
 ## (they are not Godot resources, so "all_resources" alone leaves them out).
 
-const REQUIRED_INCLUDES := ["src/data/levels/*.txt", "assets/sprites/sprites.json"]
+const REQUIRED_INCLUDES := ["src/data/levels/*.txt", "src/data/commessa/chunks/*.txt", "assets/sprites/sprites.json"]
 const REQUIRED_EXCLUDES := ["addons/gut/*", "tests/*", "tools/*", "docs/*"]
 
 

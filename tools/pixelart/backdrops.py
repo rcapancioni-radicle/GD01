@@ -349,12 +349,68 @@ def wall_radicle():
     return img
 
 
+# --- Warehouse (COMMESSA, logistics) ------------------------------------------------
+def wall_warehouse():
+    img = Img("#3A4652")
+    img.vgradient(0, 223, ["#2E3844", "#3A4652", "#44505C", "#3A4652"])
+    rnd = random.Random(21)
+    # Skylights high up, with dithered light shafts falling to the floor.
+    for sx in (40, 232):
+        img.rect(sx, 6, sx + 47, 17, "#9FB4C8")
+        img.rect(sx, 6, sx + 47, 7, "#DCE8F4")
+        for gx in range(sx, sx + 48, 12):
+            img.rect(gx, 6, gx + 1, 17, "#4A5664")
+        for y in range(18, 200):
+            spread = (y - 18) // 5
+            for x in range(sx - spread, sx + 48 + spread):
+                if BAYER[y % 4][x % 4] < 2:
+                    img.put(x, y, "#DCE8F418")
+    # Pallet racks: orange beams, blue uprights, boxes and pallets on each level.
+    for rx in range(0, W, 96):
+        for ux in (rx + 4, rx + 88):
+            img.rect(ux, 40, ux + 3, 223, "#2A5A9A")
+            img.rect(ux, 40, ux, 223, "#4A7CC0")
+            for hy in range(46, 220, 8):
+                img.put(ux + 2, hy, "#1A3A6A")
+        for level_y in (70, 120, 170):
+            img.rect(rx + 4, level_y, rx + 91, level_y + 3, "#F08A2A")
+            img.rect(rx + 4, level_y, rx + 91, level_y, "#FFB060")
+            img.rect(rx + 4, level_y + 3, rx + 91, level_y + 3, "#A85A1A")
+            bx = rx + 9
+            while bx < rx + 84:
+                w = rnd.randrange(14, 24)
+                h = rnd.randrange(14, 26)
+                top = level_y - h - 3
+                img.rect(bx, level_y - 3, bx + w, level_y - 1, "#8A6838")      # pallet
+                img.rect(bx + 2, level_y - 2, bx + 3, level_y - 2, "#4A3218")
+                img.rect(bx + w - 3, level_y - 2, bx + w - 2, level_y - 2, "#4A3218")
+                tone = rnd.choice(("#B08A58", "#A07A4A", "#C8A070"))
+                img.rect(bx + 1, top, bx + w - 1, level_y - 4, tone)
+                img.rect(bx + 1, top, bx + w - 1, top, "#D8C098")
+                img.rect(bx + w - 2, top, bx + w - 1, level_y - 4, "#7A5A34")
+                img.rect(bx + w // 2, top, bx + w // 2, level_y - 4, "#E0D0B0")     # tape
+                if rnd.random() < 0.5:
+                    img.rect(bx + 3, top + 4, bx + 8, top + 7, "#E8E8E0")         # label
+                bx += w + rnd.randrange(3, 8)
+    # Hanging lamps.
+    for lx in range(48, W, 96):
+        img.rect(lx, 0, lx, 26, "#1E2630")
+        img.rect(lx - 6, 26, lx + 6, 29, "#2A323C")
+        img.rect(lx - 5, 30, lx + 5, 30, "#FFE8B0")
+    # Floor markings band.
+    img.rect(0, 212, W - 1, 223, "#2E3844")
+    for x in range(0, W, 24):
+        img.rect(x, 216, x + 11, 217, "#C8A030")
+    return img
+
+
 OUTPUTS = {
     "skyline_far": skyline_far,
     "city_mid": city_mid,
     "windows_office": windows_office,
     "wall_archive": wall_archive,
     "wall_radicle": wall_radicle,
+    "wall_warehouse": wall_warehouse,
 }
 
 

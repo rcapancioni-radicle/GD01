@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hand-drawn 16x16 tiles (late-80s style) -> assets/tiles/office_tiles.png (8x2).
+"""Hand-drawn 16x16 tiles (late-80s style) -> assets/tiles/office_tiles.png (8x3).
 
 Each tile is a grid with its own small palette ('.' = transparent). Floors tile
 horizontally, walls in both directions (edges are drawn to match). The atlas
@@ -325,6 +325,68 @@ b..............b
 dddddddddddddddd
 """, dict(a="#C8D8E8", b="#8A9AAE", c="#E8F2FAAA", d="#6A7A8E")),
 ]
+# Row 2: the warehouse (COMMESSA, logistics sector).
+TILES += [
+    # 16 floor_warehouse: epoxy floor with the yellow safety line.
+    ("""
+aaaaaaaaaaaaaaaa
+yyyyyyyyyyyyyyyy
+YYYYYYYYYYYYYYYY
+cccccccccccccccc
+ccccccdcccccccbc
+cccccccccccccccc
+cbccccccccdccccc
+cccccccccccccccc
+ccccdccccccccccc
+cccccccccccbcccc
+cccccccccccccccc
+ccbccccccdcccccc
+cccccccccccccccc
+cccccccccccccdcc
+ccccccbccccccccc
+eeeeeeeeeeeeeeee
+""", dict(a="#9AA8A0", y="#F2C230", Y="#B8901C", b="#7E8C84", c="#6A7870", d="#5A6660", e="#46504A")),
+    # 17 wall_warehouse: corrugated metal cladding.
+    ("""
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+dddddddddddddddd
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+abcbabcbabcbabcb
+dddddddddddddddd
+""", dict(a="#7A8A9A", b="#5E6E7E", c="#4A5A6A", d="#3A4856")),
+    # 18 platform_warehouse: a pallet on an orange rack beam (one-way).
+    ("""
+aaaaaaaaaaaaaaaa
+bcbbbcbbbbcbbbcb
+dddddddddddddddd
+ffffffffffffffff
+gggggggggggggggg
+.h.h.h.h.h.h.h.h
+................
+................
+................
+................
+................
+................
+................
+................
+................
+................
+""", dict(a="#D8B478", b="#B08850", c="#8A6838", d="#6A4E2A", f="#F08A2A", g="#A85A1A", h="#00000055")),
+]
+TILES += [("\n".join(["." * 16] * 16), {})] * 5
+
 # Glass panes get a translucent fill where the grid is '.' inside the frame.
 GLASS_FILL = {15: "#9FB4C866"}
 
@@ -347,14 +409,14 @@ def render_tile(index, text, pal):
 def main(argv):
     preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
     tiles = [render_tile(i, t, p) for i, (t, p) in enumerate(TILES)]
-    # Two rows of 8: write each row as a strip, then stack.
+    # Rows of 8: write each row as a strip, then stack.
     atlas = bytearray()
-    for row in (tiles[:8], tiles[8:]):
+    for row in (tiles[:8], tiles[8:16], tiles[16:24]):
         for y in range(16):
             for t in row:
                 atlas += t[y * 64:(y + 1) * 64]
     out = os.path.join(preview, "tiles.png") if preview else os.path.join(ROOT, OUT)
-    write_png([atlas], 128, 32, out, scale=6 if preview else 1)
+    write_png([atlas], 128, 48, out, scale=6 if preview else 1)
     print(out)
 
 

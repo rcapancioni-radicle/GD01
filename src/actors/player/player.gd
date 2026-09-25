@@ -240,7 +240,8 @@ func dash_direction() -> int:
 
 
 func start_dash() -> void:
-	_dash_cooldown_left = stats.dash_cooldown
+	# Radicle Workflow (COMMESSA module): dashes come back twice as fast.
+	_dash_cooldown_left = stats.dash_cooldown * (0.5 if GameManager.has_upgrade(&"workflow") else 1.0)
 	if is_on_floor():
 		Fx.dust(self, global_position)
 	else:

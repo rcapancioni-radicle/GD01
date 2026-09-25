@@ -1,6 +1,7 @@
 extends Control
 ## Coin-op title screen: logo, hi score, the two partners as peers and the
-## client; menu (play, how to play, high scores, options, quit). With no credits
+## client; menu (play, commessa, daily challenge, how to play, high scores,
+## options, quit). With no credits
 ## (and free play off) it shows INSERT COIN. Idle for a while -> attract mode
 ## (leaderboard -> how to play -> demo -> title).
 
@@ -9,6 +10,7 @@ const BLINK_TIME := 0.5
 const TELL_INTERVAL := 3.0
 const TELL_TIME := 1.0
 const ATTRACT_AFTER := 20.0
+enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT }
 
 ## Disabled by tests, which must not replace the running scene.
 @export var change_scene_on_start: bool = true
@@ -44,6 +46,8 @@ func _ready() -> void:
 	add_child(_menu)
 	var rows: Array[Callable] = [
 		func() -> String: return tr("MENU_PLAY"),
+		func() -> String: return tr("MENU_COMMESSA"),
+		func() -> String: return tr("MENU_DAILY"),
 		func() -> String: return tr("MENU_HOW_TO"),
 		func() -> String: return tr("MENU_LEADERBOARD"),
 		func() -> String: return tr("MENU_OPTIONS"),
@@ -97,15 +101,16 @@ func menu() -> MenuList:
 	return _menu
 
 
-## GIOCA: first choose the client (he or she), then the run starts.
-func _try_start() -> void:
+## GIOCA / COMMESSA / SFIDA DEL GIORNO: first choose the client (he or she),
+## then the run starts.
+func _try_start(start: Callable) -> void:
 	if SceneLoader.is_busy() or not GameManager.can_start():
 		AudioManager.sfx(&"denied")
 		return
 	_menu.active = false
 	var select := CharacterSelect.new()
 	add_child(select)
-	select.chosen.connect(_start_run)
+	select.chosen.connect(start)
 	select.tree_exited.connect(func() -> void: _menu.active = true)
 
 
@@ -118,21 +123,36 @@ func _start_run(skin: StringName) -> void:
 		SceneLoader.change_scene(Scenes.LEVEL_1)
 
 
+## COMMESSA mode: a new random commessa, or today's challenge (same for everyone).
+func _start_commessa(skin: StringName, daily: bool) -> void:
+	if not GameManager.new_game():
+		return
+	var seed_value := CommessaRun.daily_seed() if daily else randi()
+	GameManager.commessa = CommessaRun.create(CommessaConfig.default(), seed_value, daily)
+	(_client if skin == &"client" else _client_f).play(&"attack")
+	if change_scene_on_start:
+		SceneLoader.change_scene(Scenes.COMMESSA_BRIEFING)
+
+
 func _on_chosen(row: int) -> void:
 	match row:
-		0:
-			_try_start()
-		1:
+		Row.PLAY:
+			_try_start(_start_run)
+		Row.COMMESSA:
+			_try_start(_start_commessa.bind(false))
+		Row.DAILY:
+			_try_start(_start_commessa.bind(true))
+		Row.HOW_TO:
 			if change_scene_on_start:
 				SceneLoader.change_scene(Scenes.HOW_TO_PLAY)
-		2:
+		Row.LEADERBOARD:
 			if change_scene_on_start:
 				GameManager.last_rank = -1
 				SceneLoader.change_scene(Scenes.LEADERBOARD)
-		3:
+		Row.OPTIONS:
 			_menu.active = false
 			_options.open()
-		4:
+		Row.QUIT:
 			get_tree().quit()
 
 

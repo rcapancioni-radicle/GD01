@@ -45,7 +45,7 @@ func _ready() -> void:
 	spawn_position = global_position
 	rng.seed = hash(global_position)
 	sprite.sprite_frames = SpriteSheets.get_frames(data.sprite_id)
-	health.max_health = data.max_health
+	health.max_health = data.max_health + GameManager.enemy_health_bonus()
 	health.reset()
 	contact_hitbox.damage = data.contact_damage
 	contact_hitbox.repeat_hits = true

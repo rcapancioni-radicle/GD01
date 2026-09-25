@@ -35,6 +35,12 @@ func default_data() -> Dictionary:
 		"progress": {
 			"max_level": 1,
 		},
+		# COMMESSA mode: best delivery ever and the best of the daily challenge (date YYYYMMDD).
+		"commessa": {
+			"best": 0,
+			"daily_date": 0,
+			"daily_best": 0,
+		},
 	}
 
 
@@ -100,6 +106,31 @@ func add_high_score(initials: String, score: int) -> int:
 
 
 # --- Settings ---
+
+## Records a delivered commessa. Returns {"best", "daily_best", "new_best", "new_daily"}.
+func record_commessa(score: int, daily_date: int = 0) -> Dictionary:
+	var c: Dictionary = data["commessa"]
+	var result := {"new_best": score > int(c["best"]), "new_daily": false}
+	if score > int(c["best"]):
+		c["best"] = score
+	if daily_date > 0:
+		if int(c["daily_date"]) != daily_date:
+			c["daily_date"] = daily_date
+			c["daily_best"] = 0
+		if score > int(c["daily_best"]):
+			c["daily_best"] = score
+			result["new_daily"] = true
+	save_game()
+	result["best"] = int(c["best"])
+	result["daily_best"] = int(c["daily_best"]) if int(c["daily_date"]) == daily_date else 0
+	return result
+
+
+## Best score of today's challenge (0 if not played today).
+func daily_best(daily_date: int) -> int:
+	var c: Dictionary = data["commessa"]
+	return int(c["daily_best"]) if int(c["daily_date"]) == daily_date else 0
+
 
 func get_setting(key: String, fallback: Variant = null) -> Variant:
 	return data["settings"].get(key, fallback)

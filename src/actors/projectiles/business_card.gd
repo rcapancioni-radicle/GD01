@@ -6,6 +6,8 @@ extends Hitbox
 var velocity: Vector2 = Vector2.ZERO
 ## Radicle CRM: steer toward the nearest manager ahead.
 var homing: bool = false
+## Radicle API (COMMESSA module): the card goes through managers (one hit each).
+var pierce: bool = false
 var _life: float = 0.5
 var _turn_rate: float = 0.0
 var _homing_range: float = 0.0
@@ -21,6 +23,9 @@ func setup(direction: int, stats: PlayerStats) -> void:
 	velocity = Vector2(direction * stats.card_speed, 0.0)
 	_life = stats.card_lifetime
 	homing = GameManager.has_upgrade(&"crm")
+	pierce = GameManager.has_upgrade(&"api")
+	if pierce:
+		_life *= 1.5
 	_turn_rate = stats.card_homing_turn
 	_homing_range = stats.card_homing_range
 
@@ -31,7 +36,7 @@ func _ready() -> void:
 	_sprite.sprite_frames = SpriteSheets.get_frames(&"business_card")
 	_sprite.play(&"spin")
 	body_entered.connect(func(_body: Node2D) -> void: queue_free())
-	hit_landed.connect(func(_hurtbox: Area2D) -> void: queue_free())
+	hit_landed.connect(_on_hit_landed)
 
 
 func _physics_process(delta: float) -> void:
@@ -68,3 +73,8 @@ func _nearest_enemy() -> Enemy:
 			best = enemy
 			best_distance = distance
 	return best
+
+
+func _on_hit_landed(_hurtbox: Area2D) -> void:
+	if not pierce:
+		queue_free()

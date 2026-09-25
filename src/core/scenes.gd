@@ -12,6 +12,9 @@ const HOW_TO_PLAY := "res://src/ui/howto/how_to_play.tscn"
 ## Radicle atrium, where the client comes back between the two partners.
 const HUB := "res://src/level/hub/hub.tscn"
 const FINALE := "res://src/ui/finale/finale.tscn"
+## COMMESSA mode: the briefing (project triangle), then each phase.
+const COMMESSA_BRIEFING := "res://src/ui/commessa/commessa_briefing.tscn"
+const COMMESSA := "res://src/level/commessa/commessa_level.tscn"
 ## Each partner's floor (the order is up to the player).
 const BRANCHES := {
 	&"angelo": "res://src/level/datacenter/datacenter.tscn",

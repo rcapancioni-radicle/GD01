@@ -32,6 +32,8 @@ var last_rank: int = -1
 ## True while the title/leaderboard/demo loop is running unattended.
 var attract_mode: bool = false
 var defeated_bosses: Array[StringName] = []
+## The COMMESSA mode run in progress (null in the arcade story).
+var commessa: CommessaRun = null
 
 
 ## "CREATORI DI SOFTWARE - RADICLE.IT": claim and website for on-screen credits.
@@ -88,6 +90,7 @@ func reset_run() -> void:
 	upgrades.clear()
 	break_combo()
 	defeated_bosses.clear()
+	commessa = null
 	_emit_all()
 
 
@@ -138,6 +141,8 @@ func add_score(points: int) -> void:
 func add_budget(amount: int) -> void:
 	if amount <= 0:
 		return
+	if commessa and commessa.triangle:
+		amount = maxi(1, roundi(amount * commessa.triangle.budget_multiplier))
 	budget = mini(budget + amount, config.max_budget)
 	EventBus.budget_changed.emit(budget)
 
@@ -232,6 +237,19 @@ func buy(item: StoreItem) -> bool:
 		add_life()
 	EventBus.upgrade_bought.emit(item.id)
 	return true
+
+
+## Adds an upgrade without paying (COMMESSA modules, boss rewards).
+func grant_upgrade(id: StringName) -> void:
+	upgrades[id] = upgrade_count(id) + 1
+	if id == &"backup":
+		add_life()
+	EventBus.upgrade_bought.emit(id)
+
+
+## Extra energy for the managers (COMMESSA triangle: quality sacrificed).
+func enemy_health_bonus() -> int:
+	return commessa.triangle.enemy_health_bonus if commessa and commessa.triangle else 0
 
 
 # --- Records (data collected for the Database) ---

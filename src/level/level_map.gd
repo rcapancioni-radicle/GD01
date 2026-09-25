@@ -13,7 +13,7 @@ extends RefCounted
 ##
 ## Directives:
 ##   @name <translation key>            @deadline <seconds>
-##   @theme <lobby|office|archive|radicle|datacenter|sales> <first column>
+##   @theme <lobby|office|archive|radicle|datacenter|sales|warehouse> <first column>
 ##   @arena <first col> <last col>      boss arena (the boss entity stands inside)
 ##   @spawner <col> <row> <entity char> <interval s> <max alive>
 
@@ -42,6 +42,9 @@ const TILE_FLOOR_ARCHIVE := Vector2i(4, 1)
 const TILE_WALL_ARCHIVE := Vector2i(5, 1)
 const TILE_FLOOR_OFFICE := Vector2i(6, 1)
 const TILE_GLASS := Vector2i(7, 1)
+const TILE_FLOOR_WAREHOUSE := Vector2i(0, 2)
+const TILE_WALL_WAREHOUSE := Vector2i(1, 2)
+const TILE_RACK := Vector2i(2, 2)
 const NO_TILE := Vector2i(-1, -1)
 
 ## Theme without @theme directives (the sandbox): the original zone A tiles.
@@ -54,6 +57,7 @@ const THEME_TILES := {
 	&"radicle": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
 	&"datacenter": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
 	&"sales": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
+	&"warehouse": {"floor": TILE_FLOOR_WAREHOUSE, "wall": TILE_WALL_WAREHOUSE, "platform": TILE_RACK},
 }
 
 var rows: PackedStringArray = []

@@ -358,6 +358,27 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   manager, dei soci e delle sagome; si azzera se il cliente viene colpito o dopo 3 s senza colpi.
 - **Grafica:** contorno scuro di 1 px su personaggi, oggetti e proiettili; ombre a due toni sugli abiti.
 
+## 4quinquies. Modalità COMMESSA (rigiocabilità)
+La storia arcade resta com'è (per lo stand); dal titolo si sceglie anche **COMMESSA** o **SFIDA DEL GIORNO**.
+- **Il cliente e il settore:** il seme decide il settore (Manifattura, **Logistica** con il nuovo tema Magazzino,
+  Servizi), il socio che aspetta al go-live (Angelo o Roberto) e tutto il resto. Sfida del giorno: il seme è la data
+  (AAAAMMGG), uguale per tutti; il record del giorno si azzera il giorno dopo.
+- **Tre fasi:** ANALISI, SVILUPPO, GO-LIVE. Ogni fase è montata da **blocchi di stanze** 24×15 scritti a mano
+  (`src/data/commessa/chunks/`): partenza, 3-4 blocchi intermedi estratti senza ripetizioni, poi Store + ascensore;
+  il GO-LIVE finisce nell'arena del socio. Deadline = 35 s per blocco.
+- **Triangolo di progetto, "tempo, budget, qualità: scegline due":**
+  | Scelta | Si paga in | Effetto | Punti |
+  |---|---|---|---|
+  | Tempo + Budget | qualità | manager con +1 energia | ×1,30 |
+  | Tempo + Qualità | budget | metà budget dai bonus | ×1,20 |
+  | Budget + Qualità | tempo | deadline −30% | ×1,25 |
+- **Moduli Radicle** (1 tra 3 dopo ogni fase, offerte dal seme): ERP (colpo +1), CRM (biglietti a ricerca), DB
+  (SELECT), Firewall (energia +1, fino a 2), Workflow (scatto pronto in metà tempo), API (i biglietti trapassano),
+  Backup (una vita), Cloud (+30 s di deadline).
+- **Consegna:** punti delle fasi × triangolo; migliori punteggi (sempre e del giorno) salvati; poi iniziali e classifica.
+- Dati in `src/data/commessa/commessa_config.tres`; logica in `src/level/commessa/` (`CommessaRun`, `CommessaBuilder`,
+  `CommessaLevel`), schermate in `src/ui/commessa/`.
+
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
 **Zona A — L'azienda del cliente** (il caos da cui fuggire)

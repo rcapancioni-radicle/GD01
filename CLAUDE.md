@@ -28,6 +28,8 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   `godot --headless --path . res://tests/visual/combat_trace.tscn --fixed-fps 60 --quit-after 1250`.
   Gli input scriptati usano `InputTimeline` (passi con `t`, `move`, `jump`, `attack`, `call`).
   Mosse (scatto, colpo caricato, punto debole, parata): `tests/visual/moves_demo.tscn` (`--quit-after 600`).
+  Modalità COMMESSA (briefing, fase Logistica, modulo, arena, risultati): `tests/visual/commessa_tour.tscn`
+  (`--quit-after 780`).
   Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
   `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`).
   Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
@@ -139,8 +141,14 @@ docs/          GDD e note di design
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
 
 ## Flusso di gioco e UI
+- **Modalità COMMESSA:** `GameManager.commessa` (`CommessaRun`: seme, settore, socio, triangolo, fase, moduli; null
+  nella storia). `CommessaBuilder` monta la mappa di una fase dai blocchi `src/data/commessa/chunks/*.txt` (24×15,
+  soffitto in riga 0, pavimento nelle righe 13-14, neon ogni 8 colonne dalla 5; direttive relative al blocco:
+  `@spawner`, `@arena`, `@theme`). `CommessaLevel` (estende `Level`, usa `map_text`) gestisce modulo e risultati.
+  La configurazione si carica con `CommessaConfig.default()` (non con preload: evita cicli con il livello).
+  I blocchi sono file di testo: sono nell'`include_filter` dell'export.
 - Scene del flusso in `Scenes` (`src/core/scenes.gd`): titolo → livello → (CONTINUE / tally) → iniziali se record →
-  classifica → titolo. Attract mode: titolo inattivo 20 s → classifica → demo (`src/ui/attract/`) → titolo.
+  classifica → titolo. COMMESSA: titolo → briefing → 3 fasi (modulo tra una e l'altra) → risultati → iniziali/classifica. Attract mode: titolo inattivo 20 s → classifica → demo (`src/ui/attract/`) → titolo.
 - Menu: `MenuList` (righe = callable, cursore, `ui_*` + `start`), `OptionsPanel` (volumi, lingua, schermo; salva
   subito). Chi mette in pausa il gioco (pausa, Store, CONTINUE) gestisce anche la ripresa; `SceneLoader` toglie
   sempre la pausa al cambio scena.

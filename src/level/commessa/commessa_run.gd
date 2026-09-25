@@ -1,0 +1,85 @@
+class_name CommessaRun
+extends RefCounted
+## One commessa (COMMESSA mode): the seed decides the client's sector, the partner
+## waiting at the go-live and every chunk and module offer, so the daily challenge
+## is the same for everyone on the same day.
+
+const PHASES := 3
+const SALT_SETUP := 1
+const SALT_CHUNKS := 10
+const SALT_OFFERS := 100
+
+var seed_value: int = 0
+var daily: bool = false
+var sector: CommessaSector
+var boss_id: StringName = &""
+## Chosen in the briefing ("pick two").
+var triangle: CommessaTriangle
+## 0 = ANALISI, 1 = SVILUPPO, 2 = GO-LIVE.
+var phase: int = 0
+var modules: Array[StringName] = []
+
+
+static func create(config: CommessaConfig, seed_value_: int, is_daily: bool) -> CommessaRun:
+	var run := CommessaRun.new()
+	run.seed_value = seed_value_
+	run.daily = is_daily
+	var setup := run.rng(SALT_SETUP)
+	run.sector = config.sectors[setup.randi_range(0, config.sectors.size() - 1)]
+	var bosses: Array = config.arena_chunks.keys()
+	bosses.sort()
+	run.boss_id = bosses[setup.randi_range(0, bosses.size() - 1)]
+	return run
+
+
+## The seed of the daily challenge: the date as YYYYMMDD.
+static func daily_seed(date: Dictionary = Time.get_date_dict_from_system()) -> int:
+	return int(date["year"]) * 10000 + int(date["month"]) * 100 + int(date["day"])
+
+
+## A generator for one purpose of this commessa (same seed + salt = same numbers).
+func rng(salt: int) -> RandomNumberGenerator:
+	var generator := RandomNumberGenerator.new()
+	generator.seed = hash([seed_value, salt])
+	return generator
+
+
+func is_last_phase() -> bool:
+	return phase >= PHASES - 1
+
+
+func phase_theme() -> StringName:
+	return sector.phase_themes[mini(phase, sector.phase_themes.size() - 1)]
+
+
+func module_count(id: StringName) -> int:
+	return modules.count(id)
+
+
+## The modules offered after the current phase: distinct, not exhausted, seeded.
+func module_offers(config: CommessaConfig) -> Array[CommessaModule]:
+	var pool: Array[CommessaModule] = []
+	for m in config.modules:
+		if m.max_picks == 0 or module_count(m.id) < m.max_picks:
+			pool.append(m)
+	shuffle(pool, rng(SALT_OFFERS + phase))
+	return pool.slice(0, mini(config.offers, pool.size()))
+
+
+## Takes a module: it becomes a run upgrade (the Player reads GameManager.upgrades).
+func pick_module(m: CommessaModule) -> void:
+	modules.append(m.id)
+	GameManager.grant_upgrade(m.id)
+
+
+func score_multiplier() -> float:
+	return triangle.score_multiplier if triangle else 1.0
+
+
+## Fisher-Yates with a given generator (Array.shuffle() uses the global seed).
+static func shuffle(items: Array, generator: RandomNumberGenerator) -> void:
+	for i in range(items.size() - 1, 0, -1):
+		var j := generator.randi_range(0, i)
+		var tmp: Variant = items[i]
+		items[i] = items[j]
+		items[j] = tmp

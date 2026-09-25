@@ -20,6 +20,7 @@ const THEME_LOOK := {
 	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
 	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
 	&"sales": {"ambient": Color(1.0, 0.94, 0.86), "backdrop": &"WindowsOffice", "music": &"radicle"},
+	&"warehouse": {"ambient": Color(0.9, 0.9, 0.86), "backdrop": &"WallWarehouse", "music": &"zone_a"},
 }
 ## What the elevator does: level 1 shows the tally then the boss choice, the
 ## hub goes straight to the choice, a partner's floor returns (hub or finale).
@@ -42,6 +43,8 @@ const ICON_BONUS := 1000
 @export var end_of_level_side_effects: bool = true
 @export var exit_mode: ExitMode = ExitMode.TALLY_THEN_SELECT
 @export var tally_title_key: String = "TALLY_TITLE"
+## Map as text, instead of `map_path` (COMMESSA phases are built from chunks).
+var map_text: String = ""
 
 var map: LevelMap
 var spawn_point: Vector2
@@ -75,7 +78,7 @@ var _theme_tween: Tween
 
 func _ready() -> void:
 	effects.add_to_group(&"fx_layer")
-	map = LevelMap.load_file(map_path)
+	map = LevelMap.parse(map_text) if map_text != "" else LevelMap.load_file(map_path)
 	# Map files are plain text: they must be listed in the export include_filter.
 	assert(map.height > 0, "Level %s: map '%s' is missing or empty" % [level_id, map_path])
 	if map.height == 0:

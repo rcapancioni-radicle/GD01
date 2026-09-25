@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/level/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://assets/tiles/office_tileset.tres" id="2_tileset"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/windows_office.png" id="7_windows"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/wall_archive.png" id="8_archive"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/wall_radicle.png" id="9_radicle"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_warehouse.png" id="10_warehouse"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_level")
@@ -66,6 +67,15 @@ repeat_times = 3
 modulate = Color(1, 1, 1, 0)
 [node name="Image" type="Sprite2D" parent="Backdrops/WallRadicle"]
 texture = ExtResource("9_radicle")
+centered = false
+
+[node name="WallWarehouse" type="Parallax2D" parent="Backdrops"]
+scroll_scale = Vector2(0.9, 1)
+repeat_size = Vector2(384, 0)
+repeat_times = 3
+modulate = Color(1, 1, 1, 0)
+[node name="Image" type="Sprite2D" parent="Backdrops/WallWarehouse"]
+texture = ExtResource("10_warehouse")
 centered = false
 
 [node name="Tiles" type="TileMapLayer" parent="."]
