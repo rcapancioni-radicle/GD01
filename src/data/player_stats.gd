@@ -32,12 +32,15 @@ extends Resource
 @export var hurt_time: float = 0.35
 @export var knockback: Vector2 = Vector2(90.0, -140.0)
 @export var death_delay: float = 1.2
+@export var hurt_hit_stop: float = 0.08
+@export var hurt_shake: float = 0.45
 
 @export_group("Attack")
 @export var attack_duration: float = 0.28
 @export var melee_active_start: float = 0.06
 @export var melee_active_end: float = 0.18
 @export var melee_damage: int = 2
+@export var melee_hit_stop: float = 0.06
 ## Business cards are thrown together with the swing (Black Tiger style).
 @export var card_throw_time: float = 0.06
 @export var card_cooldown: float = 0.35

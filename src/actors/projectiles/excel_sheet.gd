@@ -1,0 +1,32 @@
+class_name ExcelSheet
+extends Hitbox
+## Spreadsheet thrown by the Excel Keeper: arcs with gravity, breaks on walls.
+
+const GRAVITY := 380.0
+const LIFETIME := 3.0
+
+var velocity: Vector2 = Vector2.ZERO
+var _life: float = LIFETIME
+
+@onready var _sprite: AnimatedSprite2D = $Sprite
+
+
+func _ready() -> void:
+	monitoring = true
+	_sprite.sprite_frames = SpriteSheets.get_frames(&"excel_sheet")
+	_sprite.play(&"spin")
+	body_entered.connect(_on_body_entered)
+	hit_landed.connect(func(_hurtbox: Area2D) -> void: queue_free())
+
+
+func _physics_process(delta: float) -> void:
+	velocity.y += GRAVITY * delta
+	position += velocity * delta
+	_life -= delta
+	if _life <= 0.0:
+		queue_free()
+
+
+func _on_body_entered(_body: Node2D) -> void:
+	Fx.paper_burst(self, global_position, 4)
+	queue_free()

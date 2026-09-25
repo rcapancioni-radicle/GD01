@@ -1,8 +1,9 @@
 class_name InputTimeline
 extends Node
 ## Drives a Player with a scripted input sequence (attract-mode demo, visual checks).
-## Each step: { "t": seconds, "move": Vector2, "jump": bool, "attack": bool }
-## "jump"/"attack" are pressed on the step's first frame; "jump" stays held for the step.
+## Each step: { "t": seconds, "move": Vector2, "jump": bool, "attack": bool, "call": Callable }
+## "jump"/"attack" are pressed on the step's first frame; "jump" stays held for the step;
+## "call" runs once when the step starts (e.g. to reposition actors in a demo).
 
 signal finished
 
@@ -44,6 +45,9 @@ func _physics_process(delta: float) -> void:
 		_step_started = true
 		input.jump_pressed = step.get("jump", false)
 		input.attack_pressed = step.get("attack", false)
+		var callback: Callable = step.get("call", Callable())
+		if callback.is_valid():
+			callback.call()
 	_time += delta
 	if _time >= float(step.get("t", 0.0)):
 		_time = 0.0

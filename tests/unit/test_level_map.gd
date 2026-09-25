@@ -59,4 +59,4 @@ func test_sandbox_map_is_valid() -> void:
 	assert_ne(sandbox.spawn, Vector2i(-1, -1), "has a spawn")
 	assert_eq(sandbox.ladder_rects().size(), 2)
 	for entity in sandbox.entities:
-		assert_true(entity["char"] in ["D", "^"], "known entity %s" % entity["char"])
+		assert_true(entity["char"] in ["D", "^", "m", "c", "x", "$", "*", "+"], "known entity %s" % entity["char"])

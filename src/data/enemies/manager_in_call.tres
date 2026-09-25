@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://src/data/drop_entry.gd" id="2_drop"]
+
+[sub_resource type="Resource" id="Drop_record"]
+script = ExtResource("2_drop")
+kind = &"record"
+chance = 1.0
+count = 1
+
+[resource]
+script = ExtResource("1_data")
+id = &"manager_in_call"
+sprite_id = &"manager_in_call"
+max_health = 2
+score = 150
+contact_damage = 1
+move_speed = 0.0
+chase_speed = 110.0
+detection_range = 150.0
+attack_range = 0.0
+knockback_scale = 0.0
+hurt_time = 0.15
+flying = true
+bubble_key = "BUBBLE_CAN_YOU_HEAR"
+drops = Array[ExtResource("2_drop")]([SubResource("Drop_record")])

@@ -1,0 +1,48 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/data/enemies/micromanager.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" path="res://src/actors/enemies/micromanager/patrol.gd" id="4_patrol"]
+[ext_resource type="Script" path="res://src/actors/enemies/micromanager/chase.gd" id="5_chase"]
+[ext_resource type="Script" path="res://src/actors/enemies/micromanager/windup.gd" id="6_windup"]
+[ext_resource type="Script" path="res://src/actors/enemies/micromanager/grab.gd" id="7_grab"]
+[ext_resource type="Script" path="res://src/actors/enemies/micromanager/recover.gd" id="8_recover"]
+
+[sub_resource type="RectangleShape2D" id="Shape_grab"]
+size = Vector2(18, 16)
+
+[node name="Micromanager" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="GrabHitbox" type="Area2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(18, -24)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hitbox")
+active = false
+hit_stop = 0.05
+slow_factor = 0.5
+slow_time = 2.0
+
+[node name="Shape" type="CollisionShape2D" parent="Facing/GrabHitbox"]
+shape = SubResource("Shape_grab")
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("4_patrol")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("5_chase")
+
+[node name="Windup" type="Node" parent="StateMachine"]
+script = ExtResource("6_windup")
+
+[node name="Grab" type="Node" parent="StateMachine"]
+script = ExtResource("7_grab")
+
+[node name="Recover" type="Node" parent="StateMachine"]
+script = ExtResource("8_recover")

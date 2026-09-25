@@ -15,8 +15,11 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (non modificare a mano la sezione `[input]`: si cambia `tools/setup_input_map.gd`)
 - Verifica visiva senza intervento umano (Movie Maker, un PNG per frame a 384×224):
   `godot --path . --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 480`
-  Demo scriptata della stanza di prova: `godot --path . res://tests/visual/sandbox_demo.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 900`
-  (i file sono `f00000000.png`, 8 cifre). Gli input scriptati usano `InputTimeline`.
+  Demo scriptata di combattimento nella stanza di prova (4 atti, ~21 s):
+  `godot --path . res://tests/visual/combat_demo.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 1250`
+  (i file sono `f00000000.png`, 8 cifre). Stessa demo con trace testuale headless di player e nemici, per tarare i tempi:
+  `godot --headless --path . res://tests/visual/combat_trace.tscn --fixed-fps 60 --quit-after 1250`.
+  Gli input scriptati usano `InputTimeline` (passi con `t`, `move`, `jump`, `attack`, `call`).
 
 ## Controlli (input map)
 | Azione | Tastiera | Gamepad |
@@ -65,6 +68,14 @@ docs/          GDD e note di design
 - Player: `Player` espone primitive (movimento, salto con buffer e coyote time, scale, lancio), gli stati in
   `src/actors/player/states/` decidono. L'input passa da `PlayerInput`: dispositivi, test o `InputTimeline`.
   La StateMachine del player è in `manual_physics`: ordine input → stato → reset dei tasti premuti.
+- Nemici: `enemy.tscn` è la scena base (componenti, raycast, stati Hurt/Out); ogni manager è una scena ereditata in
+  `src/actors/enemies/<id>/` con i suoi stati e un `EnemyData` in `src/data/enemies/<id>.tres` (HP, velocità, raggi,
+  punti, battuta del fumetto, drop). Sconfitto = "fuori dalla riunione" (`Enemy.finish_defeat`): punti, fogli, drop.
+- Pickup: `Pickup` (budget / record / patch), piazzati nella mappa o lasciati dai nemici (`DropEntry`).
+  Il totale dei record del livello = record piazzati + drop garantiti (`Level.count_records`).
+- Game feel: `Juice.hit_stop(s)` (freeze globale a frame), `Juice.shake(trauma)` (tramite `CameraShake` sulla
+  camera), `HitFlash` (shader bianco), `Fx.paper_burst/dust/sparks/score_popup` (particelle in codice, nel nodo del
+  gruppo `fx_layer`), `SpeechBubble.show_line`. I test d'integrazione impostano `Juice.enabled = false`.
 - Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
 - Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
 - **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, termini proprietari come PL/SQL), né nomi o loghi di framework JS (Angular, React…) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
@@ -73,7 +84,8 @@ docs/          GDD e note di design
 ## Livelli
 - Formato testo in `src/data/levels/*.txt`, un carattere per cella 16×16 (legenda in `src/level/level_map.gd`):
   `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala, `r` radici,
-  `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes` (es. `D` sagoma, `^` cavi scoperti).
+  `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes`: `D` sagoma, `^` cavi scoperti,
+  `m` Micromanager, `c` Manager in Call, `x` Custode dell'Excel, `$` budget, `*` record, `+` patch.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e gestisce morte e respawn.
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
 

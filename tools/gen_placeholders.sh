@@ -190,6 +190,33 @@ magick "$TMP/dummy_src.png" -fill "#B08850" -colorize 55 -fill "#6B4A2A" -draw "
 magick "$TMP/dummy0.png" -fill white -colorize 70 "PNG32:$TMP/dummy1.png"
 strip assets/sprites/props/training_dummy.png "$TMP/dummy0.png" "$TMP/dummy1.png"
 
+# --- Pickups (10x10) and enemy projectiles -----------------------------------
+mkdir -p assets/sprites/pickups
+# Budget: gold coin, 4-frame spin (full, narrow, edge, narrow).
+magick -size 10x10 xc:none +antialias -fill "#C98A1B" -draw "circle 4,4 4,0" -fill "#F2C230" -draw "circle 4,4 4,1" \
+  -fill "#FFF3A0" -draw "rectangle 3,2 3,4" -fill "#C98A1B" -draw "rectangle 4,3 5,6" "PNG32:$TMP/coin0.png"
+magick -size 10x10 xc:none +antialias -fill "#C98A1B" -draw "rectangle 2,0 6,9" -fill "#F2C230" -draw "rectangle 3,1 5,8" "PNG32:$TMP/coin1.png"
+magick -size 10x10 xc:none +antialias -fill "#C98A1B" -draw "rectangle 4,0 5,9" "PNG32:$TMP/coin2.png"
+strip assets/sprites/pickups/budget.png "$TMP/coin0.png" "$TMP/coin1.png" "$TMP/coin2.png" "$TMP/coin1.png"
+# Record: a glowing database row (cyan cells), 2 frames glow.
+for i in 0 1; do
+  glow="#38C8E0"; [[ $i == 1 ]] && glow="#9FF0FF"
+  magick -size 10x10 xc:none +antialias -fill "#1C2230" -draw "rectangle 0,2 9,7" -fill "$glow" \
+    -draw "rectangle 1,3 2,6" -draw "rectangle 4,3 5,6" -draw "rectangle 7,3 8,6" -fill "$WHITE" -draw "point 1,3" "PNG32:$TMP/rec$i.png"
+done
+strip assets/sprites/pickups/record.png "$TMP/rec0.png" "$TMP/rec1.png"
+# Patch: white capsule with a green plus (restores energy), 2 frames bob-shine.
+for i in 0 1; do
+  magick -size 10x10 xc:none +antialias -fill "#EEEEEE" -draw "roundrectangle 0,1 9,8 2,2" -fill "#2FA35A" \
+    -draw "rectangle 4,2 5,7" -draw "rectangle 2,4 7,5" -fill "#FFFFFF" -draw "point $((1+i*6)),2" "PNG32:$TMP/patch$i.png"
+done
+strip assets/sprites/pickups/patch.png "$TMP/patch0.png" "$TMP/patch1.png"
+# Excel sheet projectile (8x8, 2 frames tumbling).
+magick -size 8x8 xc:none +antialias -fill "#1E7A45" -draw "rectangle 0,0 7,7" -fill "#CFEBD9" -draw "rectangle 1,1 6,6" \
+  -fill "#1E7A45" -draw "line 3,1 3,6" -draw "line 1,3 6,3" "PNG32:$TMP/xl0.png"
+magick -size 8x8 xc:none +antialias -fill "#1E7A45" -draw "polygon 3,0 7,3 4,7 0,4" -fill "#CFEBD9" -draw "polygon 3,1 6,3 4,6 1,4" "PNG32:$TMP/xl1.png"
+strip assets/sprites/projectiles/excel_sheet.png "$TMP/xl0.png" "$TMP/xl1.png"
+
 # --- Tiles (16x16 strip) -----------------------------------------------------
 t=()
 magick -size 16x16 xc:"#8C7B62" -fill "#A89878" -draw "rectangle 0,0 15,1" \

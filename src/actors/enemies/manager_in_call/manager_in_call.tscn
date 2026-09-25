@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/data/enemies/manager_in_call.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/actors/enemies/manager_in_call/hover.gd" id="3_hover"]
+[ext_resource type="Script" path="res://src/actors/enemies/manager_in_call/swoop.gd" id="4_swoop"]
+[ext_resource type="Script" path="res://src/actors/enemies/manager_in_call/return_home.gd" id="5_return"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(26, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_contact"]
+size = Vector2(20, 16)
+
+[node name="ManagerInCall" instance=ExtResource("1_base")]
+collision_mask = 0
+data = ExtResource("2_data")
+
+[node name="Body" parent="." index="0"]
+position = Vector2(0, -14)
+shape = SubResource("Shape_body")
+
+[node name="Sprite" parent="Facing" index="0"]
+position = Vector2(0, -16)
+
+[node name="Shape" parent="Hurtbox" index="0"]
+position = Vector2(0, -14)
+shape = SubResource("Shape_hurt")
+
+[node name="Shape" parent="ContactHitbox" index="0"]
+position = Vector2(0, -14)
+shape = SubResource("Shape_contact")
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Hover")
+
+[node name="Hurt" parent="StateMachine" index="0"]
+return_state = &"Return"
+
+[node name="Hover" type="Node" parent="StateMachine"]
+script = ExtResource("3_hover")
+
+[node name="Swoop" type="Node" parent="StateMachine"]
+script = ExtResource("4_swoop")
+
+[node name="Return" type="Node" parent="StateMachine"]
+script = ExtResource("5_return")

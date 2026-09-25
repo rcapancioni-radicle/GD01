@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://src/level/level.gd" id="1_level"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/skyline_far.png" id="2_sky"]
@@ -7,6 +7,12 @@
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://src/level/props/training_dummy.tscn" id="6_dummy"]
 [ext_resource type="PackedScene" path="res://src/level/props/hazard.tscn" id="7_hazard"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager.tscn" id="8_micro"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/manager_in_call/manager_in_call.tscn" id="9_call"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper.tscn" id="10_excel"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/budget.tscn" id="11_budget"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/record.tscn" id="12_record"]
+[ext_resource type="PackedScene" path="res://src/level/pickups/patch.tscn" id="13_patch"]
 
 [node name="Sandbox" type="Node2D"]
 script = ExtResource("1_level")
@@ -14,7 +20,13 @@ level_id = &"sandbox"
 map_path = "res://src/data/levels/sandbox.txt"
 entity_scenes = {
 "D": ExtResource("6_dummy"),
-"^": ExtResource("7_hazard")
+"^": ExtResource("7_hazard"),
+"m": ExtResource("8_micro"),
+"c": ExtResource("9_call"),
+"x": ExtResource("10_excel"),
+"$": ExtResource("11_budget"),
+"*": ExtResource("12_record"),
+"+": ExtResource("13_patch")
 }
 
 [node name="Sky" type="Parallax2D" parent="."]
@@ -40,6 +52,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Projectiles" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Effects" type="Node2D" parent="."]
 unique_name_in_owner = true
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/data/enemies/excel_keeper.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/actors/enemies/excel_keeper/watch.gd" id="3_watch"]
+[ext_resource type="Script" path="res://src/actors/enemies/excel_keeper/retreat.gd" id="4_retreat"]
+[ext_resource type="Script" path="res://src/actors/enemies/excel_keeper/aim.gd" id="5_aim"]
+[ext_resource type="Script" path="res://src/actors/enemies/excel_keeper/cooldown.gd" id="6_cooldown"]
+
+[node name="ExcelKeeper" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Hand" type="Marker2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(12, -30)
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Watch")
+
+[node name="Hurt" parent="StateMachine" index="0"]
+return_state = &"Watch"
+
+[node name="Watch" type="Node" parent="StateMachine"]
+script = ExtResource("3_watch")
+
+[node name="Retreat" type="Node" parent="StateMachine"]
+script = ExtResource("4_retreat")
+
+[node name="Aim" type="Node" parent="StateMachine"]
+script = ExtResource("5_aim")
+
+[node name="Cooldown" type="Node" parent="StateMachine"]
+script = ExtResource("6_cooldown")

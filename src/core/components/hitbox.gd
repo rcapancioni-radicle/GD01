@@ -11,6 +11,11 @@ signal hit_landed(hurtbox: Area2D)
 @export var knockback: float = 1.0
 ## Persistent hazards hit the same target again (its i-frames still apply).
 @export var repeat_hits: bool = false
+## Game feel: global freeze when this hit lands (seconds).
+@export var hit_stop: float = 0.0
+## Optional status effect: target speed multiplier for `slow_time` seconds.
+@export var slow_factor: float = 1.0
+@export var slow_time: float = 0.0
 @export var active: bool = true:
 	set(value):
 		if value and not active:

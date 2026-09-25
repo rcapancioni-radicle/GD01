@@ -19,15 +19,18 @@ var spawn_point: Vector2
 @onready var ladders: Node2D = %Ladders
 @onready var entities: Node2D = %Entities
 @onready var projectiles: Node2D = %Projectiles
+@onready var effects: Node2D = %Effects
 @onready var player: Player = %Player
 @onready var hud: Hud = %HUD
 
 
 func _ready() -> void:
+	effects.add_to_group(&"fx_layer")
 	map = LevelMap.load_file(map_path)
 	_build_tiles()
 	_build_ladders()
 	_spawn_entities()
+	GameManager.set_records_total(count_records())
 	spawn_point = map.cell_bottom_center(map.spawn)
 	player.global_position = spawn_point
 	player.projectile_parent = projectiles
@@ -66,8 +69,20 @@ func _spawn_entities() -> void:
 			push_warning("Level %s: no scene for entity '%s'" % [level_id, entity["char"]])
 			continue
 		var node := scene.instantiate() as Node2D
+		# Position before entering the tree: enemies remember their spawn point in _ready.
+		node.position = entities.to_local(map.cell_bottom_center(entity["cell"]))
 		entities.add_child(node)
-		node.global_position = map.cell_bottom_center(entity["cell"])
+
+
+## Records available in the level: placed ones plus guaranteed enemy drops.
+func count_records() -> int:
+	var total := 0
+	for node in entities.get_children():
+		if node is Pickup and (node as Pickup).kind == &"record":
+			total += 1
+		elif node is Enemy:
+			total += (node as Enemy).data.guaranteed_records()
+	return total
 
 
 func _set_camera_limits(camera: Camera2D) -> void:

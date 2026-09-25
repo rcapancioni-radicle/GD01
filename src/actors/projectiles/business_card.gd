@@ -12,6 +12,7 @@ var _life: float = 0.5
 func setup(direction: int, stats: PlayerStats) -> void:
 	damage = stats.card_damage
 	knockback = 0.5
+	hit_stop = 0.025
 	velocity = Vector2(direction * stats.card_speed, 0.0)
 	_life = stats.card_lifetime
 

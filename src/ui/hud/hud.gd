@@ -12,6 +12,8 @@ var _player: Player
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
 @onready var _score: Label = %Score
+@onready var _budget: Label = %Budget
+@onready var _records: Label = %Records
 @onready var _pause_label: Label = %PauseLabel
 @onready var _debug: Label = %Debug
 
@@ -23,7 +25,11 @@ func _ready() -> void:
 	_pause_label.visible = false
 	_debug.visible = OS.is_debug_build()
 	EventBus.score_changed.connect(_on_score_changed)
+	EventBus.budget_changed.connect(_on_budget_changed)
+	EventBus.records_changed.connect(_on_records_changed.unbind(2))
 	_on_score_changed(GameManager.score)
+	_on_budget_changed(GameManager.budget)
+	_on_records_changed()
 
 
 func bind_player(player: Player) -> void:
@@ -57,3 +63,11 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 func _on_score_changed(score: int) -> void:
 	_score.text = tr("HUD_SCORE") % score
+
+
+func _on_budget_changed(budget: int) -> void:
+	_budget.text = tr("HUD_BUDGET") % budget
+
+
+func _on_records_changed() -> void:
+	_records.text = tr("HUD_RECORDS") % GameManager.records_percent()

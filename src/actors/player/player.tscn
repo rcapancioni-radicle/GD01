@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="2_hitbox"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://src/actors/player/states/attack.gd" id="11_attack"]
 [ext_resource type="Script" path="res://src/actors/player/states/hurt.gd" id="12_hurt"]
 [ext_resource type="Script" path="res://src/actors/player/states/dead.gd" id="13_dead"]
+[ext_resource type="Script" path="res://src/core/juice/hit_flash.gd" id="14_flash"]
+[ext_resource type="Script" path="res://src/core/juice/camera_shake.gd" id="15_shake"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(12, 40)
@@ -45,6 +47,10 @@ unique_name_in_owner = true
 [node name="Sprite" type="AnimatedSprite2D" parent="Facing"]
 unique_name_in_owner = true
 position = Vector2(0, -24)
+
+[node name="HitFlash" type="Node" parent="Facing/Sprite"]
+unique_name_in_owner = true
+script = ExtResource("14_flash")
 
 [node name="MeleeHitbox" type="Area2D" parent="Facing"]
 unique_name_in_owner = true
@@ -96,6 +102,9 @@ script = ExtResource("4_health")
 position = Vector2(0, -40)
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
+
+[node name="Shake" type="Node" parent="Camera"]
+script = ExtResource("15_shake")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true

@@ -30,6 +30,9 @@ var _jump_buffer_left: float = 0.0
 var _card_cooldown_left: float = 0.0
 var _drop_through_left: float = 0.0
 var _on_platform: bool = false
+var _slow_factor: float = 1.0
+var _slow_left: float = 0.0
+var _was_on_floor: bool = true
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var facing_pivot: Node2D = %Facing
@@ -42,9 +45,11 @@ var _on_platform: bool = false
 @onready var _hurt_crouch: CollisionShape2D = %HurtCrouch
 @onready var _ladder_detector: Area2D = %LadderDetector
 @onready var _camera: Camera2D = $Camera
+@onready var _flash: HitFlash = %HitFlash
 
 
 func _ready() -> void:
+	add_to_group(&"player")
 	sprite.sprite_frames = SpriteSheets.get_frames(&"client")
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
@@ -52,6 +57,7 @@ func _ready() -> void:
 	health.health_changed.connect(health_changed.emit)
 	hurtbox.hurt.connect(_on_hurt)
 	melee_hitbox.damage = stats.melee_damage
+	melee_hitbox.hit_stop = stats.melee_hit_stop
 	melee_hitbox.deactivate()
 	set_crouching(false)
 
@@ -75,7 +81,7 @@ func apply_gravity(delta: float) -> void:
 
 ## Accelerates toward input direction, or brakes with `friction` when idle.
 func move_horizontal(delta: float, accel: float, friction: float) -> void:
-	var target := input.move.x * stats.run_speed
+	var target := input.move.x * stats.run_speed * _slow_factor
 	if absf(input.move.x) > 0.1:
 		velocity.x = move_toward(velocity.x, target, accel * delta)
 	else:
@@ -98,9 +104,13 @@ func set_facing(direction: int) -> void:
 	facing_pivot.scale.x = facing
 
 
-## move_and_slide() plus bookkeeping (platform detection).
+## move_and_slide() plus bookkeeping (platform detection, landing dust).
 func move() -> void:
+	var fall_speed := velocity.y
 	move_and_slide()
+	if is_on_floor() and not _was_on_floor and fall_speed > 150.0:
+		Fx.dust(self, global_position)
+	_was_on_floor = is_on_floor()
 	_on_platform = false
 	if is_on_floor():
 		for i in get_slide_collision_count():
@@ -125,6 +135,8 @@ func try_jump() -> bool:
 
 
 func start_jump(velocity_scale: float = 1.0) -> void:
+	if is_on_floor():
+		Fx.dust(self, global_position)
 	velocity.y = stats.jump_velocity * velocity_scale
 	_coyote_left = 0.0
 	_jump_buffer_left = 0.0
@@ -183,6 +195,18 @@ func set_crouching(crouching: bool) -> void:
 	melee_hitbox.position.y = MELEE_Y_CROUCH if crouching else MELEE_Y_STAND
 
 
+# --- Status ---
+
+## Slows the client (e.g. the Micromanager's "got a minute?"). Longest wins.
+func apply_slow(factor: float, seconds: float) -> void:
+	_slow_factor = minf(_slow_factor, factor) if _slow_left > 0.0 else factor
+	_slow_left = maxf(_slow_left, seconds)
+
+
+func is_slowed() -> bool:
+	return _slow_left > 0.0
+
+
 # --- Health ---
 
 func is_dead() -> bool:
@@ -202,6 +226,8 @@ func respawn(at: Vector2) -> void:
 	velocity = Vector2.ZERO
 	set_facing(1)
 	health.reset()
+	_slow_left = 0.0
+	_slow_factor = 1.0
 	health.grant_iframes(stats.invulnerability_time * 1.5)
 	state_machine.transition_to(&"Idle")
 	_camera.reset_smoothing()
@@ -218,6 +244,10 @@ func _update_timers(delta: float) -> void:
 	_coyote_left = stats.coyote_time if is_on_floor() else maxf(_coyote_left - delta, 0.0)
 	_jump_buffer_left = stats.jump_buffer_time if input.jump_pressed else maxf(_jump_buffer_left - delta, 0.0)
 	_card_cooldown_left = maxf(_card_cooldown_left - delta, 0.0)
+	if _slow_left > 0.0:
+		_slow_left -= delta
+		if _slow_left <= 0.0:
+			_slow_factor = 1.0
 	if _drop_through_left > 0.0:
 		_drop_through_left -= delta
 		if _drop_through_left <= 0.0 and state_machine.current_state_name() != &"Climb":
@@ -235,11 +265,18 @@ func _update_ladder() -> void:
 func _update_blink() -> void:
 	var blinking := health.has_iframes() and state_machine.current_state_name() != &"Hurt"
 	sprite.visible = not blinking or (Time.get_ticks_msec() / BLINK_PERIOD_MS) % 2 == 0
+	# Slowed: a cold tint, so the player understands why they're sluggish.
+	sprite.self_modulate = Color(0.7, 0.8, 1.0) if is_slowed() else Color.WHITE
 
 
 func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
+	_flash.flash()
+	Juice.hit_stop(maxf(stats.hurt_hit_stop, hitbox.hit_stop))
+	Juice.shake(stats.hurt_shake)
+	if hitbox.slow_time > 0.0:
+		apply_slow(hitbox.slow_factor, hitbox.slow_time)
 	var direction := signf(global_position.x - hitbox.global_position.x)
 	if direction == 0.0:
 		direction = -facing

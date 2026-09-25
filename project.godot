@@ -23,6 +23,7 @@ SaveManager="*res://src/autoload/save_manager.gd"
 GameManager="*res://src/autoload/game_manager.gd"
 AudioManager="*res://src/autoload/audio_manager.gd"
 SceneLoader="*res://src/autoload/scene_loader.gd"
+Juice="*res://src/autoload/juice.gd"
 
 [display]
 

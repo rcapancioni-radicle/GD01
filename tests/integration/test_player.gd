@@ -10,6 +10,7 @@ var projectiles: Node2D
 
 
 func before_each() -> void:
+	Juice.enabled = false
 	world = Node2D.new()
 	add_child_autofree(world)
 	world.add_child(_static_box(Rect2(-400, FLOOR_Y, 800, 32), PhysicsLayers.WORLD))
@@ -21,6 +22,10 @@ func before_each() -> void:
 	world.add_child(player)
 	player.global_position = Vector2(0, FLOOR_Y - 1)
 	await wait_physics_frames(3)
+
+
+func after_each() -> void:
+	Juice.enabled = true
 
 
 func _static_box(rect: Rect2, layer: int) -> StaticBody2D:

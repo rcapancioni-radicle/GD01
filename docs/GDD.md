@@ -145,6 +145,17 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 | **Il Manager in Call** | Volante | Finestra di videochiamata fluttuante: Idle → Swoop sinusoidale verso il player → Return |
 | **Il Custode dell'Excel** | Distanza | Idle → Aim → lancia fogli Excel/email in ventaglio → Cooldown; si allontana se il player è vicino |
 
+Implementato in M2 (valori in `src/data/enemies/*.tres`):
+
+| Nemico | HP | Punti | Drop | Come si affronta |
+|---|---|---|---|---|
+| Micromanager | 4 | 200 | 2 budget, patch 15% | Pausa di preavviso con "HAI UN MINUTO?": è la finestra per colpirlo. La presa toglie 1 Energia e **rallenta il cliente del 50% per 2 s** (tinta fredda) |
+| Manager in Call | 2 | 150 | 1 record | Picchiata ad arco all'altezza del petto: **accovacciandosi si schiva**, oppure lo si colpisce mentre arriva. A volte dice "MI SENTITE?" |
+| Custode dell'Excel | 3 | 250 | 2 record, budget 50% | Lancia un ventaglio di 3 fogli (alto, medio, basso), arretra se il cliente è vicino. A volte: "CHI HA TOCCATO IL FILE?" |
+
+Pickup: **Budget** (+10 budget, +10 punti), **Record** (dati per il Database, +50 punti), **Patch** (+1 Energia,
+1000 punti se l'Energia è piena). L'HUD mostra Energia, punti, budget e percentuale di dati raccolti.
+
 ### 4.2 Villain: Angelo e Roberto
 
 #### Parità tra i due boss (regola di design)
@@ -341,7 +352,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 |-----------|-----------|---------------------|
 | **M0 – Scaffolding** ✅ | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
 | **M1 – Player core** ✅ | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
-| **M2 – Nemici & juice** | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
+| **M2 – Nemici & juice** ✅ | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
