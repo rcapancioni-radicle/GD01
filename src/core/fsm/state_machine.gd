@@ -9,6 +9,9 @@ signal state_changed(from_state: StringName, to_state: StringName)
 @export var initial_state: State
 ## Node driven by the states; defaults to this node's parent.
 @export var actor: Node
+## When true the owner calls physics_step() itself (deterministic ordering,
+## e.g. read input -> run state -> clear input).
+@export var manual_physics: bool = false
 
 var current_state: State
 var _states: Dictionary[StringName, State] = {}
@@ -60,6 +63,11 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not manual_physics:
+		physics_step(delta)
+
+
+func physics_step(delta: float) -> void:
 	if current_state:
 		current_state.physics_update(delta)
 

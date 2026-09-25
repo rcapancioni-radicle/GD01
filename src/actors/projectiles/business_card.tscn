@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/actors/projectiles/business_card.gd" id="1_card"]
+
+[sub_resource type="RectangleShape2D" id="Shape_card"]
+size = Vector2(8, 4)
+
+[node name="BusinessCard" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_card")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_card")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]

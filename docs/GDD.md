@@ -85,6 +85,17 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 - **Energia:** 5 HP iniziali. Colpito → knockback + ~1 s di invulnerabilità.
 - **Game over:** Energia a zero, caduta nel vuoto, **deadline scaduta**.
 
+### 3.0 Controlli e movimento (implementati in M1)
+- Salto ad **altezza variabile** (rilasciando il tasto si interrompe la salita), con **coyote time** (80 ms) e
+  **jump buffer** (100 ms). Controllo in aria ridotto rispetto al suolo.
+- **Accovacciarsi** abbassa la hurtbox (si schivano i proiettili alti) e il colpo; **giù + salto** fa scendere da una
+  piattaforma one-way.
+- **Scale:** su/giù per salire e scendere, attraversando le piattaforme; salto per staccarsi.
+- **Attacco:** a terra il colpo di ventiquattrore blocca il movimento (colpo "pesante" alla Black Tiger), in aria mantiene lo slancio;
+  ogni colpo lancia anche un biglietto da visita (cooldown 0,35 s, gittata ~140 px).
+- **Colpito:** contraccolpo, 0,35 s senza controllo, 1 s di invulnerabilità lampeggiante. Caduta nel vuoto = morte.
+- Tutti i valori sono in `src/data/player_stats.tres`.
+
 ### 3.1 Il Database come protagonista
 Radicle sviluppa su database relazionale e low-code, quindi il DB è il cuore del gioco, trattato in modo **generico**
 (SQL standard, concetti universali, nessun vendor citato).
@@ -329,7 +340,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | Milestone | Contenuto | Pattern R&D coperti |
 |-----------|-----------|---------------------|
 | **M0 – Scaffolding** ✅ | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
-| **M1 – Player core** | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
+| **M1 – Player core** ✅ | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
 | **M2 – Nemici & juice** | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |

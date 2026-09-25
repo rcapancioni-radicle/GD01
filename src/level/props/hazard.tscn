@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/level/props/hazard.gd" id="1_hazard"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hazard"]
+size = Vector2(14, 6)
+
+[node name="Hazard" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_hazard")
+damage = 1
+repeat_hits = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("Shape_hazard")

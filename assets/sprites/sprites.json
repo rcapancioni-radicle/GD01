@@ -1,59 +1,293 @@
 {
   "client": {
     "path": "res://assets/sprites/player/client.png",
-    "frame_size": [32, 48],
+    "frame_size": [
+      32,
+      48
+    ],
     "animations": {
-      "idle":   { "frames": [0, 1], "fps": 2, "loop": true },
-      "walk":   { "frames": [2, 3, 4, 5], "fps": 8, "loop": true },
-      "attack": { "frames": [6, 7], "fps": 12, "loop": false },
-      "jump":   { "frames": [8], "fps": 1, "loop": false },
-      "hurt":   { "frames": [9], "fps": 1, "loop": false }
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          6,
+          7
+        ],
+        "fps": 12,
+        "loop": false
+      },
+      "jump": {
+        "frames": [
+          8
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          9
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "crouch": {
+        "frames": [
+          10
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "crouch_attack": {
+        "frames": [
+          10,
+          11
+        ],
+        "fps": 12,
+        "loop": false
+      },
+      "climb": {
+        "frames": [
+          12,
+          13
+        ],
+        "fps": 6,
+        "loop": true
+      }
     }
   },
   "micromanager": {
     "path": "res://assets/sprites/enemies/micromanager.png",
-    "frame_size": [32, 48],
+    "frame_size": [
+      32,
+      48
+    ],
     "animations": {
-      "walk":   { "frames": [0, 1], "fps": 4, "loop": true },
-      "attack": { "frames": [2], "fps": 1, "loop": false },
-      "hurt":   { "frames": [3], "fps": 1, "loop": false }
+      "walk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          3
+        ],
+        "fps": 1,
+        "loop": false
+      }
     }
   },
   "excel_keeper": {
     "path": "res://assets/sprites/enemies/excel_keeper.png",
-    "frame_size": [32, 48],
+    "frame_size": [
+      32,
+      48
+    ],
     "animations": {
-      "walk":   { "frames": [0, 1], "fps": 4, "loop": true },
-      "attack": { "frames": [2], "fps": 1, "loop": false },
-      "hurt":   { "frames": [3], "fps": 1, "loop": false }
+      "walk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          3
+        ],
+        "fps": 1,
+        "loop": false
+      }
     }
   },
   "manager_in_call": {
     "path": "res://assets/sprites/enemies/manager_in_call.png",
-    "frame_size": [32, 32],
+    "frame_size": [
+      32,
+      32
+    ],
     "animations": {
-      "fly":  { "frames": [0, 1], "fps": 4, "loop": true },
-      "hurt": { "frames": [2], "fps": 1, "loop": false }
+      "fly": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      },
+      "hurt": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      }
     }
   },
   "angelo": {
     "path": "res://assets/sprites/bosses/angelo.png",
-    "frame_size": [64, 96],
+    "frame_size": [
+      64,
+      96
+    ],
     "animations": {
-      "idle":   { "frames": [0, 1], "fps": 2, "loop": true },
-      "tell":   { "frames": [2], "fps": 1, "loop": false },
-      "attack": { "frames": [3], "fps": 1, "loop": false },
-      "hurt":   { "frames": [4], "fps": 1, "loop": false }
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "tell": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "attack": {
+        "frames": [
+          3
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          4
+        ],
+        "fps": 1,
+        "loop": false
+      }
     }
   },
   "roberto": {
     "path": "res://assets/sprites/bosses/roberto.png",
-    "frame_size": [64, 96],
+    "frame_size": [
+      64,
+      96
+    ],
     "animations": {
-      "idle":   { "frames": [0, 1], "fps": 2, "loop": true },
-      "tell":   { "frames": [2], "fps": 1, "loop": false },
-      "attack": { "frames": [3], "fps": 1, "loop": false },
-      "hurt":   { "frames": [4], "fps": 1, "loop": false }
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "tell": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "attack": {
+        "frames": [
+          3
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          4
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
+  },
+  "business_card": {
+    "path": "res://assets/sprites/projectiles/business_card.png",
+    "frame_size": [
+      8,
+      8
+    ],
+    "animations": {
+      "spin": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    }
+  },
+  "hazard": {
+    "path": "res://assets/sprites/props/hazard.png",
+    "frame_size": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 6,
+        "loop": true
+      }
+    }
+  },
+  "training_dummy": {
+    "path": "res://assets/sprites/props/training_dummy.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hit": {
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": false
+      }
     }
   }
 }

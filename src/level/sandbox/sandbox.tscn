@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/level/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/skyline_far.png" id="2_sky"]
+[ext_resource type="TileSet" path="res://assets/tiles/office_tileset.tres" id="3_tileset"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://src/level/props/training_dummy.tscn" id="6_dummy"]
+[ext_resource type="PackedScene" path="res://src/level/props/hazard.tscn" id="7_hazard"]
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("1_level")
+level_id = &"sandbox"
+map_path = "res://src/data/levels/sandbox.txt"
+entity_scenes = {
+"D": ExtResource("6_dummy"),
+"^": ExtResource("7_hazard")
+}
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 0)
+repeat_size = Vector2(384, 0)
+repeat_times = 3
+
+[node name="Skyline" type="Sprite2D" parent="Sky"]
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("3_tileset")
+
+[node name="Ladders" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Entities" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+unique_name_in_owner = true
+
+[node name="Projectiles" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+unique_name_in_owner = true

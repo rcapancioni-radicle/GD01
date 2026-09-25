@@ -9,7 +9,9 @@ func test_boot_scene_instantiates() -> void:
 
 
 func test_title_scene_shows_peers_and_starts_a_run() -> void:
-	var title: Control = add_child_autofree(load("res://src/ui/title/title.tscn").instantiate())
+	var title: Control = load("res://src/ui/title/title.tscn").instantiate()
+	title.change_scene_on_start = false
+	add_child_autofree(title)
 	var angelo: AnimatedSprite2D = title.get_node("%Angelo")
 	var roberto: AnimatedSprite2D = title.get_node("%Roberto")
 	assert_eq(angelo.animation, &"idle")
@@ -20,4 +22,11 @@ func test_title_scene_shows_peers_and_starts_a_run() -> void:
 	watch_signals(EventBus)
 	title._try_start()
 	assert_signal_emitted(EventBus, "game_started")
-	assert_true(title.get_node("%Message").visible)
+
+
+func test_sandbox_builds_from_its_map() -> void:
+	var level: Level = add_child_autofree(load("res://src/level/sandbox/sandbox.tscn").instantiate())
+	assert_eq(level.get_node("%Ladders").get_child_count(), 2)
+	assert_eq(level.get_node("%Entities").get_child_count(), level.map.entities.size())
+	assert_gt(level.get_node("%Tiles").get_used_cells().size(), 100)
+	assert_eq(level.player.global_position, level.spawn_point)

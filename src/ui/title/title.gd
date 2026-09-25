@@ -2,10 +2,15 @@ extends Control
 ## Coin-op title screen: logo, hi score, the two partners as peers and the client.
 ## INSERT COIN / START flow; free play is configured in game_config.tres.
 
+## Until the first real level exists (M3), START opens the M1 test room.
+const FIRST_SCENE := "res://src/level/sandbox/sandbox.tscn"
 const BLINK_TIME := 0.5
 ## Seconds between the bosses' idle "tell" animations (they alternate).
 const TELL_INTERVAL := 3.0
 const TELL_TIME := 1.0
+
+## Disabled by tests, which must not replace the running scene.
+@export var change_scene_on_start: bool = true
 
 var _tell_turn: int = 0
 
@@ -14,7 +19,6 @@ var _tell_turn: int = 0
 @onready var _prompt: Label = %Prompt
 @onready var _credits: Label = %Credits
 @onready var _copyright: Label = %Copyright
-@onready var _message: Label = %Message
 @onready var _angelo: AnimatedSprite2D = %Angelo
 @onready var _roberto: AnimatedSprite2D = %Roberto
 @onready var _client: AnimatedSprite2D = %Client
@@ -26,7 +30,6 @@ func _ready() -> void:
 	_hi_score.text = tr("TITLE_HI_SCORE") % SaveManager.top_score()
 	_subtitle.text = tr("TITLE_SUBTITLE")
 	_copyright.text = tr("TITLE_COPYRIGHT")
-	_message.visible = false
 	for pair: Array in [[_angelo, &"angelo"], [_roberto, &"roberto"], [_client, &"client"]]:
 		var sprite: AnimatedSprite2D = pair[0]
 		sprite.sprite_frames = SpriteSheets.get_frames(pair[1])
@@ -47,13 +50,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _try_start() -> void:
-	if not GameManager.new_game():
+	if SceneLoader.is_busy() or not GameManager.new_game():
 		return
-	# First playable level arrives in M1: show a placeholder message for now.
-	_message.text = tr("TITLE_COMING_SOON")
-	_message.visible = true
 	_client.play(&"attack")
-	_client.animation_finished.connect(func() -> void: _client.play(&"idle"), CONNECT_ONE_SHOT)
+	if change_scene_on_start:
+		SceneLoader.change_scene(FIRST_SCENE)
 
 
 func _refresh_prompt() -> void:

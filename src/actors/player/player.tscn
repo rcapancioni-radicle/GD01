@@ -1,0 +1,128 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="2_hitbox"]
+[ext_resource type="Script" path="res://src/core/components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://src/core/components/health_component.gd" id="4_health"]
+[ext_resource type="Script" path="res://src/core/fsm/state_machine.gd" id="5_fsm"]
+[ext_resource type="Script" path="res://src/actors/player/states/idle.gd" id="6_idle"]
+[ext_resource type="Script" path="res://src/actors/player/states/run.gd" id="7_run"]
+[ext_resource type="Script" path="res://src/actors/player/states/air.gd" id="8_air"]
+[ext_resource type="Script" path="res://src/actors/player/states/crouch.gd" id="9_crouch"]
+[ext_resource type="Script" path="res://src/actors/player/states/climb.gd" id="10_climb"]
+[ext_resource type="Script" path="res://src/actors/player/states/attack.gd" id="11_attack"]
+[ext_resource type="Script" path="res://src/actors/player/states/hurt.gd" id="12_hurt"]
+[ext_resource type="Script" path="res://src/actors/player/states/dead.gd" id="13_dead"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(12, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_melee"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt_stand"]
+size = Vector2(10, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt_crouch"]
+size = Vector2(10, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_ladder"]
+size = Vector2(4, 24)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 129
+floor_snap_length = 4.0
+script = ExtResource("1_player")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("Shape_body")
+
+[node name="Facing" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+
+[node name="MeleeHitbox" type="Area2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(18, -26)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Facing/MeleeHitbox"]
+shape = SubResource("Shape_melee")
+
+[node name="CardSpawn" type="Marker2D" parent="Facing"]
+unique_name_in_owner = true
+position = Vector2(12, -26)
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_hurtbox")
+health = NodePath("../Health")
+
+[node name="HurtStand" type="CollisionShape2D" parent="Hurtbox"]
+unique_name_in_owner = true
+position = Vector2(0, -19)
+shape = SubResource("Shape_hurt_stand")
+
+[node name="HurtCrouch" type="CollisionShape2D" parent="Hurtbox"]
+unique_name_in_owner = true
+position = Vector2(0, -12)
+shape = SubResource("Shape_hurt_crouch")
+disabled = true
+
+[node name="LadderDetector" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 64
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="LadderDetector"]
+position = Vector2(0, -12)
+shape = SubResource("Shape_ladder")
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_health")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("5_fsm")
+initial_state = NodePath("Idle")
+manual_physics = true
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("6_idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("7_run")
+
+[node name="Air" type="Node" parent="StateMachine"]
+script = ExtResource("8_air")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("9_crouch")
+
+[node name="Climb" type="Node" parent="StateMachine"]
+script = ExtResource("10_climb")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("11_attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("12_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("13_dead")

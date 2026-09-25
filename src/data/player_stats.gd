@@ -1,0 +1,46 @@
+class_name PlayerStats
+extends Resource
+## Player tuning values (pixels, seconds). Edit player_stats.tres.
+
+@export_group("Run")
+@export var run_speed: float = 96.0
+@export var ground_accel: float = 900.0
+@export var ground_friction: float = 1200.0
+@export var air_accel: float = 600.0
+
+@export_group("Jump")
+## Initial jump speed (negative = up). Height ~ v^2 / (2 * gravity).
+@export var jump_velocity: float = -300.0
+@export var gravity: float = 900.0
+@export var fall_gravity_multiplier: float = 1.4
+@export var max_fall_speed: float = 320.0
+## Vertical speed multiplier when jump is released early (variable height).
+@export var jump_cut: float = 0.45
+@export var coyote_time: float = 0.08
+@export var jump_buffer_time: float = 0.1
+## Seconds the one-way platforms are ignored after "down + jump".
+@export var drop_through_time: float = 0.25
+
+@export_group("Ladder")
+@export var climb_speed: float = 60.0
+## Horizontal speed when jumping off a ladder.
+@export var ladder_jump_speed: float = 60.0
+
+@export_group("Health")
+@export var max_health: int = 5
+@export var invulnerability_time: float = 1.0
+@export var hurt_time: float = 0.35
+@export var knockback: Vector2 = Vector2(90.0, -140.0)
+@export var death_delay: float = 1.2
+
+@export_group("Attack")
+@export var attack_duration: float = 0.28
+@export var melee_active_start: float = 0.06
+@export var melee_active_end: float = 0.18
+@export var melee_damage: int = 2
+## Business cards are thrown together with the swing (Black Tiger style).
+@export var card_throw_time: float = 0.06
+@export var card_cooldown: float = 0.35
+@export var card_damage: int = 1
+@export var card_speed: float = 240.0
+@export var card_lifetime: float = 0.6

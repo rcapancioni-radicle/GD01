@@ -126,6 +126,7 @@ locale/translations=PackedStringArray("res://src/data/i18n/strings.it.translatio
 2d_physics/layer_5="enemy_hitbox"
 2d_physics/layer_6="pickup"
 2d_physics/layer_7="ladder"
+2d_physics/layer_8="platform"
 
 [rendering]
 

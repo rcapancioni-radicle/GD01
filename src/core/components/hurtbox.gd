@@ -1,0 +1,32 @@
+class_name Hurtbox
+extends Area2D
+## Receives hits from overlapping active Hitboxes and forwards damage to a
+## HealthComponent. Polls overlaps every physics frame, so a target standing in
+## a hazard is hit again as soon as its i-frames end.
+
+## Emitted when a hit is accepted; `hitbox` tells the source (for knockback).
+signal hurt(hitbox: Hitbox, damage_taken: int)
+
+@export var health: HealthComponent
+
+
+func _init() -> void:
+	monitoring = true
+	monitorable = false
+
+
+func _physics_process(_delta: float) -> void:
+	if health == null or not health.can_take_damage():
+		return
+	for area in get_overlapping_areas():
+		var hitbox := area as Hitbox
+		if hitbox != null and hitbox.can_hit(self):
+			receive(hitbox)
+			return
+
+
+## Applies a hit (also callable directly, e.g. by tests or scripted events).
+func receive(hitbox: Hitbox) -> void:
+	var taken := health.damage(hitbox.damage)
+	hitbox.register_hit(self)
+	hurt.emit(hitbox, taken)

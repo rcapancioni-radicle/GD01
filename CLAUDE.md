@@ -15,11 +15,14 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (non modificare a mano la sezione `[input]`: si cambia `tools/setup_input_map.gd`)
 - Verifica visiva senza intervento umano (Movie Maker, un PNG per frame a 384×224):
   `godot --path . --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 480`
+  Demo scriptata della stanza di prova: `godot --path . res://tests/visual/sandbox_demo.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 900`
+  (i file sono `f00000000.png`, 8 cifre). Gli input scriptati usano `InputTimeline`.
 
 ## Controlli (input map)
 | Azione | Tastiera | Gamepad |
 |---|---|---|
 | move_left/right/up/down | Frecce / WASD | D-pad / stick sinistro |
+| (giù) accovacciarsi · (su/giù) scale · (giù + salto) scendere da una piattaforma | | |
 | jump | Z / Spazio | A |
 | attack | X / J | X |
 | special (`SELECT`) | C / K | Y |
@@ -44,7 +47,7 @@ src/
   level/       livelli, spawner, pickup, forzieri, NPC
   ui/          menu, hud, game_over, shop, pause
   data/        classi Resource (EnemyData, WeaponData, ShopItemData, LevelData) e relativi .tres
-tests/         test GUT: unit/ (logica), integration/ (scene)
+tests/         test GUT: unit/ (logica), integration/ (scene e fisica reale), visual/ (demo per Movie Maker)
 docs/          GDD e note di design
 ```
 
@@ -55,11 +58,24 @@ docs/          GDD e note di design
 - Comunicazione tra sistemi lontani tramite segnali di `EventBus`; tra nodi vicini con segnali diretti. Evitare `get_node("../../..")`.
 - Componenti per composizione (nodi figli), non ereditarietà profonda.
 - FSM: ogni stato è un nodo figlio di `StateMachine`, con `enter()`, `exit()`, `update(delta)`, `physics_update(delta)`, `handle_input(event)`.
-- Collision layer con nome in `project.godot`: 1 world, 2 player, 3 enemy, 4 player_hitbox, 5 enemy_hitbox, 6 pickup, 7 ladder.
+- Collision layer con nome in `project.godot` (costanti in `PhysicsLayers`): 1 world, 2 player, 3 enemy, 4 player_hitbox,
+  5 enemy_hitbox, 6 pickup, 7 ladder, 8 platform (one-way). Il player collide con world + platform.
+- Combattimento a componenti: `Hitbox` (danno, una volta per attivazione; `repeat_hits` per i pericoli fissi) →
+  `Hurtbox` (legge le sovrapposizioni ogni frame) → `HealthComponent` (HP, i-frames, `kill()`).
+- Player: `Player` espone primitive (movimento, salto con buffer e coyote time, scale, lancio), gli stati in
+  `src/actors/player/states/` decidono. L'input passa da `PlayerInput`: dispositivi, test o `InputTimeline`.
+  La StateMachine del player è in `manual_physics`: ordine input → stato → reset dei tasti premuti.
 - Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
 - Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
 - **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, termini proprietari come PL/SQL), né nomi o loghi di framework JS (Angular, React…) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
 - Testi di gioco via `tr()` con chiavi in `src/data/i18n/strings.csv` (colonne `it`, `en`); locale di default `it`.
+
+## Livelli
+- Formato testo in `src/data/levels/*.txt`, un carattere per cella 16×16 (legenda in `src/level/level_map.gd`):
+  `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala, `r` radici,
+  `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes` (es. `D` sagoma, `^` cavi scoperti).
+- `Level` costruisce tile, scale ed entità, imposta i limiti della camera e gestisce morte e respawn.
+- Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
 
 ## Asset
 - Asset placeholder generati da `tools/gen_placeholders.sh` con ImageMagick; rigenerabili, mai modificati a mano.

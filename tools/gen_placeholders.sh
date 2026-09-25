@@ -19,14 +19,14 @@ BLACK="#141414"; WHITE="#EEEEEE"; SHOES="#1A1A1A"; NONE="none"
 
 # --- Person renderer (32x48 base frame) ------------------------------------
 # person OUT POSE SUIT SHIRT TIE SKIN HAIR BEARD GLASSES PANTS STYLE PROP
-#   POSE : idle0 idle1 walk0..walk3 windup swing jump hurt tell
+#   POSE : idle0 idle1 walk0..walk3 windup swing jump hurt tell crouch crouch_swing climb0 climb1
 #   STYLE: jacket | shirt (no jacket, rolled sleeves + lanyard)
 #   PROP : briefcase | sheet | none
 #   Colors may be "none" to skip a feature (tie, beard, glasses).
 person() {
   local out=$1 pose=$2 suit=$3 shirt=$4 tie=$5 skin=$6 hair=$7 beard=$8 glasses=$9
   local pants=${10} style=${11} prop=${12}
-  local dy=0 lx=0 rx=0 legs_top=32 legs_bot=44 arm=down hurt=0 hooked=0
+  local dy=0 lx=0 rx=0 legs_top=32 legs_bot=44 torso_bot=31 arm=down hurt=0 hooked=0
   case $pose in
     idle1) dy=1 ;;
     walk0) lx=-2; rx=2 ;;
@@ -38,13 +38,17 @@ person() {
     jump) legs_bot=40; arm=up ;;
     hurt) hurt=1; dy=1 ;;
     tell) arm=up ;;
+    crouch) dy=10; legs_top=38; torso_bot=37; lx=-2; rx=2 ;;
+    crouch_swing) dy=10; legs_top=38; torso_bot=37; lx=-2; rx=2; arm=forward ;;
+    climb0) arm=up; lx=-2; rx=2 ;;
+    climb1) arm=up; lx=2; rx=-2; dy=1 ;;
   esac
   # Roberto-style glasses hooked on the shirt unless in the "tell" pose.
   if [[ $glasses == hooked:* ]]; then
     if [[ $pose == tell || $pose == swing ]]; then glasses=${glasses#hooked:}; else hooked=1; glasses=none; fi
   fi
 
-  local a=(-size 32x48 xc:none)
+  local a=(-size 32x48 xc:none +antialias)
   local y=$dy
   # Legs and shoes
   a+=(-fill "$pants" -draw "rectangle $((10+lx)),$legs_top $((15+lx)),$legs_bot")
@@ -53,7 +57,7 @@ person() {
   a+=(-fill "$SHOES" -draw "rectangle $((16+rx)),$((legs_bot+1)) $((22+rx)),$((legs_bot+3))")
   # Torso
   local torso=$suit; [[ $style == shirt ]] && torso=$shirt
-  a+=(-fill "$torso" -draw "rectangle 9,$((15+y)) 22,31")
+  a+=(-fill "$torso" -draw "rectangle 9,$((15+y)) 22,$torso_bot")
   if [[ $style == jacket ]]; then
     a+=(-fill "$shirt" -draw "polygon 13,$((15+y)) 18,$((15+y)) 15,$((22+y))")
     [[ $tie != none ]] && a+=(-fill "$tie" -draw "rectangle 15,$((16+y)) 16,$((24+y))")
@@ -116,7 +120,7 @@ mkdir -p assets/sprites/{player,enemies,bosses} assets/tiles assets/backgrounds 
 # --- Player: the client ----------------------------------------------------
 client() { person "$1" "$2" "#2B3A55" "$WHITE" "#3E6FB0" "$SKIN" "#4A3222" none none "#2B3A55" jacket briefcase; }
 frames=()
-for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt; do
+for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt crouch crouch_swing climb0 climb1; do
   client "$TMP/client_$pose.png" $pose; frames+=("$TMP/client_$pose.png")
 done
 strip assets/sprites/player/client.png "${frames[@]}"
@@ -165,6 +169,27 @@ boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "#231A14" "#2B211B" none "#3A3F4A" shi
 # Roberto: black blazer, open white shirt, salt-and-pepper beard, black glasses (hooked on shirt until the tell).
 boss roberto "#151515" "#F0F0F0" "$SKIN_R" "#8C8C8C" "#9A9A9A" "hooked:#000000" "#202020" jacket
 
+# --- Projectiles & props ------------------------------------------------------
+mkdir -p assets/sprites/projectiles assets/sprites/props
+# Business card (8x8, 2-frame spin): white card with the Radicle red stripe.
+magick -size 8x8 xc:none -fill "$WHITE" -draw "rectangle 0,2 7,5" -fill "$RADICLE_RED" -draw "rectangle 0,2 1,5" "PNG32:$TMP/card0.png"
+magick -size 8x8 xc:none -fill "$WHITE" -draw "rectangle 2,1 5,6" -fill "$RADICLE_RED" -draw "rectangle 2,1 5,2" "PNG32:$TMP/card1.png"
+strip assets/sprites/projectiles/business_card.png "$TMP/card0.png" "$TMP/card1.png"
+# Hazard (16x16, 2 frames): exposed cables, danger stripes + spark.
+for i in 0 1; do
+  spark="#FFF3A0"; [[ $i == 1 ]] && spark="$DANGER"
+  magick -size 16x16 xc:none +antialias -fill "#2A2A2A" -draw "rectangle 0,10 15,15" \
+    -fill "#F2C230" -draw "polygon 0,10 3,10 0,13" -draw "polygon 5,10 9,10 4,15 0,15" -draw "polygon 11,10 15,10 10,15 6,15" -draw "polygon 15,13 15,15 12,15" \
+    -stroke "$DANGER" -draw "line 4,9 7,4" -draw "line 7,4 9,8" -draw "line 11,9 12,5" -stroke none \
+    -fill "$spark" -draw "point 7,3" -draw "point 12,4" -draw "point $((5+i*4)),6" "PNG32:$TMP/hz$i.png"
+done
+strip assets/sprites/props/hazard.png "$TMP/hz0.png" "$TMP/hz1.png"
+# Training dummy: cardboard cut-out of a manager on a wooden base (32x48, idle + hit).
+person "$TMP/dummy_src.png" idle0 "#5A5F66" "$WHITE" "#C8A040" "$SKIN" "#3B2F2A" none none "#33363C" jacket none
+magick "$TMP/dummy_src.png" -fill "#B08850" -colorize 55 -fill "#6B4A2A" -draw "rectangle 8,45 23,47" "PNG32:$TMP/dummy0.png"
+magick "$TMP/dummy0.png" -fill white -colorize 70 "PNG32:$TMP/dummy1.png"
+strip assets/sprites/props/training_dummy.png "$TMP/dummy0.png" "$TMP/dummy1.png"
+
 # --- Tiles (16x16 strip) -----------------------------------------------------
 t=()
 magick -size 16x16 xc:"#8C7B62" -fill "#A89878" -draw "rectangle 0,0 15,1" \
@@ -177,11 +202,11 @@ magick -size 16x16 xc:none -fill "#B0B4BA" -draw "rectangle 2,0 3,15" -draw "rec
   -draw "rectangle 4,3 11,3" -draw "rectangle 4,11 11,11" "PNG32:$TMP/t3.png"; t+=("$TMP/t3.png")                # ladder
 magick -size 16x16 xc:"#1C2230" -fill "#38C8E0" -draw "rectangle 0,0 15,0" \
   -fill "#242B3C" -draw "rectangle 0,8 15,8" "PNG32:$TMP/t4.png"; t+=("$TMP/t4.png")                              # floor_b
-magick -size 16x16 xc:"#22324A" -fill "#2E4462" -draw "line 2,15 15,2" -draw "line 6,15 15,6" \
+magick -size 16x16 xc:"#22324A" +antialias -fill "#2E4462" -draw "line 2,15 15,2" -draw "line 6,15 15,6" \
   "PNG32:$TMP/t5.png"; t+=("$TMP/t5.png")                                                                          # wall_b (glass)
 magick -size 16x16 xc:none -fill "#2A2E36" -draw "rectangle 0,0 15,5" \
   -fill "#38C8E0" -draw "point 3,3" -fill "#5CE08A" -draw "point 6,3" -draw "point 12,3" "PNG32:$TMP/t6.png"; t+=("$TMP/t6.png")  # platform_b (rack)
-magick -size 16x16 xc:none -stroke "$RADICLE_RED" -strokewidth 2 -fill none \
+magick -size 16x16 xc:none +antialias -stroke "$RADICLE_RED" -strokewidth 2 -fill none \
   -draw "line 8,0 8,9" -draw "line 8,9 3,15" -draw "line 8,9 13,15" "PNG32:$TMP/t7.png"; t+=("$TMP/t7.png")    # root_b
 strip assets/tiles/office_tiles.png "${t[@]}"
 
@@ -209,6 +234,13 @@ magick assets/brand/radicle_logo_white.png \( assets/brand/radicle_logo.png -cro
   -geometry +0+152 -composite -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_title.png"
 magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.ttf -pointsize 72 \
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
+
+# Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
+OUTPUTS=(assets/sprites/*/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
+         assets/brand/radicle_logo_title.png icon.png)
+for f in "${OUTPUTS[@]}"; do
+  magick "$f" -strip -define png:exclude-chunk=date,time "PNG32:$f"
+done
 
 echo "Placeholders generated:"
 ls -1 assets/sprites/*/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/*pixel*.png icon.png
