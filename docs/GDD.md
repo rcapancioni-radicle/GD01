@@ -157,7 +157,25 @@ Foto di riferimento locale in `docs/reference/roberto.png` (esclusa da git).
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 
 #### Scheda aspetto — Angelo
-Da fornire (foto e tratti).
+Foto di riferimento locale in `docs/reference/angelo.png` (esclusa da git).
+- **Capelli:** corti, **castano scuro**, stempiatura leggera e fronte alta.
+- **Barba:** corta e **scura, piena**, ben definita su guance e mento, con i baffi. È il tratto distintivo n.1: più scura e
+  "piena" di quella di Roberto, così i due si distinguono subito.
+- **Occhiali:** nessuno, un contrasto netto con Roberto.
+- **Abbigliamento:** **camicia azzurra** button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
+  È il tecnico sul campo, sempre operativo.
+- **Espressione:** sorriso tranquillo con gli occhi socchiusi, da chi sa già come finirà la migrazione.
+- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba scura compatta, badge che
+  oscilla durante i movimenti. Il lanyard va nei **colori Radicle**, non rosso, per evitare rimandi ad altri brand.
+  Quando incassa un colpo si arrotola ancora di più le maniche.
+
+#### Contrasto visivo tra i due boss
+| | Angelo (tecnico) | Roberto (commerciale) |
+|---|---|---|
+| Colore dominante | Azzurro camicia | Nero blazer + bianco |
+| Viso | Barba scura piena, niente occhiali | Occhiali neri, barba sale e pepe |
+| Stile | Maniche arrotolate, badge | Giacca, camicia aperta |
+| Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 
 ### 4.3 Icone della Silicon Valley (NPC da liberare)
 Sono bloccate in una riunione infinita; liberate, danno un consiglio o un oggetto.
@@ -225,7 +243,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
-1. **Angelo:** foto e tratti. **Roberto:** aspetto definito, mancano tic e frasi tipiche per le mosse e le battute pre-combattimento.
+1. **Angelo e Roberto:** aspetto definito; mancano **tic e frasi tipiche** di entrambi per le mosse e le battute pre-combattimento.
 2. **Brand:** file del logo, colori, claim e sito (fino ad allora si usano placeholder).
 3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?
