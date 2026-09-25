@@ -26,17 +26,17 @@ L'azienda del protagonista affoga nel caos: Excel condivisi, dati persi, email i
 Il cliente ha deciso: vuole **il gestionale Radicle**. Prima però deve farsi strada tra i manager della sua
 azienda, che resistono al cambiamento ("abbiamo sempre fatto così"), poi arrivare in Radicle e **superare la prova
 dei due soci**, nell'ordine che preferisce:
-- **Angelo** mette alla prova il cliente sul piano tecnico: la **migrazione dei dati**;
+- **Angelo**, lo sviluppatore, lo mette alla prova sul piano tecnico: lo **sviluppo e il rilascio del software**;
 - **Roberto** lo sfida sul piano commerciale: la **trattativa**.
 
-Servono entrambe le vittorie: la migrazione approvata da Angelo **e** il contratto firmato da Roberto.
+Servono entrambe le vittorie: il software **rilasciato** da Angelo **e** il contratto **firmato** da Roberto.
 
 Filo conduttore: **i dati**. Nella zona A i dati del cliente sono sparsi e corrotti (fogli Excel, faldoni,
 chiavette USB). Il cliente li raccoglie come **record** lungo il livello; nella zona B li porta al cuore di Radicle,
 **il Database**, dove confluiscono e finalmente si mettono in ordine.
 
-Battuti entrambi, nel **finale congiunto** i due soci compaiono insieme davanti al Database: Angelo avvia la
-migrazione, Roberto consegna il contratto (e la fattura). **"PROGETTO CONSEGNATO… E FATTURATO"**, poi il messaggio promozionale e il sito di Radicle.
+Battuti entrambi, nel **finale congiunto** i due soci compaiono insieme davanti al Database: Angelo **consegna il
+software** (i dati del cliente vi confluiscono lungo le radici), Roberto consegna il contratto (e la fattura). **"PROGETTO CONSEGNATO… E FATTURATO"**, poi il messaggio promozionale e il sito di Radicle.
 
 ## 2. Decisioni prese
 
@@ -70,7 +70,7 @@ migrazione, Roberto consegna il contratto (e la fattura). **"PROGETTO CONSEGNATO
 | 27 | Pubblico | **Esterno** (gioco promozionale) |
 | 28 | Villain | **Angelo e Roberto**, due boss separati **di pari importanza**; il giocatore sceglie l'ordine |
 | 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3) |
-| 30 | Ruoli boss | **Angelo = tecnico**, **Roberto = commerciale**; nessuna gerarchia (§4.2) |
+| 30 | Ruoli boss | **Angelo = sviluppatore** (database-first, non DBA: consegna software), **Roberto = commerciale**; nessuna gerarchia (§4.2) |
 | 31 | Prodotti | Nomi generici: **Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code**… |
 | 32 | Database protagonista | Il **database** è l'elemento centrale di storia, meccaniche e grafica (§3.1) |
 | 33 | Vincolo brand | **Mai citare Oracle o APEX** (né nomi, né loghi, né termini proprietari come PL/SQL; il rosso è quello di Radicle, usato con il suo logo); solo SQL e concetti DB generici |
@@ -147,8 +147,10 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 - **Presentazione paritaria:** ritratti della stessa dimensione, nomi in ordine alfabetico (Angelo, Roberto),
   stesse schermate di intro e di vittoria.
 
-#### Angelo, il tecnico: "Tutto nel database"
-**Filosofia:** database-first, con la logica dentro il DB esposta via API; è contrario ai frontend JavaScript
+#### Angelo, lo sviluppatore: "Tutto nel database"
+**Chi è:** uno **sviluppatore software**, **non un DBA**. Il suo lavoro è **consegnare software funzionante**;
+il database è lo strumento su cui lo costruisce, non il fine.
+**Filosofia:** sviluppo database-first, con la logica applicativa dentro il DB esposta via API; è contrario ai frontend JavaScript
 pesanti (framework, `node_modules` infiniti). Combatte nel **Data Center**, davanti al grande Database con le radici rosse.
 
 Moveset:
@@ -162,15 +164,20 @@ Moveset:
 - **`node_modules`** (fase 2): una valanga di pacchetti cade e riempie l'arena, da distruggere o scavalcare.
   È la sua frecciata al mondo JavaScript: "Tutto questo… per un bottone?"
 - **DEADLOCK** (fase 2, sotto il 50%): due blocchi si chiudono sul giocatore da lati opposti.
+- **Rilascio in produzione** (fase 2): un countdown `DEPLOY 3…2…1` a schermo, poi un'onda d'urto su tutta l'arena da
+  schivare saltando.
+- **Hotfix**: una volta per fase, quando scende sotto una soglia di HP, applica un hotfix che gli ripristina un po' di vita.
+  La finestra per interromperlo è breve.
 - **Tell:** prima di ogni attacco passa dall'espressione calma a quella scettica, con il sopracciglio alzato.
-- **Sconfitto:** "approva la migrazione", le radici si accendono e si apre la strada verso la sala riunioni.
+- **Sconfitto:** **rilascia il software**: compare "RELEASE 1.0", le radici si accendono e si torna all'atrio.
 
 Battute (proposte, da validare con Angelo):
 - Pre-scontro: *"Frontend in JavaScript? Vediamo se sopravvive a una query vera."*
 - *"La logica sta nel database. Il resto è un'API."*
 - *"Un altro framework? Aspetta la prossima settimana, ne esce uno nuovo."*
 - *"Sei sicuro della tua query?"*
-- Sconfitto: *"Ok… i dati sono in buone mani. Migrazione approvata."*
+- *"Il bug? In produzione non c'era."*
+- Sconfitto: *"Ok, hai superato i test. Il software è pronto: te lo consegno."*
 
 > **Nota brand:** framework e librerie JavaScript restano **generici** ("il framework del mese", `node_modules`,
 > `npm install`), senza loghi né nomi commerciali (Angular, React…), come vale per Oracle.
@@ -226,7 +233,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
 - **Abbigliamento:** la **camicia azzurra** ricorre in entrambe le foto ed è il suo colore firma. Button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
   È il tecnico sul campo, sempre operativo.
 - **Espressione:** due registri, utili per il boss:
-  - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già come finirà la migrazione (idle, vittoria);
+  - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già che il rilascio andrà liscio (idle, vittoria);
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
 - **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba scura compatta, badge che
@@ -268,9 +275,9 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 **Zona B — Radicle** (la meta, struttura a hub)
 4. **Atrio Radicle** (hub): Radicle Store, terminale COMMIT e un **ascensore** con due destinazioni.
    Entrando nell'ascensore compare la schermata coin-op **"SCEGLI IL TUO AVVERSARIO"**, con i ritratti di Angelo e
-   Roberto affiancati e della stessa dimensione. Il boss già sconfitto appare con il timbro "APPROVATO" o "FIRMATO".
+   Roberto affiancati e della stessa dimensione. Il boss già sconfitto appare con il timbro "RILASCIATO" o "FIRMATO".
 5. **Ramo Angelo: Data Center**: rack come piattaforme, radici luminose, COMMIT → **boss Angelo** davanti al grande Database.
-   Vittoria → "MIGRAZIONE APPROVATA" e ritorno all'atrio.
+   Vittoria → "SOFTWARE RILASCIATO" e ritorno all'atrio.
 6. **Ramo Roberto: piano direzionale**: corridoi vetrati, sale d'attesa, COMMIT → **boss Roberto** nella sala riunioni.
    Vittoria → "CONTRATTO FIRMATO" e ritorno all'atrio.
 7. **Finale congiunto** (dopo entrambe le vittorie): i due soci insieme davanti al Database, i record raccolti
