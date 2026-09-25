@@ -69,7 +69,7 @@ software** (i dati del cliente vi confluiscono lungo le radici), Roberto consegn
 | 26 | Sessione | Partite da 5–10 minuti, classifica locale; ideale per stand ed eventi |
 | 27 | Pubblico | **Esterno** (gioco promozionale) |
 | 28 | Villain | **Angelo e Roberto**, due boss separati **di pari importanza**; il giocatore sceglie l'ordine |
-| 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3) |
+| 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3), confermato |
 | 30 | Ruoli boss | **Angelo = sviluppatore** (database-first, non DBA: consegna software), **Roberto = commerciale**; nessuna gerarchia (§4.2) |
 | 31 | Prodotti | Nomi generici: **Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code**… |
 | 32 | Database protagonista | Il **database** è l'elemento centrale di storia, meccaniche e grafica (§3.1) |
@@ -402,5 +402,6 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 ## 10. Domande aperte
 1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.
 2. **Brand:** completo (logo, colore `#AF2318`, claim CREATORI DI SOFTWARE, sito radicle.it).
-3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
+3. **Icone della Silicon Valley:** ✅ confermato l'approccio "omaggio non nominato" (§4.3): nessun nome reale,
+   nessun ritratto fedele, nessun logo di altre aziende, nessun endorsement.
 4. **Premessa narrativa** (§1): va bene?
