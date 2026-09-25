@@ -386,7 +386,14 @@ Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei 
 - Palette: zona A grigio/beige da ufficio con luce al neon; zona B pulita, con gli **accenti in rosso Radicle**.
   Poiché il rosso è il colore del brand (il "buono"), **pericolo e danno usano arancio, giallo e flash bianco**, mai il rosso Radicle.
 - **Angelo e Roberto** in pixel art riconoscibile (schede aspetto in §4.2), con sprite di pari dettaglio e dimensione.
-- Asset placeholder generati da script in `tools/` (ImageMagick) → output in `assets/`.
+- **Stile coin-op fine anni '80** (riferimento: dettaglio e volumi di Black Tiger, Strider, Final Fight): contorno
+  scuro, 3-4 toni per materiale, luce da destra, retini ordinati nei gradienti dei fondali.
+- Tutta la grafica è **disegnata a mano come testo** in `tools/pixelart/` (niente artista esterno, niente
+  generatori AI): personaggi a pezzi (teste, capelli, busti, scarpe, oggetti) montati su pose ad articolazioni,
+  boss nativi 64×96, tile 16×16, arredi e oggetti, fondali di parallasse. Rigenerabile e versionato in git;
+  per ritocchi manuali si può usare un editor open source (LibreSprite, Pixelorama) e ridisegnare la griglia.
+- Resta generato con ImageMagick solo ciò che usa il font o forme semplici (insegna Store, cilindro del
+  Database, pulsanti touch, logo).
 - **Contratto di sostituzione:** dimensioni dei frame, numero di frame e nomi delle animazioni fissati in un file dati;
   l'arte definitiva sostituisce solo i PNG.
 

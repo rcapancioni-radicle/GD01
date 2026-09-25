@@ -1,0 +1,728 @@
+#!/usr/bin/env python3
+"""Hand-drawn props, pickups and small effects (late-80s style).
+
+Each sheet: (output, palette, [frame grids]); frames are appended horizontally.
+'.' is transparent. Sizes and frame counts follow assets/sprites/sprites.json.
+Outlines for pickups/projectiles are added by gen_placeholders.sh (outline_sheet).
+Usage: tools/pixelart/props.py [--preview DIR]
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from canvas import hex_rgba, write_png  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+PLANT = """
+......a.........
+.....ab....a....
+....abc...ab....
+..a.abc..abc..a.
+.ab.abcaabc..ab.
+.abcabcabbc.abc.
+..abbcabcbcabc..
+a..abcbbcbcbc..a
+ab.abccbcbccb.ab
+abcaabcbcccbcabc
+.abcabcbccbcabc.
+..abcbccbcbcbc..
+...abcbcccbcc...
+..aabcccccccbb..
+.abcbccdcdccbcb.
+..bccdcdddcdcb..
+...cddddddddc...
+..eeeeeeeeeeee..
+..ghhhhhhhhhhg..
+...gffffffffg...
+...gfeffffffg...
+...gfeffffffg...
+....gffffffg....
+....gggggggg....
+"""
+
+MONITOR = """
+.aaaaaaaaaaaaaa.
+abbbbbbbbbbbbbbc
+abddddddddddddbc
+abdeeeeeedddddbc
+abddddddddddddbc
+abdeeeeeeeeeddbc
+abddddddddddddbc
+abdeeeedddfdddbc
+abddddddddddddbc
+abbbbbbbbbbbgbbc
+.cccccccccccccc.
+......cbbc......
+......cbbc......
+....aabbbbaa....
+...abbbbbbbbc...
+...cccccccccc...
+"""
+
+FILING = """
+.aaaaaaaaaaaaaa.
+abbbbbbbbbbbbbbc
+abddddddddddddbc
+abdbbbbbbbbbbdbc
+abdbbbeeeebbbdbc
+abdbbbbffbbbbdbc
+abddddddddddddbc
+abbbbbbbbbbbbbbc
+abddddddddddddbc
+abdbbbbbbbbbbdbc
+abdbbbeeeebbbdbc
+abdbbbbffbbbbdbc
+abddddddddddddbc
+abbbbbbbbbbbbbbc
+abddddddddddddbc
+abdbbbbbbbbbbdbc
+abdbbbeeeebbbdbc
+abdbbbbffbbbbdbc
+abdbbbbbbbbbbdbc
+abddddddddddddbc
+abbbbbbbbbbbbbbc
+abbbbbbbbbbbbbbc
+.cccccccccccccc.
+..dd........dd..
+"""
+
+NEON = """
+aaaaaaaaaaaaaaaa
+bcccccccccccccbb
+bddddddddddddddb
+beeeeeeeeeeeeeeb
+bddddddddddddddb
+.bbbbbbbbbbbbbb.
+"""
+
+TERMINAL = ["""
+...aaaaaaaaaa...
+...abbbbbbbbc...
+...abddddddbc...
+...abdeeeedbc...
+...abddddddbc...
+...abdeedddbc...
+...abddddddbc...
+...abdeeeedbc...
+...abddddddbc...
+...abbbbbbbbc...
+...abbbbbbbbc...
+...abhbbibbbc...
+...abbbbbbbbc...
+..aaaaaaaaaaaa..
+..affffffffffc..
+..afgfgfgfgffc..
+..affffffffffc..
+...abbbbbbbbc...
+...abbbbbbbbc...
+...abbbbbbbbc...
+..cccccccccccc..
+.cbbbbbbbbbbbbc.
+.cbbbbbbbbbbbbc.
+.cccccccccccccc.
+""", """
+...aaaaaaaaaa...
+...abbbbbbbbc...
+...abrrrrrrbc...
+...abrrrrrwbc...
+...abrrrrwrbc...
+...abrwrwrrbc...
+...abrrwrrrbc...
+...abrrrrrrbc...
+...abrrrrrrbc...
+...abbbbbbbbc...
+...abbbbbbbbc...
+...abhbbibbbc...
+...abbbbbbbbc...
+..aaaaaaaaaaaa..
+..affffffffffc..
+..afgfgfgfgffc..
+..affffffffffc..
+...abbbbbbbbc...
+...abbbbbbbbc...
+...abbbbbbbbc...
+..cccccccccccc..
+.cbbbbbbbbbbbbc.
+.cbbbbbbbbbbbbc.
+.cccccccccccccc.
+"""]
+
+CABINET = ["""
+aaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbbbbbbbbbbbbbbbbbbc
+abddddddddddcdddddddddbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbeeeebbdcdbeeeebbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbffffbbbbbbbdbc
+abdbbbbbbbfoofbbbbbbbdbc
+abdbbbbbbbfOofbbbbbbbdbc
+abdbbbbbbbffffbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbeeeebbdcdbeeeebbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abdbbbbbbbbdcdbbbbbbbdbc
+abddddddddddcdddddddddbc
+abbbbbbbbbbbbbbbbbbbbbbc
+acccccccccccccccccccccc.
+.cc..................cc.
+""", """
+aaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbbbbbbbbbbbbbbbbbbc
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjjjjjjjjjjgggjjjjjkdb
+bdkkkkkkkkkkkgGgkkkkkkdb
+bdkkkkkkkkkkkgggkkkkkkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjkkkkkkkkkkkkkkkkjkdb
+bdkjjjjjjjjjjjjjjjjjjkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bdkkkkkkkkkkkkkkkkkkkkdb
+bddddddddddddddddddddddb
+abbbbbbbbbbbbbbbbbbbbbbc
+acccccccccccccccccccccc.
+.cc..................cc.
+"""]
+
+ELEVATOR = """
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+RRRRRRRRRRRRRggggRRRRRRRRRRRRRRR
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc
+abcaaaaaaaaaaaaaaaaaaaaaaaaaabbc
+abcadddddddddddeedddddddddddcbbc
+abcaddfddddddddeedfdddddddddcbbc
+abcaddfddddddddeeddfddddddddcbbc
+abcadddfdddddddeedddfdddddddcbbc
+abcaddddfddddddeeddddfddddddcbbc
+abcadddddfdddddeedddddfdddddcbbc
+abcaddddddfddddeeddddddfddddcbbc
+abcadddddddfdddeedddddddfdddcbbc
+abcaddddddddfddeeddddddddfddcbbc
+abcadddddddddfdeedddddddddfdcbbc
+abcaddddddddddfeeddddddddddfcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcaddddddddddheehddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abcadddddddddddeedddddddddddcbbc
+abccccccccccccccccccccccccccccbc
+cccccccccccccccccccccccccccccccc
+"""
+
+# --- Pickups (10x10) ---------------------------------------------------------------
+COIN = ["""
+...aaaa...
+..abbbbc..
+.abdbbbbc.
+abdbbebbbc
+abdbeeebbc
+abdbbebbbc
+abbbbebbbc
+.abbbbbbc.
+..cbbbbc..
+...cccc...
+""", """
+....aa....
+...abbc...
+...adbc...
+..adbbbc..
+..adebbc..
+..adebbc..
+..abbbbc..
+...abbc...
+...abbc...
+....cc....
+""", """
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+....ac....
+"""]
+COIN.append(COIN[1])
+
+RECORD = ["""
+..........
+..........
+aaaaaaaaaa
+abbcbbcbbc
+adbcdbcdbc
+abbcbbcbbc
+aaaaaaaaaa
+..........
+..........
+..........
+""", """
+..........
+..........
+aaaaaaaaaa
+aeecbecebc
+aeecebceec
+aeecbbcebc
+aaaaaaaaaa
+..........
+..........
+..........
+"""]
+
+PATCH = ["""
+..........
+.aaaaaaaa.
+abbbccbbbc
+abbbccbbbc
+abccccccbc
+abccccccbc
+abbbccbbbc
+abbbccbbbc
+.dddddddd.
+..........
+""", """
+..........
+.aaaaaaaa.
+aebbccbbbc
+abbbccbbbc
+abccccccbc
+abccccccbc
+abbbccbbbc
+abbbccbbec
+.dddddddd.
+..........
+"""]
+
+BADGE = ["""
+..r....r..
+...r..r...
+....rr....
+.aaaaaaaa.
+.arrrrrrb.
+.acccwwwb.
+.acccdddb.
+.acccwwwb.
+.abbbbbbb.
+..........
+""", """
+..r....r..
+...r..r...
+....rr....
+.aaaaaaaa.
+.arrrrrrb.
+.acccwwwb.
+.acccdddb.
+.acccwwwb.
+.abbbbbbe.
+..........
+"""]
+
+EXTENSION = ["""
+aaaaaaaaaa
+.bbbbbbbb.
+.bcccdccb.
+..bcddcb..
+...bddb...
+...bccb...
+..bcccdb..
+.bccdddcb.
+.bbbbbbbb.
+aaaaaaaaaa
+""", """
+aaaaaaaaaa
+.bbbbbbbb.
+.bcccccb..
+..bcccb...
+...bdcb...
+...bccb...
+..bcdddb..
+.bcdddddb.
+.bbbbbbbb.
+aaaaaaaaaa
+"""]
+
+BACKUP = ["""
+aaaaaaaaa.
+abbwwwwbcc
+abbwwkwbbc
+abbwwkwbbc
+abbbbbbbbc
+abrrrrrrbc
+abrffrrrbc
+abrfrrrrbc
+abrrrrrrbc
+acccccccc.
+""", """
+aaaaaaaaa.
+abbwwwwbcc
+abbwwkwbbc
+abbwwkwbbc
+abbbbbbbbc
+abrrrrrrbc
+abrrrffrbc
+abrrrfrrbc
+abrrrrrrbc
+acccccccc.
+"""]
+
+CARD = ["""
+........
+........
+rraaaaaa
+rrbbbbbb
+rrbcccbb
+rrbbbbbb
+........
+........
+""", """
+........
+..rrrr..
+..raar..
+..abba..
+..abca..
+..abba..
+..abba..
+........
+"""]
+
+XLS = ["""
+aaaaaaaa
+abbbbbba
+abcbcbca
+abbbbbba
+abcbcbca
+abbbbbba
+abcbcbca
+aaaaaaaa
+""", """
+...aa...
+..abba..
+.abcbba.
+abbbbcba
+abcbbbba
+.abbcba.
+..abba..
+...aa...
+"""]
+
+HAZARD = ["""
+................
+................
+....s.......s...
+...s.s.....s....
+..s...s...s.....
+.......s.s......
+........s.......
+................
+................
+................
+aabbaabbaabbaabb
+abbaabbaabbaabba
+cccccccccccccccc
+dddddddddddddddd
+cdcdcdcdcdcdcdcd
+dddddddddddddddd
+""", """
+................
+.......S........
+....S..S....S...
+...S.S.S...S.S..
+..S...S...S...S.
+.......S.S......
+........S.......
+.......S........
+................
+................
+aabbaabbaabbaabb
+abbaabbaabbaabba
+cccccccccccccccc
+dddddddddddddddd
+cdcdcdcdcdcdcdcd
+dddddddddddddddd
+"""]
+
+# --- Boss effects ---------------------------------------------------------------------
+QUOTE = """
+.aaaaaaaa...
+.abbbbbbaa..
+.abccccbbba.
+.abbbbbbbba.
+.abccccccba.
+.abbbbbbbba.
+.abcccbddba.
+.abbbbbddba.
+.abbbbbbbba.
+.aaaaaaaaaa.
+"""
+INVOICE = """
+.aaaaaaaa...
+.abbbbbbaa..
+.abccccbbba.
+.abbbbbbbba.
+.abrrrrrrba.
+.abrwrwrrba.
+.abrrrrrrba.
+.abbbbbbbba.
+.abccbcccba.
+.aaaaaaaaaa.
+"""
+PACKAGE = """
+............
+.aaaaaaaaaa.
+abbbbccbbbbd
+abbbbccbbbbd
+addddeedddde
+adddeggeddde
+addeggggedde
+adddeggeddde
+addddeeddddd
+adddddddddde
+adddddddddde
+.eeeeeeeeee.
+"""
+CLAUSE = """
+.aaaaaaaaaaaaaa.
+abbbbbbbbbbbbbbc
+acccccccccccccca
+..dddddddddddd..
+..deeeeeeeeeed..
+..dddddddddddd..
+..deeeeeeeeedd..
+..dddddddddddd..
+..deeeeeeeeeed..
+..dddddddddddd..
+..deeeeeeddddd..
+..dddddddddddd..
+..deeeeeeeeeed..
+..dddddddddddd..
+..deeeeeeeeddd..
+..dddddddddddd..
+..deeeeeeeeeed..
+..dddddddddddd..
+..deeeeeeddddd..
+..dddddddddddd..
+..dddddddddddd..
+..ddddddddrrrd..
+..dddddddrRRRr..
+..ddeeeeerRrRr..
+..dddddddrRRRr..
+..ddddddddrrrd..
+..dddddddddddd..
+..dddddddddddd..
+..dddddddddddd..
+acccccccccccccca
+abbbbbbbbbbbbbbc
+.aaaaaaaaaaaaaa.
+"""
+
+
+# Manager in Call: a floating video-call window, the manager with a headset.
+CALL = """
+................................
+................................
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc
+abrrbyybggbbbbbbbbbbbbbbbbbbbbbc
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc
+abxxxxxxxxxxxxxxxxxxxxxxxxxxxxbc
+abxXXXXXXXXXXXXXXXXXXXXXXXXXXxbc
+abxXXXXXXXXXXhhhhhXXXXXXXXXXXxbc
+abxXXXXXXXXXhHHHHHhXXXXXXXXXXxbc
+abxXXXXXXXXhHHHiiHHhXXXXXXXXXxbc
+abxXXXXXXXkhHssSSSSSkXXXXXXXXxbc
+abxXXXXXXXkhsSSSSSSSkXXXXXXXXxbc
+abxXXXXXXXkssSeSSeSSkXXXXXXXXxbc
+abxXXXXXXXXsSSSSSSSlXXXXXXXXXxbc
+abxXXXXXXXXsSSSSSSSlkXXXXXXXXxbc
+abxXXXXXXXXXsSSmmSSkkXXXXXXXXxbc
+abxXXXXXXXXXXsSSSSkXXXXXXXXXXxbc
+abxXXXXXXXXXXXsSSsXXXXXXXXXXXxbc
+abxXXXXXXjjjjjwtwjjjjjXXXXXXXxbc
+abxXXXXXjjjjjjwtwjjjjjjXXXXXXxbc
+abxXXXXjjjjjjjwTwjjjjjjjXXXXXxbc
+abxXXXXjjjjjjjjtjjjjjjjjXXXXXxbc
+abxxxxxxxxxxxxxxxxxxxxxxxxxxxxbc
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc
+abbbbbbbbbbbzzbbzzbbffbbbbbbbbbc
+abbbbbbbbbbbzzbbzzbbffbbbbbbbbbc
+.cccccccccccccccccccccccccccccc.
+................................
+................................
+................................
+................................
+"""
+CALL_F = CALL.replace("abxXXXXXXXXXXhhhhhXXXXXXXXXXXxbc", "abxXXXXXXXXXXhhhhhXXXXXXXXXXXxbc").replace(
+    "abxXXXXXXXkhHssSSSSSkXXXXXXXXxbc", "abxXXXXXXXhhHssSSSSSkXXXXXXXXxbc").replace(
+    "abxXXXXXXXkhsSSSSSSSkXXXXXXXXxbc", "abxXXXXXXhHhsSSSSSSSkXXXXXXXXxbc").replace(
+    "abxXXXXXXXkssSeSSeSSkXXXXXXXXxbc", "abxXXXXXXhHssSeSSeSSkXXXXXXXXxbc").replace(
+    "abxXXXXXXXXsSSSSSSSlXXXXXXXXXxbc", "abxXXXXXXhHsSSSSSSSlXXXXXXXXXxbc").replace(
+    "abxXXXXXXXXsSSSSSSSlkXXXXXXXXxbc", "abxXXXXXXhHHsSSSSSSlkXXXXXXXXxbc").replace(
+    "abxXXXXXXXXXsSSmmSSkkXXXXXXXXxbc", "abxXXXXXXXhHHsSmmSSkkXXXXXXXXxbc").replace(
+    "abxXXXXXXjjjjjwtwjjjjjXXXXXXXxbc", "abxXXXXXXjjjjjwwwjjjjjXXXXXXXxbc").replace(
+    "abxXXXXXjjjjjjwtwjjjjjjXXXXXXxbc", "abxXXXXXjjjjjjwwwjjjjjjXXXXXXxbc").replace(
+    "abxXXXXjjjjjjjwTwjjjjjjjXXXXXxbc", "abxXXXXjjjjjjjjwjjjjjjjjXXXXXxbc").replace(
+    "abxXXXXjjjjjjjjtjjjjjjjjXXXXXxbc", "abxXXXXjjjjjjjjjjjjjjjjjXXXXXxbc")
+CALL_BASE = dict(a="#4A505A", b="#1E2226", c="#101216", r="#FF5A4A", y="#F2C230", g="#5CE08A",
+                 h="#2A1E16", H="#3B2F2A", i="#56463E", s="#A8643E", S="#DC9A70", l="#F0BC90", e="#2A1410",
+                 m="#A8584A", k="#141418", j="#5A5F66", w="#EEF2F6", t="#C8A040", T="#8A6A1E",
+                 z="#8A96A8", f="#AF2318")
+CALL_F_BASE = dict(CALL_BASE, h="#3E2412", H="#6B4A2A", i="#8A6440", m="#B8404A", j="#44484F")
+SCREEN = [dict(x="#2A5A90", X="#3A6EA5"), dict(x="#3A6EA5", X="#4A80BA")]
+
+PALETTES = {
+    "plant": dict(a="#7CD07C", b="#4AA85E", c="#2F7A45", d="#1E5430", e="#E08A56", f="#C06A3A", g="#7A3A1C",
+                  h="#3A2418"),
+    "monitor": dict(a="#4A505A", b="#2A2E36", c="#16181E", d="#1E5A70", e="#9FF0FF", f="#5CE08A", g="#5CE08A"),
+    "filing": dict(a="#A4AAB2", b="#7A8088", c="#4E545C", d="#62686F", e="#D8DCE0", f="#E8E4D0"),
+    "neon": dict(a="#303438", b="#50565E", c="#DCE6F2", d="#F4F8FF", e="#FFFFFF"),
+    "terminal": dict(a="#4A505A", b="#2A2E36", c="#16181E", d="#3A4250", e="#5A6272", f="#3A3F4A", g="#8A8F96",
+                     h="#5CE08A", i="#38C8E0", r="#AF2318", w="#FFFFFF"),
+    "cabinet": dict(a="#8A9098", b="#5A6068", c="#3A3F46", d="#4A5058", e="#A8AEB6", f="#2A2E34", o="#FF9A3C",
+                    O="#FFE0A0", j="#2A2E34", k="#1C2026", g="#2A5A3A", G="#5CE08A"),
+    "elevator": dict(a="#50565E", b="#2A2E36", c="#1C2026", d="#8A8F96", e="#6E747C", f="#A8AEB6", g="#5CE08A",
+                     h="#C8CCD0", r="#AF2318", R="#D8402E"),
+    "coin": dict(a="#FFF3A0", b="#F2C230", c="#A8741A", d="#FFE070", e="#C98A1B"),
+    "record": dict(a="#1C2230", b="#38C8E0", c="#1C2230", d="#FFFFFF", e="#9FF0FF"),
+    "patch": dict(a="#FFFFFF", b="#E4E8EE", c="#2FA35A", d="#A8AEB8", e="#FFFFFF"),
+    "badge": dict(r="#AF2318", a="#FFFFFF", b="#C8CCD0", c="#3A4250", w="#8A9AB0", d="#5A6A80", e="#FFFFFF"),
+    "extension": dict(a="#F2C230", b="#9FB4C8", c="#1C2230", d="#FFF3A0"),
+    "backup": dict(a="#3A4250", b="#1C2230", c="#101418", w="#E8ECF0", k="#1C2230", r="#AF2318", f="#FFFFFF"),
+    "card": dict(r="#AF2318", a="#FFFFFF", b="#EEEEEE", c="#8A96A8"),
+    "xls": dict(a="#1E7A45", b="#CFEBD9", c="#5CB080"),
+    "hazard": dict(a="#F2C230", b="#1A1A1A", c="#3A3A3A", d="#2A2A2A", s="#FFF3A0", S="#FF9A3C"),
+    "quote": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", d="#2FA35A"),
+    "invoice": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", r="#FF9A3C", w="#FFFFFF"),
+    "package": dict(a="#E0C088", b="#C8A070", c="#E8DCC0", d="#A07A4A", e="#6E5030", g="#5CE08A"),
+    "clause": dict(a="#A89870", b="#C8B890", c="#E8D8B0", d="#E8D8B0", e="#8A7A5A", r="#6E140C", R="#AF2318"),
+}
+
+SHEETS = [
+    ("assets/sprites/deco/plant.png", "plant", [PLANT]),
+    ("assets/sprites/deco/monitor.png", "monitor", [MONITOR]),
+    ("assets/sprites/deco/filing_cabinet.png", "filing", [FILING]),
+    ("assets/sprites/deco/neon.png", "neon", [NEON]),
+    ("assets/sprites/deco/commit_terminal.png", "terminal", TERMINAL),
+    ("assets/sprites/deco/cabinet.png", "cabinet", CABINET),
+    ("assets/sprites/deco/elevator.png", "elevator", [ELEVATOR]),
+    ("assets/sprites/pickups/budget.png", "coin", COIN),
+    ("assets/sprites/pickups/record.png", "record", RECORD),
+    ("assets/sprites/pickups/patch.png", "patch", PATCH),
+    ("assets/sprites/pickups/badge.png", "badge", BADGE),
+    ("assets/sprites/pickups/extension.png", "extension", EXTENSION),
+    ("assets/sprites/pickups/backup.png", "backup", BACKUP),
+    ("assets/sprites/projectiles/business_card.png", "card", CARD),
+    ("assets/sprites/projectiles/excel_sheet.png", "xls", XLS),
+    ("assets/sprites/props/hazard.png", "hazard", HAZARD),
+    ("assets/sprites/boss_fx/quote.png", "quote", [QUOTE]),
+    ("assets/sprites/boss_fx/invoice.png", "invoice", [INVOICE]),
+    ("assets/sprites/boss_fx/package.png", "package", [PACKAGE]),
+    ("assets/sprites/boss_fx/clause.png", "clause", [CLAUSE]),
+]
+
+
+CALLS = [
+    ("assets/sprites/enemies/manager_in_call.png", CALL, CALL_BASE),
+    ("assets/sprites/enemies/manager_in_call_f.png", CALL_F, CALL_F_BASE),
+]
+
+
+def tint(frame, color, amount=0.4):
+    c = hex_rgba(color)
+    out = bytearray(frame)
+    for i in range(0, len(out), 4):
+        if out[i + 3]:
+            for k in range(3):
+                out[i + k] = int(out[i + k] * (1 - amount) + c[k] * amount)
+    return out
+
+
+def frame_bytes(text, pal, w, h, name):
+    rows = [r for r in text.strip("\n").split("\n")]
+    assert len(rows) == h, "%s: %d rows, expected %d" % (name, len(rows), h)
+    out = bytearray()
+    for y, row in enumerate(rows):
+        assert len(row) == w, "%s row %d: width %d, expected %d" % (name, y, len(row), w)
+        for ch in row:
+            out += bytes(hex_rgba(pal[ch])) if ch != "." else b"\0\0\0\0"
+    return out
+
+
+def main(argv):
+    preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
+    for path, pal_name, frames in SHEETS:
+        rows = frames[0].strip("\n").split("\n")
+        w, h = len(rows[0]), len(rows)
+        data = [frame_bytes(f, PALETTES[pal_name], w, h, "%s[%d]" % (path, i)) for i, f in enumerate(frames)]
+        out = os.path.join(preview, os.path.basename(path)) if preview else os.path.join(ROOT, path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        write_png(data, w, h, out, scale=8 if preview else 1)
+        print(out)
+    for path, art, base in CALLS:
+        f0, f1 = (frame_bytes(art, dict(base, **scr), 32, 32, path) for scr in SCREEN)
+        data = [f0, f1, tint(f1, "#FF9A3C")]
+        out = os.path.join(preview, os.path.basename(path)) if preview else os.path.join(ROOT, path)
+        write_png(data, 32, 32, out, scale=8 if preview else 1)
+        print(out)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
