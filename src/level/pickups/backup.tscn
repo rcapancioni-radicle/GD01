@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://src/level/pickups/pickup.tscn" id="1_base"]
+
+[node name="BackupPickup" instance=ExtResource("1_base")]
+kind = &"backup"
+value = 1
+score = 1000

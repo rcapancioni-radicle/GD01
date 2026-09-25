@@ -125,3 +125,13 @@ func test_second_boss_bonus_is_symmetric() -> void:
 	var angelo_second: float = gm.boss_speed_multiplier(&"angelo")
 	assert_eq(roberto_second, expected)
 	assert_eq(angelo_second, expected)
+
+
+func test_badges_are_consumed() -> void:
+	assert_false(gm.use_badge())
+	gm.add_badge()
+	gm.add_badge()
+	assert_true(gm.use_badge())
+	assert_eq(gm.badges, 1)
+	gm.reset_run()
+	assert_eq(gm.badges, 0)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/level/entities/deco.gd" id="1_deco"]
+
+[node name="RootsGlow" type="Node2D"]
+script = ExtResource("1_deco")
+sheet_id = &""
+light_color = Color(0.686, 0.137, 0.094, 1)
+light_energy = 1.1
+light_radius = 30.0
+light_offset = Vector2(0, -6)

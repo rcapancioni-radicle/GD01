@@ -3,7 +3,7 @@ extends EnemyState
 
 const BOB_AMPLITUDE := 4.0
 const BOB_SPEED := 3.0
-const MIN_HOVER := 0.8
+const MIN_HOVER := 1.8
 const VERTICAL_REACH := 140.0
 
 var _time: float = 0.0

@@ -30,6 +30,7 @@ entity_scenes = {
 }
 
 [node name="Sky" type="Parallax2D" parent="."]
+z_index = -10
 scroll_scale = Vector2(0.25, 0)
 repeat_size = Vector2(384, 0)
 repeat_times = 3

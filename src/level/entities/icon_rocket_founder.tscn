@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/level/entities/silicon_icon.gd" id="1_icon"]
+[ext_resource type="Resource" path="res://src/data/icons/rocket_founder.tres" id="2_data"]
+
+[node name="Icon_rocket_founder" type="Node2D"]
+script = ExtResource("1_icon")
+data = ExtResource("2_data")

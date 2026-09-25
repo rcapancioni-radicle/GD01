@@ -1,0 +1,134 @@
+extends GutTest
+## Level rules on the real level 1: checkpoints, cabinets, icons, deadline,
+## spawners and the end-of-level tally.
+
+const LEVEL := preload("res://src/level/level_1/level_1.tscn")
+
+var level: Level
+
+
+func before_each() -> void:
+	Juice.enabled = false
+	GameManager.reset_run()
+	level = LEVEL.instantiate()
+	level.end_of_level_side_effects = false
+	add_child_autofree(level)
+	await wait_physics_frames(2)
+
+
+func after_each() -> void:
+	Juice.enabled = true
+
+
+func _entities_of(type: Variant) -> Array:
+	return level.entities.get_children().filter(func(n: Node) -> bool: return is_instance_of(n, type))
+
+
+func _move_player_to(at: Vector2) -> void:
+	level.player.global_position = at
+	level.player.velocity = Vector2.ZERO
+	await wait_physics_frames(3)
+
+
+func test_level_builds_with_all_its_parts() -> void:
+	assert_eq(level.icons_total, 4)
+	assert_eq(_entities_of(CommitTerminal).size(), 4, "lobby, open space, archive, Radicle atrium")
+	assert_eq(_entities_of(LockedCabinet).size(), 2)
+	assert_eq(_entities_of(EnemySpawner).size(), 2)
+	assert_gt(GameManager.records_total, 8)
+	assert_eq(level.theme_name, &"lobby")
+	assert_eq(level.deadline, 300.0)
+
+
+func test_theme_follows_the_player() -> void:
+	await _move_player_to(level.map.cell_bottom_center(Vector2i(120, 12)))
+	assert_eq(level.theme_name, &"archive")
+	await wait_seconds(0.8)
+	assert_almost_eq(level.ambient.color.r, 0.4, 0.02)
+
+
+func test_commit_then_rollback() -> void:
+	watch_signals(EventBus)
+	var terminal: CommitTerminal = _entities_of(CommitTerminal)[0]
+	await _move_player_to(terminal.global_position)
+	assert_true(terminal.is_committed)
+	assert_signal_emitted_with_parameters(EventBus, "banner_requested", [tr("BANNER_COMMIT")])
+	assert_eq(level.spawn_point, terminal.global_position)
+	level.time_left = 42.0
+	level.player.kill()
+	await wait_physics_frames(int(level.player.stats.death_delay * 60) + 5)
+	assert_almost_eq(level.player.global_position.x, terminal.global_position.x, 1.0, "respawned at the COMMIT")
+	assert_almost_eq(level.time_left, level.deadline, 0.5, "deadline restarts")
+	assert_eq(GameManager.lives, GameManager.config.starting_lives - 1)
+	assert_signal_emitted_with_parameters(EventBus, "banner_requested", [tr("BANNER_ROLLBACK")])
+
+
+func test_cabinet_needs_a_badge() -> void:
+	var cabinet: LockedCabinet = _entities_of(LockedCabinet)[0]
+	await _move_player_to(cabinet.global_position)
+	assert_false(cabinet.is_open, "no badge yet")
+	await _move_player_to(cabinet.global_position + Vector2(-80, 0))
+	GameManager.add_badge()
+	await _move_player_to(cabinet.global_position)
+	assert_true(cabinet.is_open)
+	assert_eq(GameManager.badges, 0, "badge used")
+	# The client stands on the cabinet: popped budget is collected at once or still around.
+	var budget_left := get_tree().get_nodes_in_group(&"pickups").filter(
+		func(p: Node) -> bool: return (p as Pickup).kind == &"budget" and (p as Pickup).lifetime > 0.0)
+	assert_eq(GameManager.budget / 10 + budget_left.size(), cabinet.contents.count(&"budget"))
+
+
+func test_icon_is_freed_by_a_hit() -> void:
+	watch_signals(EventBus)
+	var icon: SiliconIcon = _entities_of(SiliconIcon)[0]
+	var hit := Hitbox.new()
+	hit.damage = 1
+	level.add_child(hit)
+	var hurtbox: Hurtbox = icon.get_children().filter(func(n: Node) -> bool: return n is Hurtbox)[0]
+	hurtbox.receive(hit)
+	assert_false(icon.is_frozen)
+	assert_eq(GameManager.icons_freed, 1)
+	assert_eq(GameManager.score, icon.data.score)
+	assert_signal_emitted_with_parameters(EventBus, "dialogue_requested", [tr(icon.data.name_key), tr(icon.data.tip_key)])
+	assert_eq(level.hud.dialogue_text(), tr(icon.data.tip_key))
+
+
+func test_missed_deadline_costs_a_life() -> void:
+	level.time_left = 0.2
+	await wait_physics_frames(20)
+	assert_true(level.player.is_dead())
+	assert_eq(level.hud.banner_text(), tr("BANNER_DEADLINE"))
+
+
+func test_extension_adds_time() -> void:
+	level.time_left = 100.0
+	EventBus.deadline_extended.emit(30.0)
+	assert_almost_eq(level.time_left, 130.0, 0.1)
+
+
+func test_spawner_keeps_at_most_max_alive() -> void:
+	var spawner := EnemySpawner.new()
+	spawner.scene = preload("res://src/actors/enemies/micromanager/micromanager.tscn")
+	spawner.interval = 0.1
+	spawner.max_alive = 1
+	spawner.position = level.player.global_position + Vector2(120, 0)
+	level.entities.add_child(spawner)
+	await wait_physics_frames(30)
+	assert_eq(spawner.alive_count(), 1)
+	var spawned := level.entities.get_children().filter(
+		func(n: Node) -> bool: return n is Enemy and (n as Enemy).suppress_record_drops)
+	assert_eq(spawned.size(), 1, "one spawned manager, with record drops suppressed")
+	(spawned[0] as Enemy).queue_free()
+	await wait_physics_frames(15)
+	assert_eq(spawner.alive_count(), 1, "replaced after it left")
+
+
+func test_reaching_the_elevator_completes_the_level() -> void:
+	var exit: LevelExit = _entities_of(LevelExit)[0]
+	level.time_left = 100.0
+	GameManager.add_score(1000)
+	await _move_player_to(exit.global_position)
+	assert_true(level.completed)
+	assert_true(level.hud.is_tally_visible())
+	assert_gte(GameManager.score, 1000 + 99 * Level.TIME_BONUS, "time bonus added")
+	assert_eq(level.entities.process_mode, Node.PROCESS_MODE_DISABLED, "managers frozen during the tally")

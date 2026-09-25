@@ -2,8 +2,8 @@ extends Control
 ## Coin-op title screen: logo, hi score, the two partners as peers and the client.
 ## INSERT COIN / START flow; free play is configured in game_config.tres.
 
-## Until the first real level exists (M3), START opens the M1 test room.
-const FIRST_SCENE := "res://src/level/sandbox/sandbox.tscn"
+## START opens level 1 (the sandbox stays available for development).
+const FIRST_SCENE := "res://src/level/level_1/level_1.tscn"
 const BLINK_TIME := 0.5
 ## Seconds between the bosses' idle "tell" animations (they alternate).
 const TELL_INTERVAL := 3.0

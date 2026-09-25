@@ -1,21 +1,28 @@
 class_name LevelMap
 extends RefCounted
 ## Plain-text level format (one character per 16x16 cell), easy to edit by
-## hand or by an agent. Lines starting with ";" are comments.
+## hand or by an agent. Lines starting with ";" are comments, lines starting
+## with "@" are directives.
 ##
-##   .  empty                 #  solid, zone A (office)   %  solid, zone B (Radicle)
-##   =  platform A (one-way)  -  platform B (one-way)     H  ladder
-##   L  platform A + ladder   l  platform B + ladder      r  roots (decoration)
+##   .  empty                 #  solid (themed)           %  solid, Radicle
+##   =  platform (themed)     -  platform, Radicle rack   H  ladder
+##   L  platform + ladder     l  Radicle rack + ladder    B  cardboard boxes (solid)
+##   g  glass partition (decoration)                      r  roots (decoration)
 ##   P  player spawn
 ##   any other character is an entity, spawned by Level.entity_scenes (e.g. D, ^)
+##
+## Directives:
+##   @name <translation key>            @deadline <seconds>
+##   @theme <lobby|office|archive|radicle> <first column>   (tiles, lighting, backdrop)
+##   @spawner <col> <row> <entity char> <interval s> <max alive>
 
 const TILE_SIZE := 16
 const EMPTY := "."
 const SPAWN := "P"
-const SOLID_CHARS := "#%"
+const SOLID_CHARS := "#%B"
 const LADDER_CHARS := "HLl"
 ## Characters drawn as tiles (everything else except EMPTY/SPAWN is an entity).
-const TILE_CHARS := "#%=-HLlr"
+const TILE_CHARS := "#%=-HLlrBg"
 
 # Atlas coordinates in assets/tiles/office_tiles.png
 const TILE_FLOOR_A := Vector2i(0, 0)
@@ -26,7 +33,25 @@ const TILE_FLOOR_B := Vector2i(4, 0)
 const TILE_WALL_B := Vector2i(5, 0)
 const TILE_PLATFORM_B := Vector2i(6, 0)
 const TILE_ROOT := Vector2i(7, 0)
+const TILE_FLOOR_LOBBY := Vector2i(0, 1)
+const TILE_WALL_LOBBY := Vector2i(1, 1)
+const TILE_SHELF := Vector2i(2, 1)
+const TILE_BOXES := Vector2i(3, 1)
+const TILE_FLOOR_ARCHIVE := Vector2i(4, 1)
+const TILE_WALL_ARCHIVE := Vector2i(5, 1)
+const TILE_FLOOR_OFFICE := Vector2i(6, 1)
+const TILE_GLASS := Vector2i(7, 1)
 const NO_TILE := Vector2i(-1, -1)
+
+## Theme without @theme directives (the sandbox): the original zone A tiles.
+const DEFAULT_THEME := &"classic"
+const THEME_TILES := {
+	&"classic": {"floor": TILE_FLOOR_A, "wall": TILE_WALL_A, "platform": TILE_PLATFORM_A},
+	&"lobby": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
+	&"office": {"floor": TILE_FLOOR_OFFICE, "wall": TILE_WALL_A, "platform": TILE_PLATFORM_A},
+	&"archive": {"floor": TILE_FLOOR_ARCHIVE, "wall": TILE_WALL_ARCHIVE, "platform": TILE_SHELF},
+	&"radicle": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
+}
 
 var rows: PackedStringArray = []
 var width: int = 0
@@ -34,6 +59,10 @@ var height: int = 0
 var spawn: Vector2i = Vector2i(-1, -1)
 ## [{ "char": String, "cell": Vector2i }]
 var entities: Array[Dictionary] = []
+## Raw directives: each is the list of whitespace-separated tokens after "@".
+var directives: Array[PackedStringArray] = []
+## Theme changes sorted by column: [{ "name": StringName, "from": int }]
+var themes: Array[Dictionary] = []
 
 
 static func load_file(path: String) -> LevelMap:
@@ -45,6 +74,9 @@ static func parse(text: String) -> LevelMap:
 	for line in text.split("\n"):
 		line = line.strip_edges(false, true)
 		if line.begins_with(";"):
+			continue
+		if line.begins_with("@"):
+			map.directives.append(line.substr(1).split(" ", false))
 			continue
 		map.rows.append(line)
 	while not map.rows.is_empty() and map.rows[-1].strip_edges() == "":
@@ -60,7 +92,33 @@ static func parse(text: String) -> LevelMap:
 				map.spawn = Vector2i(x, y)
 			elif ch != EMPTY and ch != " " and not TILE_CHARS.contains(ch):
 				map.entities.append({"char": ch, "cell": Vector2i(x, y)})
+	for d in map.directives_named("theme"):
+		map.themes.append({"name": StringName(d[1]), "from": int(d[2])})
+	map.themes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["from"] < b["from"])
 	return map
+
+
+## All directives with the given key (tokens include the key at index 0).
+func directives_named(key: String) -> Array[PackedStringArray]:
+	var result: Array[PackedStringArray] = []
+	for d in directives:
+		if d.size() > 0 and d[0] == key:
+			result.append(d)
+	return result
+
+
+## Value of the first `@key value` directive, or `fallback`.
+func directive_value(key: String, fallback: String = "") -> String:
+	var found := directives_named(key)
+	return found[0][1] if not found.is_empty() and found[0].size() > 1 else fallback
+
+
+func theme_at(column: int) -> StringName:
+	var current := DEFAULT_THEME
+	for t in themes:
+		if column >= t["from"]:
+			current = t["name"]
+	return current
 
 
 func char_at(cell: Vector2i) -> String:
@@ -81,15 +139,20 @@ func is_ladder(cell: Vector2i) -> bool:
 ## variant when exposed on top, the wall variant otherwise.
 func tile_for(cell: Vector2i) -> Vector2i:
 	var above := cell + Vector2i.UP
+	var tiles: Dictionary = THEME_TILES.get(theme_at(cell.x), THEME_TILES[DEFAULT_THEME])
 	match char_at(cell):
 		"#":
-			return TILE_WALL_A if is_solid(above) else TILE_FLOOR_A
+			return tiles["wall"] if is_solid(above) else tiles["floor"]
 		"%":
 			return TILE_WALL_B if is_solid(above) else TILE_FLOOR_B
 		"=", "L":
-			return TILE_PLATFORM_A
+			return tiles["platform"]
 		"-", "l":
 			return TILE_PLATFORM_B
+		"B":
+			return TILE_BOXES
+		"g":
+			return TILE_GLASS
 		"H":
 			return TILE_LADDER
 		"r":

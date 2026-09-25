@@ -308,6 +308,17 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 I due rami hanno **lunghezza e difficoltà equivalenti**.
 
 Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno, vetrate e uffici, primo piano.
+
+**Implementato in M3** (`src/data/levels/level_1.txt`, 216×15 celle):
+- Zona A in tre ambienti con tile, luce e sfondo propri: **lobby** in marmo (bancone, soppalco con il badge,
+  armadio chiuso), **open space** (scrivanie con monitor, passerella con il Visionario, cavi, scatoloni col Custode),
+  **archivio** nel seminterrato (cemento, scaffali, neon che sfarfallano, burrone, Pioniere del PC e Fondatore in felpa).
+- **Atrio Radicle**: radici rosse luminose, rack, insegna dello Store (negozio in M4), Garage Founder, COMMIT e
+  l'**ascensore**, che per ora chiude il livello con il tally (la scelta dei soci arriva in M5).
+- 4 COMMIT (checkpoint): alla morte ROLLBACK all'ultimo, con deadline che riparte. Deadline scaduta = vita persa.
+- 2 armadi con badge (budget, record, proroga +30 s, patch); 2 spawner (inviti a riunioni che continuano ad arrivare).
+- Icone liberate: dialogo in basso con la loro battuta, 500 punti e un premio (Backup, budget, patch, proroga).
+- Tally: tempo residuo ×10, dati migrati % ×50, icone liberate ×1000.
 Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei colori Radicle.
 
 ## 6. Game feel ("juice")
@@ -353,7 +364,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M0 – Scaffolding** ✅ | `project.godot`, risoluzione/scaling, input map, cartelle, autoload vuoti, pipeline placeholder, test headless | Setup, CLI automation |
 | **M1 – Player core** ✅ | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
 | **M2 – Nemici & juice** ✅ | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
-| **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
+| **M3 – Livello** ✅ | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
 

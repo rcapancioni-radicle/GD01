@@ -16,7 +16,7 @@ func _init() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if health == null or not health.can_take_damage():
+	if not monitoring or health == null or not health.can_take_damage():
 		return
 	for area in get_overlapping_areas():
 		var hitbox := area as Hitbox

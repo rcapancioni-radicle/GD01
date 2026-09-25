@@ -20,7 +20,7 @@ BLACK="#141414"; WHITE="#EEEEEE"; SHOES="#1A1A1A"; NONE="none"
 # --- Person renderer (32x48 base frame) ------------------------------------
 # person OUT POSE SUIT SHIRT TIE SKIN HAIR BEARD GLASSES PANTS STYLE PROP
 #   POSE : idle0 idle1 walk0..walk3 windup swing jump hurt tell crouch crouch_swing climb0 climb1
-#   STYLE: jacket | shirt (no jacket, rolled sleeves + lanyard)
+#   STYLE: jacket | shirt (no jacket, rolled sleeves + lanyard) | plain (sweater, t-shirt) | turtleneck
 #   PROP : briefcase | sheet | none
 #   Colors may be "none" to skip a feature (tie, beard, glasses).
 person() {
@@ -56,19 +56,19 @@ person() {
   a+=(-fill "$SHOES" -draw "rectangle $((9+lx)),$((legs_bot+1)) $((15+lx)),$((legs_bot+3))")
   a+=(-fill "$SHOES" -draw "rectangle $((16+rx)),$((legs_bot+1)) $((22+rx)),$((legs_bot+3))")
   # Torso
-  local torso=$suit; [[ $style == shirt ]] && torso=$shirt
+  local torso=$suit; [[ $style != jacket ]] && torso=$shirt
   a+=(-fill "$torso" -draw "rectangle 9,$((15+y)) 22,$torso_bot")
   if [[ $style == jacket ]]; then
     a+=(-fill "$shirt" -draw "polygon 13,$((15+y)) 18,$((15+y)) 15,$((22+y))")
     [[ $tie != none ]] && a+=(-fill "$tie" -draw "rectangle 15,$((16+y)) 16,$((24+y))")
-  else
+  elif [[ $style == shirt ]]; then
     # Lanyard + badge
     a+=(-stroke "$RADICLE_RED" -draw "line 12,$((15+y)) 15,$((24+y))" -draw "line 19,$((15+y)) 16,$((24+y))" -stroke none)
     a+=(-fill "$WHITE" -draw "rectangle 14,$((24+y)) 17,$((27+y))")
   fi
   [[ $hooked == 1 ]] && a+=(-fill "$BLACK" -draw "rectangle 14,$((19+y)) 17,$((20+y))")
   # Back arm
-  local sleeve=$suit; [[ $style == shirt ]] && sleeve=$shirt
+  local sleeve=$suit; [[ $style != jacket ]] && sleeve=$shirt
   a+=(-fill "$sleeve" -draw "rectangle 7,$((16+y)) 9,$((29+y))")
   [[ $style == shirt ]] && a+=(-fill "$skin" -draw "rectangle 7,$((24+y)) 9,$((29+y))")
   a+=(-fill "$skin" -draw "rectangle 7,$((30+y)) 9,$((31+y))")
@@ -76,6 +76,7 @@ person() {
   a+=(-fill "$skin" -draw "rectangle 14,$((13+y)) 17,$((15+y))")
   a+=(-fill "$skin" -draw "rectangle 12,$((4+y)) 19,$((13+y))")
   a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))")
+  [[ $style == turtleneck ]] && a+=(-fill "$shirt" -draw "rectangle 13,$((13+y)) 18,$((15+y))")
   [[ $beard != none ]] && a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((14+y))" \
                               -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
   a+=(-fill "$BLACK" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
@@ -115,7 +116,7 @@ person() {
 # strip OUT FRAME...  -> horizontal sprite sheet
 strip() { local out=$1; shift; magick "$@" +repage +append +repage "PNG32:$out"; }
 
-mkdir -p assets/sprites/{player,enemies,bosses} assets/tiles assets/backgrounds assets/brand
+mkdir -p assets/sprites/{player,enemies,bosses,npc,deco,pickups} assets/tiles assets/backgrounds assets/brand
 
 # --- Player: the client ----------------------------------------------------
 client() { person "$1" "$2" "#2B3A55" "$WHITE" "#3E6FB0" "$SKIN" "#4A3222" none none "#2B3A55" jacket briefcase; }
@@ -235,7 +236,96 @@ magick -size 16x16 xc:none -fill "#2A2E36" -draw "rectangle 0,0 15,5" \
   -fill "#38C8E0" -draw "point 3,3" -fill "#5CE08A" -draw "point 6,3" -draw "point 12,3" "PNG32:$TMP/t6.png"; t+=("$TMP/t6.png")  # platform_b (rack)
 magick -size 16x16 xc:none +antialias -stroke "$RADICLE_RED" -strokewidth 2 -fill none \
   -draw "line 8,0 8,9" -draw "line 8,9 3,15" -draw "line 8,9 13,15" "PNG32:$TMP/t7.png"; t+=("$TMP/t7.png")    # root_b
-strip assets/tiles/office_tiles.png "${t[@]}"
+strip "$TMP/tiles_row0.png" "${t[@]}"
+# Row 1: themed tiles for level 1 (lobby, open space, archive).
+t=()
+magick -size 16x16 xc:"#9AA0A8" +antialias -fill "#B4BAC2" -draw "rectangle 0,0 15,1" -fill "#8A9098" \
+  -draw "line 2,6 7,9" -draw "line 9,12 14,10" "PNG32:$TMP/u0.png"; t+=("$TMP/u0.png")                          # floor_lobby (marble)
+magick -size 16x16 xc:"#6E7480" +antialias -fill "#7C828E" -draw "rectangle 0,0 15,0" -fill "#5E636E" \
+  -draw "rectangle 0,7 15,8" "PNG32:$TMP/u1.png"; t+=("$TMP/u1.png")                                            # wall_lobby
+magick -size 16x16 xc:none +antialias -fill "#8A8F96" -draw "rectangle 0,0 15,3" -fill "#A6ABB2" -draw "rectangle 0,0 15,0" \
+  -fill "#5E636E" -draw "rectangle 1,4 1,15" -draw "rectangle 14,4 14,15" "PNG32:$TMP/u2.png"; t+=("$TMP/u2.png") # shelf (one-way)
+magick -size 16x16 xc:"#A07A4A" +antialias -fill "#8A6638" -draw "rectangle 0,7 15,8" -draw "rectangle 7,0 8,15" \
+  -fill "#C8A070" -draw "rectangle 0,0 15,0" -fill "#E8E0D0" -draw "rectangle 10,2 13,4" "PNG32:$TMP/u3.png"; t+=("$TMP/u3.png")  # boxes (solid)
+magick -size 16x16 xc:"#5A5A58" +antialias -fill "#6E6E6A" -draw "rectangle 0,0 15,1" -fill "#4A4A48" \
+  -draw "line 3,5 6,9" -draw "line 6,9 5,13" "PNG32:$TMP/u4.png"; t+=("$TMP/u4.png")                            # floor_archive (concrete)
+magick -size 16x16 xc:"#404242" +antialias -fill "#363838" -draw "rectangle 0,0 0,15" -draw "rectangle 0,15 15,15" \
+  -fill "#4A4C4C" -draw "point 5,5" -draw "point 11,10" "PNG32:$TMP/u5.png"; t+=("$TMP/u5.png")                 # wall_archive
+magick -size 16x16 xc:"#3A4250" +antialias -fill "#4A5264" -draw "rectangle 0,0 15,1" -fill "#323946" \
+  -draw "point 3,6" -draw "point 9,4" -draw "point 13,11" -draw "point 6,12" "PNG32:$TMP/u6.png"; t+=("$TMP/u6.png")  # floor_office (carpet)
+magick -size 16x16 xc:none +antialias -fill "#9FB4C866" -draw "rectangle 1,0 14,15" -fill "#C8D8E8AA" \
+  -draw "rectangle 1,0 14,0" -draw "line 3,13 12,3" "PNG32:$TMP/u7.png"; t+=("$TMP/u7.png")                      # glass partition (deco)
+strip "$TMP/tiles_row1.png" "${t[@]}"
+magick "$TMP/tiles_row0.png" "$TMP/tiles_row1.png" +repage -append "PNG32:assets/tiles/office_tiles.png"
+
+# --- Level 1 props (decorations, terminal, cabinet, elevator, pickups) --------
+mkdir -p assets/sprites/deco
+# Potted plant 16x24
+magick -size 16x24 xc:none +antialias -fill "#6B4A2A" -draw "rectangle 4,17 11,23" -fill "#2F7A45" \
+  -draw "circle 8,10 8,3" -fill "#3E9A58" -draw "circle 6,8 6,4" -draw "circle 11,11 11,7" "PNG32:assets/sprites/deco/plant.png"
+# Desk monitor 16x16 (screen glows)
+magick -size 16x16 xc:none +antialias -fill "#202428" -draw "rectangle 1,2 14,11" -fill "#38C8E0" -draw "rectangle 2,3 13,10" \
+  -fill "#9FF0FF" -draw "rectangle 3,4 8,4" -draw "rectangle 3,6 11,6" -draw "rectangle 3,8 6,8" \
+  -fill "#202428" -draw "rectangle 7,12 8,14" -draw "rectangle 4,15 11,15" "PNG32:assets/sprites/deco/monitor.png"
+# Filing cabinet 16x24
+magick -size 16x24 xc:none +antialias -fill "#7A8088" -draw "rectangle 1,0 14,23" -fill "#6A7078" \
+  -draw "rectangle 2,7 13,7" -draw "rectangle 2,15 13,15" -fill "#C8CCD0" -draw "rectangle 6,3 9,3" \
+  -draw "rectangle 6,11 9,11" -draw "rectangle 6,19 9,19" "PNG32:assets/sprites/deco/filing_cabinet.png"
+# Ceiling neon lamp 16x6
+magick -size 16x6 xc:none +antialias -fill "#303438" -draw "rectangle 0,0 15,1" -fill "#F4F8FF" -draw "rectangle 1,2 14,4" \
+  "PNG32:assets/sprites/deco/neon.png"
+# Store sign placeholder 48x32 (Radicle Store, M4)
+magick -size 48x32 xc:none +antialias -fill "#1C2230" -draw "rectangle 0,0 47,31" -fill "$RADICLE_RED" -draw "rectangle 0,0 47,3" \
+  -fill "$WHITE" -font assets/fonts/PressStart2P-Regular.ttf -pointsize 8 -gravity center -annotate +0+2 "STORE" \
+  "PNG32:assets/sprites/deco/store_sign.png"
+# COMMIT terminal 16x24: frame 0 idle (grey screen), frame 1 committed (Radicle red + tick)
+for i in 0 1; do
+  screen="#3A4250"; mark="#5A6272"; [[ $i == 1 ]] && screen="$RADICLE_RED" && mark="$WHITE"
+  magick -size 16x24 xc:none +antialias -fill "#2A2E36" -draw "rectangle 3,0 12,23" -fill "#1C2026" -draw "rectangle 2,20 13,23" \
+    -fill "$screen" -draw "rectangle 4,2 11,9" -fill "$mark" -draw "line 5,6 7,8" -draw "line 7,8 10,3" \
+    -fill "#5CE08A" -draw "point 5,13" -fill "#38C8E0" -draw "point 8,13" "PNG32:$TMP/commit$i.png"
+done
+strip assets/sprites/deco/commit_terminal.png "$TMP/commit0.png" "$TMP/commit1.png"
+# Locked cabinet 24x32: closed (red lock light) / open (empty)
+magick -size 24x32 xc:none +antialias -fill "#5A6068" -draw "rectangle 0,0 23,31" -fill "#6E747C" -draw "rectangle 2,2 11,29" -draw "rectangle 12,2 21,29" \
+  -fill "#FF9A3C" -draw "rectangle 10,14 13,17" "PNG32:$TMP/cab0.png"
+magick -size 24x32 xc:none +antialias -fill "#5A6068" -draw "rectangle 0,0 23,31" -fill "#1C2026" -draw "rectangle 2,2 21,29" \
+  -fill "#6E747C" -draw "rectangle 0,2 1,29" -draw "rectangle 22,2 23,29" -fill "#5CE08A" -draw "rectangle 10,14 13,17" "PNG32:$TMP/cab1.png"
+strip assets/sprites/deco/cabinet.png "$TMP/cab0.png" "$TMP/cab1.png"
+# Elevator 32x48: doors with the Radicle stripe
+magick -size 32x48 xc:none +antialias -fill "#2A2E36" -draw "rectangle 0,0 31,47" -fill "#8A8F96" -draw "rectangle 3,6 15,47" -draw "rectangle 16,6 28,47" \
+  -fill "#6E747C" -draw "rectangle 15,6 16,47" -fill "$RADICLE_RED" -draw "rectangle 0,0 31,3" -fill "#5CE08A" -draw "rectangle 14,1 17,2" \
+  "PNG32:assets/sprites/deco/elevator.png"
+# Extra pickups: badge (key), extension (+time), backup (extra life)
+for i in 0 1; do
+  shine="#FFFFFF"; [[ $i == 1 ]] && shine="#DDDDDD"
+  magick -size 10x10 xc:none +antialias -stroke "$RADICLE_RED" -draw "line 2,0 4,3" -draw "line 7,0 5,3" -stroke none \
+    -fill "$WHITE" -draw "rectangle 1,3 8,9" -fill "$RADICLE_RED" -draw "rectangle 1,3 8,4" -fill "#3A4250" -draw "rectangle 2,6 4,8" \
+    -fill "$shine" -draw "point 7,6" "PNG32:$TMP/badge$i.png"
+  magick -size 10x10 xc:none +antialias -fill "#F2C230" -draw "rectangle 1,0 8,1" -draw "rectangle 1,8 8,9" -fill "#9FB4C8" \
+    -draw "polygon 2,2 7,2 5,5 7,7 2,7 4,5" -fill "#FFF3A0" -draw "rectangle 4,$((3+i*2)) 5,$((4+i*2))" "PNG32:$TMP/ext$i.png"
+  magick -size 10x10 xc:none +antialias -fill "#1C2230" -draw "rectangle 0,0 9,9" -fill "$WHITE" -draw "rectangle 2,0 7,3" \
+    -fill "$RADICLE_RED" -draw "rectangle 2,5 7,9" -fill "$shine" -draw "rectangle 3,6 3,8" -draw "rectangle 4,6 5,6" -draw "rectangle 4,7 4,7" "PNG32:$TMP/bkp$i.png"
+done
+strip assets/sprites/pickups/badge.png "$TMP/badge0.png" "$TMP/badge1.png"
+strip assets/sprites/pickups/extension.png "$TMP/ext0.png" "$TMP/ext1.png"
+strip assets/sprites/pickups/backup.png "$TMP/bkp0.png" "$TMP/bkp1.png"
+
+# --- Silicon Valley icons (unnamed homages), 32x48: frozen, idle0, idle1 ---------
+npc() { # id shirt pants skin hair beard glasses style
+  local id=$1 f=()
+  person "$TMP/${id}_i0.png" idle0 "$2" "$2" none "$4" "$5" "$6" "$7" "$3" "$8" none
+  person "$TMP/${id}_i1.png" idle1 "$2" "$2" none "$4" "$5" "$6" "$7" "$3" "$8" none
+  # Frozen "in a meeting": desaturated, cold blue, inside a glass box.
+  magick "$TMP/${id}_i0.png" -modulate 100,15 -fill "#6A8AB8" -colorize 35 \
+    -fill "#9FB4C84D" -stroke "#C8D8E8" -draw "rectangle 4,0 27,47" -stroke none "PNG32:$TMP/${id}_fz.png"
+  strip "assets/sprites/npc/$id.png" "$TMP/${id}_fz.png" "$TMP/${id}_i0.png" "$TMP/${id}_i1.png"
+}
+npc visionary      "#141414" "#3E5C8A" "$SKIN" "#3A3A3A" "#4A4A4A" "#202020" turtleneck   # black turtleneck, jeans, round glasses
+npc hoodie_founder "#8A8F96" "#3E5C8A" "$SKIN" "#6B4A2A" none      none      plain        # grey hoodie, jeans
+npc pc_pioneer     "#7A5A9A" "#6B5A4A" "$SKIN" "#A08050" none      "#303030" plain        # sweater, big glasses
+npc garage_founder "#C8B890" "#4A5A6A" "$SKIN" "#5A4030" "#5A4030" none      plain        # beige shirt, full beard
+npc rocket_founder "#444444" "#202020" "$SKIN" "#2A2A2A" none      none      jacket       # leather jacket over a t-shirt
 
 # --- Background: night skyline (384x224) -------------------------------------
 RANDOM=42
@@ -253,6 +343,41 @@ while (( x < 384 )); do
 done
 magick "${sky[@]}" "PNG32:assets/backgrounds/skyline_far.png"
 
+# Mid city layer: closer, bigger buildings with lit floors (transparent sky).
+RANDOM=7
+mid=(-size 384x224 xc:none)
+x=0
+while (( x < 384 )); do
+  w=$(( 40 + RANDOM % 40 )); h=$(( 90 + RANDOM % 90 ))
+  mid+=(-fill "#172038" -draw "rectangle $x,$((224-h)) $((x+w-3)),223")
+  for (( wy = 224-h+8; wy < 216; wy += 10 )); do
+    (( RANDOM % 3 == 0 )) && mid+=(-fill "#2C3A5C" -draw "rectangle $((x+3)),$wy $((x+w-6)),$((wy+3))")
+  done
+  x=$(( x + w ))
+done
+magick "${mid[@]}" "PNG32:assets/backgrounds/city_mid.png"
+
+# Office windows: transparent panes with mullions, wall band at the bottom (skyline shows through).
+win=(-size 384x224 xc:none +antialias -fill "#1E2430" -draw "rectangle 0,0 383,23" -draw "rectangle 0,176 383,223")
+for (( i = 0; i < 384; i += 64 )); do win+=(-draw "rectangle $i,0 $((i+5)),223"); done
+win+=(-fill "#252C3A" -draw "rectangle 0,176 383,178" -fill "#9FB4C81A" -draw "rectangle 6,24 383,175")
+magick "${win[@]}" "PNG32:assets/backgrounds/windows_office.png"
+
+# Archive (basement): opaque concrete wall with pipes.
+arc=(-size 384x224 xc:"#262828" +antialias -fill "#2E3030")
+for (( i = 0; i < 384; i += 48 )); do arc+=(-draw "rectangle $i,0 $((i+1)),223"); done
+arc+=(-fill "#3A3C3C" -draw "rectangle 0,30 383,35" -draw "rectangle 0,44 383,47" -fill "#4A4C4C" -draw "rectangle 0,30 383,30"
+      -fill "#FF9A3C" -draw "rectangle 60,33 63,33" -draw "rectangle 250,33 253,33")
+magick "${arc[@]}" "PNG32:assets/backgrounds/wall_archive.png"
+
+# Radicle interior: dark glass with a red accent stripe and faint root lines.
+rad=(-size 384x224 xc:"#10141F" +antialias -fill "#162034")
+for (( i = 0; i < 384; i += 96 )); do rad+=(-draw "rectangle $i,0 $((i+2)),223"); done
+rad+=(-fill "$RADICLE_RED" -draw "rectangle 0,150 383,151" -fill none -stroke "#AF231866"
+      -draw "line 192,0 192,60" -draw "line 192,60 160,100" -draw "line 192,60 224,100"
+      -draw "line 160,100 150,140" -draw "line 224,100 238,140" -stroke none)
+magick "${rad[@]}" "PNG32:assets/backgrounds/wall_radicle.png"
+
 # --- Brand: pixel logo + app icon -------------------------------------------
 magick assets/brand/radicle_logo.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel.png"
 magick assets/brand/radicle_logo_white.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel_white.png"
@@ -263,7 +388,7 @@ magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.t
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
-OUTPUTS=(assets/sprites/*/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
+OUTPUTS=(assets/sprites/*/*.png assets/sprites/deco/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
          assets/brand/radicle_logo_title.png icon.png)
 for f in "${OUTPUTS[@]}"; do
   magick "$f" -strip -define png:exclude-chunk=date,time "PNG32:$f"

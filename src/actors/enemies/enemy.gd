@@ -16,6 +16,8 @@ const SAME_FLOOR_BAND := 40.0
 @export var data: EnemyData
 ## Initial facing: -1 left, 1 right.
 @export var start_facing: int = -1
+## Set by spawners: repeated enemies must not add records beyond the level total.
+@export var suppress_record_drops: bool = false
 
 var facing: int = -1
 var spawn_position: Vector2
@@ -134,6 +136,8 @@ func finish_defeat() -> void:
 	Juice.shake(DEFEAT_SHAKE)
 	var parent := get_parent()
 	for kind in data.roll_drops(rng):
+		if kind == &"record" and suppress_record_drops:
+			continue
 		Pickup.spawn(kind, parent, global_position + Vector2(0, -8), rng)
 	defeated.emit(self)
 	queue_free()

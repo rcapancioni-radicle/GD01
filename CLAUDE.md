@@ -20,6 +20,9 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (i file sono `f00000000.png`, 8 cifre). Stessa demo con trace testuale headless di player e nemici, per tarare i tempi:
   `godot --headless --path . res://tests/visual/combat_trace.tscn --fixed-fps 60 --quit-after 1250`.
   Gli input scriptati usano `InputTimeline` (passi con `t`, `move`, `jump`, `attack`, `call`).
+  Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
+  `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`).
+  Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
 
 ## Controlli (input map)
 | Azione | Tastiera | Gamepad |
@@ -86,7 +89,19 @@ docs/          GDD e note di design
   `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala, `r` radici,
   `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes`: `D` sagoma, `^` cavi scoperti,
   `m` Micromanager, `c` Manager in Call, `x` Custode dell'Excel, `$` budget, `*` record, `+` patch.
-- `Level` costruisce tile, scale ed entità, imposta i limiti della camera e gestisce morte e respawn.
+- Direttive in testa alla mappa: `@name <chiave>`, `@deadline <s>`, `@theme <lobby|office|archive|radicle> <colonna>`
+  (tile, luce ambiente e sfondo per tema), `@spawner <col> <riga> <carattere> <intervallo> <max>`.
+- Caratteri del livello 1 in più: `B` scatoloni (solido), `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
+  `K` terminale COMMIT, `1`-`5` icone della Silicon Valley, `o` neon, `w` monitor, `p` pianta, `f` schedario,
+  `S` insegna dello Store, `E` ascensore (fine livello). Le mappe si possono generare con uno script, ma quello che
+  si versiona è il `.txt`.
+- `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
+  (`CanvasModulate` %Ambient + strato in %Backdrops), deadline (scaduta = vita persa, riparte a ogni respawn),
+  COMMIT/ROLLBACK, spawner, tally a fine livello (`end_of_level_side_effects = false` nei test).
+- Le entità che possono esporre `configure_from_map(map, cell)` e `guaranteed_records()` (conteggio dei dati %).
+- Ordine di disegno: sfondi (Parallax2D) a `z_index = -10`, decorazioni ed entità statiche a `-1`, attori a `0`.
+- Mai creare/aggiungere corpi fisici dentro un callback fisico (`body_entered`, ecc.): usare `call_deferred`
+  (vedi `Pickup.spawn`, `LockedCabinet`, `LevelExit`).
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
 
 ## Asset

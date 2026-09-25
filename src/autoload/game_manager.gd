@@ -12,6 +12,10 @@ var budget: int = 0
 var lives: int = 0
 var records_collected: int = 0
 var records_total: int = 0
+## Access badges (keys) carried in this run.
+var badges: int = 0
+## Silicon Valley icons freed in this run.
+var icons_freed: int = 0
 var defeated_bosses: Array[StringName] = []
 
 
@@ -51,6 +55,8 @@ func reset_run() -> void:
 	lives = config.starting_lives
 	records_collected = 0
 	records_total = 0
+	badges = 0
+	icons_freed = 0
 	defeated_bosses.clear()
 	_emit_all()
 
@@ -117,6 +123,22 @@ func continue_game() -> void:
 	EventBus.game_continued.emit()
 
 
+# --- Badges (keys for locked cabinets) ---
+
+func add_badge() -> void:
+	badges += 1
+	EventBus.badges_changed.emit(badges)
+
+
+## Consumes a badge. Returns false if the client has none.
+func use_badge() -> bool:
+	if badges <= 0:
+		return false
+	badges -= 1
+	EventBus.badges_changed.emit(badges)
+	return true
+
+
 # --- Records (data collected for the Database) ---
 
 func set_records_total(total: int) -> void:
@@ -175,3 +197,4 @@ func _emit_all() -> void:
 	EventBus.budget_changed.emit(budget)
 	EventBus.lives_changed.emit(lives)
 	EventBus.records_changed.emit(records_collected, records_total)
+	EventBus.badges_changed.emit(badges)

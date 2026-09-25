@@ -60,3 +60,49 @@ func test_sandbox_map_is_valid() -> void:
 	assert_eq(sandbox.ladder_rects().size(), 2)
 	for entity in sandbox.entities:
 		assert_true(entity["char"] in ["D", "^", "m", "c", "x", "$", "*", "+"], "known entity %s" % entity["char"])
+
+
+const THEMED := """@name TEST_LEVEL
+@deadline 120
+@theme lobby 0
+@theme archive 3
+@spawner 4 1 m 5 2
+#.....
+#.=.=.
+######
+"""
+
+
+func test_directives() -> void:
+	var themed := LevelMap.parse(THEMED)
+	assert_eq(themed.height, 3, "directives are not rows")
+	assert_eq(themed.directive_value("deadline"), "120")
+	assert_eq(themed.directive_value("missing", "x"), "x")
+	var spawners := themed.directives_named("spawner")
+	assert_eq(spawners.size(), 1)
+	assert_eq(Array(spawners[0]), ["spawner", "4", "1", "m", "5", "2"])
+
+
+func test_themes_pick_tiles_by_column() -> void:
+	var themed := LevelMap.parse(THEMED)
+	assert_eq(themed.theme_at(0), &"lobby")
+	assert_eq(themed.theme_at(3), &"archive")
+	assert_eq(themed.tile_for(Vector2i(0, 0)), LevelMap.TILE_FLOOR_LOBBY)
+	assert_eq(themed.tile_for(Vector2i(4, 2)), LevelMap.TILE_FLOOR_ARCHIVE)
+	assert_eq(themed.tile_for(Vector2i(2, 1)), LevelMap.TILE_PLATFORM_A, "lobby desk")
+	assert_eq(themed.tile_for(Vector2i(4, 1)), LevelMap.TILE_SHELF, "archive shelf")
+
+
+func test_no_theme_means_classic_tiles() -> void:
+	assert_eq(map.theme_at(0), LevelMap.DEFAULT_THEME)
+
+
+func test_level_1_map() -> void:
+	var level := LevelMap.load_file("res://src/data/levels/level_1.txt")
+	assert_eq(level.height, 15)
+	assert_eq(int(level.directive_value("deadline")), 300)
+	assert_eq(level.theme_at(level.spawn.x), &"lobby")
+	assert_eq(level.theme_at(level.width - 1), &"radicle")
+	var chars: Array = level.entities.map(func(e: Dictionary) -> String: return e["char"])
+	for required in ["K", "C", "k", "E", "1", "2", "3", "4"]:
+		assert_true(required in chars, "level 1 has %s" % required)

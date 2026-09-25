@@ -11,16 +11,26 @@ signal game_continued
 signal level_started(level_id: StringName)
 signal level_completed(level_id: StringName)
 signal checkpoint_committed(checkpoint_id: StringName)
+## Seconds left before the deadline (emitted when the displayed value changes).
+signal deadline_changed(seconds_left: int)
+signal deadline_extended(seconds: float)
 
 # --- Run resources ---
 signal score_changed(score: int)
 signal budget_changed(budget: int)
 signal lives_changed(lives: int)
 signal records_changed(collected: int, total: int)
+signal badges_changed(badges: int)
 
 # --- Player ---
 signal player_damaged(amount: int)
 signal player_died
+
+# --- Presentation (HUD) ---
+## Big centered word: COMMIT, ROLLBACK, DEADLINE...
+signal banner_requested(text: String)
+## Dialogue box at the bottom of the screen.
+signal dialogue_requested(speaker: String, text: String)
 
 # --- Bosses ---
 signal boss_defeated(boss_id: StringName)
