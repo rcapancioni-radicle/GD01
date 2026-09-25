@@ -25,10 +25,8 @@ func _process(_delta: float) -> void:
 		30:
 			level.hud.open_pause_menu()
 		90:
-			level.hud.pause_menu().index = 1
-			level.hud._on_pause_chosen(1)
+			level.hud.pause.open_options()
 		150:
-			level.hud._options.visible = false
 			level.hud.close_pause_menu()
 			var store: Store = level.entities.get_children().filter(func(n: Node) -> bool: return n is Store)[0]
 			level.player.global_position = store.global_position + Vector2(0, -1)

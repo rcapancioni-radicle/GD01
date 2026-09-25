@@ -64,6 +64,19 @@ tests/         test GUT: unit/ (logica), integration/ (scene e fisica reale), vi
 docs/          GDD e note di design
 ```
 
+## Pattern condivisi (usali invece di riscrivere)
+- **Colori e UI:** `Palette` (colori con nome, niente `Color("#...")` sparsi) e `UiKit` (`label`, `panel`,
+  `panel_style`, `veil`, `sprite`, `background`, `SCREEN`).
+- **Sprite:** `SpriteSheets.make(id, animation, at)` al posto di creare `AnimatedSprite2D` a mano.
+- **Stati:** `State.elapsed` è il tempo nello stato, aggiornato dalla `StateMachine` (niente `_time += delta`).
+- **Livelli:** ogni livello è una scena ereditata da `src/level/level_base.tscn` che imposta solo `level_id`,
+  `map_path`, `exit_mode`, `tally_title_key`; i caratteri della mappa stanno in `src/data/entity_catalog.tres`
+  (`Level.entity_scenes` solo per eccezioni). Nuovo livello = una mappa `.txt` + una scena di 10 righe.
+- **Attacchi dei boss:** raffiche e piogge sono stati generici (`states/volley.gd`, `states/rain.gd`) configurati
+  nella scena del boss; i proiettili di una raffica sono risorse `BossShot` in `src/data/boss_attacks/`.
+  Codice dedicato solo per mosse davvero diverse (DROP TABLE, clausole, stretta di mano…).
+- **HUD:** facciata sottile su componenti (`PauseMenu`, `ContinueScreen`, `BossBar`).
+
 ## Convenzioni
 - File e cartelle `snake_case`; `class_name` in `PascalCase`; costanti `UPPER_SNAKE`.
 - Una scena `.tscn` accanto al suo script `.gd` omonimo.

@@ -119,8 +119,8 @@ func test_continue_countdown_expires_into_game_over() -> void:
 	var level := await _level()
 	watch_signals(level.hud)
 	level.hud.show_continue()
-	for i in Hud.CONTINUE_SECONDS + 1:
-		level.hud._on_continue_tick()
+	for i in ContinueScreen.SECONDS + 1:
+		level.hud.continue_screen.tick()
 	assert_signal_emitted(level.hud, "continue_expired")
 	assert_false(level.hud.is_continue_visible())
 	await wait_physics_frames(2)

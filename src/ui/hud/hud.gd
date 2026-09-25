@@ -1,9 +1,9 @@
 class_name Hud
 extends CanvasLayer
-## In-game HUD: energy, lives (backups), badges, SELECT, deadline, hi score,
-## score, budget, data %; banners (COMMIT, ROLLBACK...), the dialogue box,
-## the end-of-level tally, the pause menu (with options), the CONTINUE screen,
-## and the player's state in debug builds.
+## In-game HUD: energy, lives (backups), badges, SELECT, combo, deadline, hi
+## score, score, budget, data %; banners (COMMIT, ROLLBACK...), the dialogue box
+## and the end-of-level tally. Overlays are components: PauseMenu,
+## ContinueScreen, BossBar (this class keeps a small facade over them).
 
 ## CONTINUE screen outcome.
 signal continue_chosen
@@ -19,22 +19,13 @@ const WARNING_COLOR := Palette.DANGER
 const BANNER_SECONDS := 1.2
 const DIALOGUE_SECONDS := 4.5
 const TYPEWRITER_CPS := 40.0
-const CONTINUE_SECONDS := 9
 
 var _player: Player
 var _banner_tween: Tween
 var _dialogue_tween: Tween
-var _pause_menu: PanelContainer
-var _pause_list: MenuList
-var _options: OptionsPanel
-var _continue_panel: PanelContainer
-var _continue_count: Label
-var _continue_prompt: Label
-var _continue_left: int = 0
-var _continue_timer: Timer
-var _boss_box: VBoxContainer
-var _boss_name: Label
-var _boss_fill: ColorRect
+var pause: PauseMenu
+var continue_screen: ContinueScreen
+var boss_bar: BossBar
 
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
@@ -72,9 +63,15 @@ func _ready() -> void:
 	_select.visible = false
 	_combo.visible = false
 	EventBus.combo_changed.connect(_on_combo_changed)
-	_build_pause_menu()
-	_build_continue_screen()
-	_build_boss_bar()
+	pause = PauseMenu.new()
+	add_child(pause)
+	pause.quit_requested.connect(quit_to_title_requested.emit)
+	continue_screen = ContinueScreen.new()
+	add_child(continue_screen)
+	continue_screen.chosen.connect(continue_chosen.emit)
+	continue_screen.expired.connect(continue_expired.emit)
+	boss_bar = BossBar.new()
+	add_child(boss_bar)
 	EventBus.score_changed.connect(_on_score_changed)
 	EventBus.budget_changed.connect(_on_budget_changed)
 	EventBus.records_changed.connect(_on_records_changed.unbind(2))
@@ -110,171 +107,51 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _continue_panel.visible:
-		_handle_continue_input(event)
+	if continue_screen.visible:
+		if continue_screen.handle(event):
+			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(&"pause") and _pause_menu.visible:
-		close_pause_menu()
+	if event.is_action_pressed(&"pause") and pause.is_open():
+		pause.close()
 		get_viewport().set_input_as_handled()
 	# Open the pause menu only if nobody else paused the game (store, continue...).
 	elif event.is_action_pressed(&"pause") and not get_tree().paused and not _tally.visible:
-		open_pause_menu()
+		pause.open()
 		get_viewport().set_input_as_handled()
 
 
-# --- Pause menu ---
+# --- Facade over the overlay components (used by Level and tests) ---
 
 func open_pause_menu() -> void:
-	get_tree().paused = true
-	_pause_menu.visible = true
-	_pause_list.active = true
-	_pause_list.index = 0
-	_pause_list.refresh()
+	pause.open()
 
 
 func close_pause_menu() -> void:
-	_pause_menu.visible = false
-	_pause_list.active = false
-	_pause_label.visible = false
-	get_tree().paused = false
+	pause.close()
 
 
 func is_pause_menu_open() -> bool:
-	return _pause_menu.visible
+	return pause.is_open()
 
 
 func pause_menu() -> MenuList:
-	return _pause_list
+	return pause.list
 
 
-func _build_pause_menu() -> void:
-	_pause_menu = _panel(Vector2(112, 80), Vector2(160, 64))
-	_pause_list = MenuList.new()
-	_pause_list.active = false
-	_pause_menu.add_child(_pause_list)
-	_pause_list.set_rows([
-		func() -> String: return tr("MENU_RESUME"),
-		func() -> String: return tr("MENU_OPTIONS"),
-		func() -> String: return tr("MENU_TO_TITLE"),
-	] as Array[Callable])
-	_pause_list.chosen.connect(_on_pause_chosen)
-	_pause_list.cancelled.connect(close_pause_menu)
-	_options = OptionsPanel.new()
-	_options.visible = false
-	_options.position = Vector2(56, 48)
-	add_child(_options)
-	_options.closed.connect(func() -> void:
-		_pause_menu.visible = true
-		_pause_list.active = true)
-
-
-func _on_pause_chosen(row: int) -> void:
-	match row:
-		0:
-			close_pause_menu()
-		1:
-			_pause_list.active = false
-			_pause_menu.visible = false
-			_options.open()
-		2:
-			close_pause_menu()
-			quit_to_title_requested.emit()
-
-
-# --- CONTINUE ---
-
-## Coin-op "CONTINUE? 9..0". Pauses the game until chosen or expired.
 func show_continue() -> void:
-	get_tree().paused = true
-	_continue_left = CONTINUE_SECONDS
-	_continue_panel.visible = true
-	_refresh_continue()
-	_continue_timer.start(1.0)
+	continue_screen.start()
 
 
 func is_continue_visible() -> bool:
-	return _continue_panel.visible
+	return continue_screen.visible
 
 
-func continue_seconds_left() -> int:
-	return _continue_left
-
-
-## Accepts the continue if allowed (credit or free play). Exposed for tests.
 func try_continue() -> bool:
-	if not _continue_panel.visible or not GameManager.can_start():
-		AudioManager.sfx(&"denied")
-		return false
-	if not GameManager.config.free_play:
-		GameManager.credits -= 1
-		EventBus.credits_changed.emit(GameManager.credits)
-	_hide_continue()
-	AudioManager.sfx(&"menu_confirm")
-	continue_chosen.emit()
-	return true
+	return continue_screen.try_continue()
 
 
-func _build_continue_screen() -> void:
-	_continue_panel = _panel(Vector2(112, 56), Vector2(160, 96))
-	var box := VBoxContainer.new()
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override(&"separation", 8)
-	_continue_panel.add_child(box)
-	var title := Label.new()
-	title.text = tr("CONTINUE_TITLE")
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-	_continue_count = Label.new()
-	_continue_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_continue_count.add_theme_font_size_override(&"font_size", 32)
-	_continue_count.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
-	box.add_child(_continue_count)
-	_continue_prompt = Label.new()
-	_continue_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(_continue_prompt)
-	_continue_timer = Timer.new()
-	_continue_timer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(_continue_timer)
-	_continue_timer.timeout.connect(_on_continue_tick)
-
-
-func _refresh_continue() -> void:
-	_continue_count.text = str(_continue_left)
-	_continue_prompt.text = tr("TITLE_PRESS_START") if GameManager.can_start() else tr("TITLE_INSERT_COIN")
-
-
-func _on_continue_tick() -> void:
-	_continue_left -= 1
-	if _continue_left < 0:
-		_hide_continue()
-		continue_expired.emit()
-		return
-	AudioManager.sfx(&"deadline_tick")
-	_refresh_continue()
-
-
-func _handle_continue_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"insert_coin"):
-		GameManager.insert_coin()
-		AudioManager.sfx(&"coin_insert")
-		_refresh_continue()
-	elif event.is_action_pressed(&"start") or event.is_action_pressed(&"ui_accept"):
-		try_continue()
-	else:
-		return
-	get_viewport().set_input_as_handled()
-
-
-func _hide_continue() -> void:
-	_continue_timer.stop()
-	_continue_panel.visible = false
-	get_tree().paused = false
-
-
-func _panel(at: Vector2, size: Vector2) -> PanelContainer:
-	var panel := UiKit.panel(self, at, size)
-	panel.visible = false
-	return panel
+func boss_bar_ratio() -> float:
+	return boss_bar.ratio()
 
 
 # --- Messages ---
@@ -337,44 +214,6 @@ func is_tally_visible() -> bool:
 
 func hide_tally() -> void:
 	_tally.visible = false
-
-
-# --- Boss bar ---
-
-func _build_boss_bar() -> void:
-	_boss_box = VBoxContainer.new()
-	_boss_box.position = Vector2(92, 36)
-	_boss_box.visible = false
-	add_child(_boss_box)
-	_boss_name = Label.new()
-	_boss_name.add_theme_color_override(&"font_color", Palette.RADICLE_RED)
-	_boss_box.add_child(_boss_name)
-	var frame := ColorRect.new()
-	frame.color = Palette.INK
-	frame.custom_minimum_size = Vector2(200, 6)
-	_boss_box.add_child(frame)
-	_boss_fill = ColorRect.new()
-	_boss_fill.color = Palette.RADICLE_RED
-	_boss_fill.size = Vector2(200, 6)
-	frame.add_child(_boss_fill)
-	EventBus.boss_started.connect(_on_boss_started)
-	EventBus.boss_health_changed.connect(_on_boss_health_changed)
-
-
-func _on_boss_started(title: String, _maximum: int) -> void:
-	_boss_name.text = title
-	_boss_fill.size.x = 200.0
-	_boss_box.visible = true
-
-
-func _on_boss_health_changed(current: int, maximum: int) -> void:
-	_boss_fill.size.x = 200.0 * current / maximum
-	if current <= 0:
-		get_tree().create_timer(1.5).timeout.connect(_boss_box.hide)
-
-
-func boss_bar_ratio() -> float:
-	return _boss_fill.size.x / 200.0 if _boss_box.visible else -1.0
 
 
 # --- Counters ---
