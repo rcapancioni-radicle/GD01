@@ -1,6 +1,6 @@
 # CLAUDE.md — GD01
 
-Action-platform 2D stile coin-op Capcom anni '80, tono **Black Tiger**. Progetto R&D in vibe coding.
+Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**), ambientato nel mondo aziendale, per **Radicle**. Tono epico e serio, divertente ma non comico. Nemici: manager; boss: i soci Roberto e Angelo (presa in giro affettuosa, mai offensiva). Progetto R&D in vibe coding.
 - Contesto: [project_context.md](project_context.md)
 - Design e decisioni: [docs/GDD.md](docs/GDD.md) (aggiornarlo quando cambia una decisione)
 
@@ -40,7 +40,8 @@ docs/          GDD e note di design
 - Componenti per composizione (nodi figli), non ereditarietà profonda.
 - FSM: ogni stato è un nodo figlio di `StateMachine`, con `enter()`, `exit()`, `update(delta)`, `physics_update(delta)`, `handle_input(event)`.
 - Collision layer con nome in `project.godot`: 1 world, 2 player, 3 enemy, 4 player_hitbox, 5 enemy_hitbox, 6 pickup, 7 ladder.
-- Codice e commenti in **inglese**, concisi; documentazione in italiano.
+- Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
+- Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
 - Testi di gioco via `tr()` con chiavi, per la localizzazione futura.
 
 ## Asset
