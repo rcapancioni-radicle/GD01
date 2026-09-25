@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://src/data/enemies/roberto.tres" id="2_data"]
@@ -7,14 +7,19 @@
 [ext_resource type="Script" path="res://src/actors/bosses/states/intro.gd" id="11_intro"]
 [ext_resource type="Script" path="res://src/actors/bosses/states/boss_idle.gd" id="12_idle"]
 [ext_resource type="Script" path="res://src/actors/bosses/states/defeated.gd" id="13_defeated"]
-[ext_resource type="Script" path="res://src/actors/bosses/roberto/quotes.gd" id="14_quotes"]
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/handshake.gd" id="15_hand"]
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/call_back.gd" id="16_call"]
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/clauses.gd" id="17_clauses"]
 [ext_resource type="Script" path="res://src/actors/bosses/roberto/lunch.gd" id="18_lunch"]
-[ext_resource type="Script" path="res://src/actors/bosses/roberto/invoices.gd" id="19_invoices"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="4_hitbox"]
-[ext_resource type="Script" path="res://src/actors/bosses/roberto/upselling.gd" id="74_upsell"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/volley.gd" id="95_volley"]
+[ext_resource type="Script" path="res://src/data/boss_shot.gd" id="96_shotscript"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/quote_high.tres" id="97_quote_high"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/quote_low.tres" id="98_quote_low"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/volley.gd" id="99_volley"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/upsell_crm.tres" id="100_upsell_crm"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/upsell_erp.tres" id="101_upsell_erp"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/rain.gd" id="102_rain"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(24, 80)
@@ -84,7 +89,14 @@ script = ExtResource("12_idle")
 script = ExtResource("13_defeated")
 
 [node name="Quotes" type="Node" parent="StateMachine"]
-script = ExtResource("14_quotes")
+script = ExtResource("95_volley")
+shots = Array[ExtResource("96_shotscript")]([ExtResource("97_quote_high"), ExtResource("98_quote_low")])
+count_phase1 = 3
+count_phase2 = 5
+interval = 0.22
+start_delay = 0.4
+bubble_key = "BOSS_ROBERTO_QUOTE"
+tell_animation = &"attack"
 
 [node name="Handshake" type="Node" parent="StateMachine"]
 script = ExtResource("15_hand")
@@ -99,7 +111,19 @@ script = ExtResource("17_clauses")
 script = ExtResource("18_lunch")
 
 [node name="Invoices" type="Node" parent="StateMachine"]
-script = ExtResource("19_invoices")
+script = ExtResource("102_rain")
+look = "invoice"
+count = 8
+interval = 0.22
+bubble_key = "BOSS_ROBERTO_INVOICE"
 
 [node name="Upselling" type="Node" parent="StateMachine"]
-script = ExtResource("74_upsell")
+script = ExtResource("99_volley")
+shots = Array[ExtResource("96_shotscript")]([ExtResource("100_upsell_crm"), ExtResource("101_upsell_erp")])
+count_phase1 = 2
+count_phase2 = 2
+interval = 0.0
+start_delay = 0.0
+recover = 0.9
+bubble_key = "BOSS_ROBERTO_UPSELL"
+tell_animation = &"attack"

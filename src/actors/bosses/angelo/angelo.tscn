@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="PackedScene" path="res://src/actors/enemies/enemy.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://src/data/enemies/angelo.tres" id="2_data"]
@@ -7,13 +7,16 @@
 [ext_resource type="Script" path="res://src/actors/bosses/states/intro.gd" id="11_intro"]
 [ext_resource type="Script" path="res://src/actors/bosses/states/boss_idle.gd" id="12_idle"]
 [ext_resource type="Script" path="res://src/actors/bosses/states/defeated.gd" id="13_defeated"]
-[ext_resource type="Script" path="res://src/actors/bosses/angelo/api_volley.gd" id="14_api"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/drop_table.gd" id="15_drop"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/suction.gd" id="16_suction"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/deploy.gd" id="17_deploy"]
-[ext_resource type="Script" path="res://src/actors/bosses/angelo/node_modules.gd" id="18_node"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/hotfix.gd" id="19_hotfix"]
 [ext_resource type="Script" path="res://src/actors/bosses/angelo/delete_platform.gd" id="73_delete"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/volley.gd" id="94_volley"]
+[ext_resource type="Script" path="res://src/data/boss_shot.gd" id="95_shotscript"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/api_get.tres" id="96_api_get"]
+[ext_resource type="Resource" path="res://src/data/boss_attacks/api_post.tres" id="97_api_post"]
+[ext_resource type="Script" path="res://src/actors/bosses/states/rain.gd" id="98_rain"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(24, 80)
@@ -68,7 +71,12 @@ script = ExtResource("12_idle")
 script = ExtResource("13_defeated")
 
 [node name="ApiVolley" type="Node" parent="StateMachine"]
-script = ExtResource("14_api")
+script = ExtResource("94_volley")
+shots = Array[ExtResource("95_shotscript")]([ExtResource("96_api_get"), ExtResource("97_api_post")])
+count_phase1 = 2
+count_phase2 = 3
+interval = 0.45
+recover = 0.4
 
 [node name="DropTable" type="Node" parent="StateMachine"]
 script = ExtResource("15_drop")
@@ -80,7 +88,13 @@ script = ExtResource("16_suction")
 script = ExtResource("17_deploy")
 
 [node name="NodeModules" type="Node" parent="StateMachine"]
-script = ExtResource("18_node")
+script = ExtResource("98_rain")
+look = "package"
+count = 7
+interval = 0.25
+fall_gravity = 300.0
+drift = 0.0
+bubble_key = "BOSS_ANGELO_NODE"
 
 [node name="Hotfix" type="Node" parent="StateMachine"]
 script = ExtResource("19_hotfix")

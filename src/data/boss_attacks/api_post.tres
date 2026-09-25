@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BossShot" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/boss_shot.gd" id="1_shot"]
+
+[resource]
+script = ExtResource("1_shot")
+look = "POST"
+token_color = Color(0.36, 0.88, 0.54, 1)
+velocity = Vector2(0, -220)
+aim_at_player = true
+fall_gravity = 420.0
+offset = Vector2(20, -60)
+sfx = &"card"

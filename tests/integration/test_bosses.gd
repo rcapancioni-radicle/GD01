@@ -204,3 +204,32 @@ func test_upselling_modules_home_in_on_the_client() -> void:
 	assert_eq(modules.size(), 2)
 	for m: BossProjectile in modules:
 		assert_gt(m.homing_turn, 0.0)
+
+
+func _projectiles() -> Array:
+	return get_tree().get_nodes_in_group(&"boss_fx").filter(func(n: Node) -> bool: return n is BossProjectile)
+
+
+func test_data_driven_volleys_and_rains_fire() -> void:
+	await _load(DATACENTER)
+	await _enter_arena()
+	level.boss.state_machine.transition_to(&"ApiVolley")
+	await wait_seconds(1.0)
+	assert_gte(_projectiles().size(), 2, "GET and POST")
+	level.boss.state_machine.transition_to(&"NodeModules")
+	await wait_seconds(2.4)
+	var packages := _projectiles().filter(func(p: BossProjectile) -> bool: return p.fall_gravity > 0.0)
+	assert_gt(packages.size(), 0, "packages falling")
+
+
+func test_roberto_quotes_and_invoices_fire() -> void:
+	await _load(EXECUTIVE)
+	await _enter_arena()
+	level.boss.state_machine.transition_to(&"Quotes")
+	await wait_seconds(1.1)
+	assert_gte(_projectiles().size(), 3, "a burst of quotes")
+	for p in _projectiles():
+		p.queue_free()
+	level.boss.state_machine.transition_to(&"Invoices")
+	await wait_seconds(1.5)
+	assert_gt(_projectiles().size(), 2, "invoices raining")

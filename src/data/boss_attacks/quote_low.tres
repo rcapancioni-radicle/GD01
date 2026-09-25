@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BossShot" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/boss_shot.gd" id="1_shot"]
+
+[resource]
+script = ExtResource("1_shot")
+look = "quote"
+velocity = Vector2(200, 0)
+offset = Vector2(22, -26)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BossShot" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/boss_shot.gd" id="1_shot"]
+
+[resource]
+script = ExtResource("1_shot")
+look = "GET"
+token_color = Color(0.22, 0.78, 0.88, 1)
+velocity = Vector2(170, 0)
+return_after = 1.1
+breaks_on_world = false
+offset = Vector2(20, -26)
+sfx = &"card"
