@@ -1,0 +1,565 @@
+"""Hand-drawn parts for the human characters (late-80s coin-op style).
+
+Letters are materials (see canvas.LETTERS), colors come from each character's
+palette, so the same parts serve the whole cast. Light comes from the right, the
+side the character faces (3/4 view). A 32x48 figure: head on rows 0-14, torso on
+16-31, legs to row 44, shoes on 45-47.
+"""
+
+# --- Head ----------------------------------------------------------------------
+# Face at (FACE_X, FACE_Y) of the canvas (plus the body bob). 13x13, the nose sticks
+# out on the right.
+FACE_X, FACE_Y = 10, 2
+FACE = """
+....SSSSS....
+..SSSSSSSSS..
+.SSSSSSSSSSl.
+.SSSSSSSSSSl.
+sSSSSSSSSSSSl
+sSSSSSSeeSSe.
+sSSSsSSoeSSe.
+sSSslsSSSSSSl
+sSSSssSSSSlsl
+.sSsSSSSSSSS.
+.sSSSSSSSmmS.
+..sSSSSSSSS..
+...ssSSSSS...
+"""
+
+# Hair: (grid, dx, dy) relative to the face origin, drawn over the face.
+HAIR = {
+    # Side-parted short hair with volume (the client, managers).
+    "short": ("""
+....hhhhhh....
+..hhHHHHHHhh..
+.hHHHiiiiHHHh.
+hHHHiiIIiHHHHh
+hHHHHHiiHHHHh.
+hHHHHHHHHhhh..
+hHHHHHhh......
+hHHHh.h.......
+hHHh..........
+hHh...........
+hh............
+""", 0, -2),
+    # Full short hair following the round skull (Roberto).
+    "round": ("""
+....hhhhhh....
+..hhHHHHHHhh..
+.hHHHHiiHHHHh.
+hHHHHiiiiHHHHh
+hHHHHHHHHHHh..
+hHHHHHhhhh....
+hHHHHh.h......
+hHHHh.........
+hHHh..........
+hHh...........
+hh............
+""", 0, -2),
+    # Receding hairline: the temples are bare, thin on top (Angelo).
+    "receding": ("""
+.....hhhh.....
+...hhHHHHh....
+..hHHHiHHh....
+.hHHHiHh......
+hHHHHh........
+hHHHh.........
+hHHh.h........
+hHHh..........
+hHh...........
+hHh...........
+hh............
+""", 0, -2),
+    # Pulled back tight (ponytail / bun are drawn by HAIR_EXTRA).
+    "tied": ("""
+....hhhhhh....
+..hhHHHHHHhh..
+.hHHHiiiiHHHh.
+hHHHHiiIiHHHHh
+hHHHHHHHHHHhh.
+hHHHHHHhhh....
+hHHHHh........
+hHHHh.........
+hHHh..........
+hHh...........
+hh............
+""", 0, -2),
+    # Bob cut to the jaw with a fringe.
+    "bob": ("""
+....hhhhhh....
+..hhHHHHHHhh..
+.hHHHiiiiHHHh.
+hHHHiiIIiHHHHh
+hHHHHHiiHHHHHh
+hHHHHHHHHHhhhh
+hHHHHhh...h...
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHh.........
+hHHHh.........
+.hhh..........
+""", 0, -2),
+    # Long hair down to the shoulders.
+    "long": ("""
+....hhhhhh....
+..hhHHHHHHhh..
+.hHHHiiiiHHHh.
+hHHHiiIIiHHHHh
+hHHHHHiiHHHHHh
+hHHHHHHHHHhhh.
+hHHHHhh...h...
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHHh........
+hHHHh.........
+hHHHh.........
+.hhh..........
+""", -1, -2),
+    # Hood up (the hoodie founder): the hood is the coat color.
+    "hood": ("""
+...JJJJJJJ....
+.JJjjjjjjjJJ..
+JjjjhhhhhhjuJ.
+JjjhHHiiHHhuJ.
+JjjhHHHHHHhh..
+JjjhHHHh......
+JjjhHh........
+Jjjuh.........
+Jjju..........
+Jjju..........
+Jjju..........
+JJjj..........
+""", -1, -2),
+    # Grey, a bit dishevelled (the PC pioneer).
+    "messy": ("""
+..h.hhhhh.h...
+.hhHHHHHHHhh..
+.hHHiiHiiHHHh.
+hHHHiIIiHHHHHh
+hHHHHHiHHHhHh.
+hHHHHHHhhh.h..
+hHHHHhh.......
+hHHHh.........
+hHHh..........
+hHh...........
+hh............
+""", 0, -2),
+}
+
+HAIR_EXTRA = {
+    "ponytail": ("""
+..hhh.
+.hHHHh
+hHHiHh
+hHHHh.
+hHHHh.
+hHHh..
+hHHh..
+hHHh..
+.hHh..
+.hHh..
+..hh..
+""", -4, 1),
+    "bun": ("""
+.hhhh.
+hHHiHh
+hHHHHh
+hHHHHh
+.hhhh.
+""", 0, -4),
+}
+
+BEARD = {
+    # Short full beard with moustache; the lips stay visible.
+    "full": ("""
+.............
+.............
+.............
+.............
+.............
+.............
+.............
+....h.......h
+...hHh....hHh
+...hHHhhHHHHh
+...hHHHHHmmHh
+....hHHHHHHh.
+.....hhhhhh..
+""", 0, 0),
+    # Long full beard (the garage founder).
+    "long": ("""
+.............
+.............
+.............
+.............
+.............
+.............
+.............
+....h.......h
+...hHh....hHh
+...hHHhhHHHHh
+...hHHHHHmmHh
+...hHHHHHHHh.
+...hHHiHHHHh.
+....hHHHHHh..
+.....hhhhh...
+""", 0, 0),
+}
+
+GLASSES = {
+    # Thin rectangular frames: a top bar and the rims, the eyes stay visible.
+    "square": ("""
+......ggggggg
+......gG.gG.g
+""", 0, 5),
+    # Round frames.
+    "round": ("""
+.......gg.gg.
+......gG.gG.g
+.......gg.gg.
+""", 0, 5),
+    # Big 70s/80s frames with tinted lenses.
+    "big": ("""
+.....gggggggg
+.....gGG.gGG.
+.....gGGggGGg
+""", 0, 5),
+}
+
+# Back of the head (ladder view), 12x13 at (FACE_X, FACE_Y).
+HEAD_BACK = """
+...hhhhhh...
+.hhHHHHHHhh.
+hHHHHiiHHHHh
+hHHHHiiHHHHh
+hHHHHHHHHHHh
+hHHHHHHHHHHh
+sHHHHHHHHHHs
+SHHHHHHHHHHS
+sHHHHHHHHHHs
+.hHHHHHHHHh.
+.hhHHHHHHhh.
+...hSSSSh...
+....sSSs....
+"""
+PONYTAIL_BACK = """
+.hh.
+hHHh
+hHih
+hHHh
+hHHh
+.hh.
+"""
+
+# --- Torsos (14 wide, rows 15-30), at (TORSO_X, TORSO_Y) ------------------------
+TORSO_X, TORSO_Y = 9, 15
+TORSO = {
+    # Jacket, white shirt and tie.
+    "suit": """
+.....sSSSs....
+...jjwxwtwjj..
+.JjjjjwxtTjjuj
+JjjjjjjWttjjuv
+JjjjjjjjtTjjuv
+JjjjjjJjTtJjuv
+JjjjjjjJjtJjuv
+JjjjjjjjJjjjuv
+JjjjjjjjjyjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjyjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+PJjjjjjjjjjjjJ
+PPJJjjjjjjjjJp
+.PPPJJJJJJJJpp
+""",
+    # Jacket over a blouse, no tie.
+    "blazer": """
+.....sSSSs....
+...jjwxxwwjj..
+.JjjjjwxwWjjuj
+JjjjjjjwWjjjuv
+JjjjjjjJwJjjuv
+JjjjjjjjJjjjuv
+JjjjjjjjjjjjuJ
+JjjjjjjjjyjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjyjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+.JjjjjjjjjjjjJ
+.JJjjjjjjjjjJJ
+..JJJJJJJJJJJ.
+..............
+""",
+    # Fitted jacket with a waist (women).
+    "blazer_f": """
+.....sSSSs....
+...jjwxxwwjj..
+.JjjjjwxwWjjuj
+JjjjjjjwWjjjuv
+JjjjjjjJwJjjuv
+JjjjjjjjJjjjuv
+.JjjjjjjjjjjuJ
+.JjjjjjjjyjjuJ
+..JjjjjjjjjjJ.
+..JjjjjjjyjjJ.
+..JjjjjjjjjjJ.
+.JjjjjjjjjjjuJ
+.JjjjjjjjjjjjJ
+JJjjjjjjjjjjjJ
+.JJJJJJJJJJJJ.
+..............
+""",
+    # Black blazer open on a white shirt, no tie (Roberto at 32x48).
+    "open": """
+.....sSSSs....
+...jjwxxxwjj..
+.JjjjjwxxxWjuj
+JjjjjjwxxxWjuv
+JjjjjjjwxxWjuv
+JjjjjjjwxxWjuv
+JjjjjjjJwxWjuv
+JjjjjjjjwxWjuv
+JjjjjjjjwxWjuJ
+JjjjjjjjwxWjuJ
+JjjjjjjJwWJjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+PJjjjjjjjjjjjJ
+PPJJjjjjjjjjJp
+.PPPJJJJJJJJpp
+""",
+    # Shirt with lanyard and badge (Angelo). Garment = the shirt color.
+    "shirt": """
+.....sSSSs....
+...jjjuSSujj..
+.JjjrjjuujrjuJ
+JjjjjrjjjrjjuJ
+JjjjjjrjrjjjuJ
+JjjjjjjrjjjjuJ
+JjjjjjDDDjjjuJ
+JjjjjjDrDjjjuJ
+JjjjjjDDDjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+PPPPPPPPPPPPPP
+PPPPPPPPyPPPPp
+.PPPPPPPPPPPpp
+""",
+    # Sweater / turtleneck.
+    "sweater": """
+....JjjjjuJ...
+...Jjjjjjjuj..
+.JjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+JJJjjjjjjjjjJJ
+PPJJJJJJJJJJJp
+.PPPPPPPPPPPpp
+""",
+    # Hoodie with pocket and strings.
+    "hoodie": """
+.....JjjjJ....
+...JjjWjWjuj..
+.JjjjjjWjWjjuJ
+JjjjjjjWjWjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjJJJJJJjuJ
+JjjjjJjjjjJjuJ
+JjjjjJjjjjJjuJ
+JjjjjjJJJJjjuJ
+JJjjjjjjjjjjuJ
+JJJJJJJJJJJJJJ
+PPPPPPPPPPPPPp
+.PPPPPPPPPPPpp
+""",
+    # Leather jacket open on a dark t-shirt.
+    "leather": """
+.....sSSSs....
+...jjWWWWWjj..
+.JjjjWWWWWjjuv
+JjjjjjWWWWjjuv
+JjjjjjWWWWjjuv
+JjjjjjWWWWjjuv
+JjjjjjjWWWjjuv
+JjjjjjjWWjjjuv
+JjjjjjjjWjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+PJjjjjjjjjjjjJ
+PPJJJJJJJJJJJp
+.PPPPPPPPPPPpp
+""",
+    # Casual work shirt, buttoned (the garage founder).
+    "work": """
+.....sSSSs....
+...jjuSSujj...
+.JjjjjuWujjjuJ
+JjjjjjjWjjjjuJ
+JjjjjjjyjjjjuJ
+JjjJJjjWjjjjuJ
+JjjjjjjyjjjjuJ
+JjjjjjjWjjjjuJ
+JjjjjjjyjjjjuJ
+JjjjjjjWjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+PPPPPPPPPPPPPP
+PPPPPPPPyPPPPp
+.PPPPPPPPPPPpp
+""",
+    # Uniform with gold buttons and stripes (the admiral).
+    "uniform": """
+.....sSSSs....
+...jjwxxwwjj..
+.JjjjjwxwWjjuj
+JyyjjjjwWjjjuv
+JjjjjjjJjJjjuv
+JjjjjjyjjyjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjyjjyjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjyjjyjjuJ
+JjjjjjjjjjjjuJ
+JJjjjjjjjjjjuJ
+.JjjjjjjjjjjjJ
+.JJjjjjjjjjjJJ
+..JJJJJJJJJJJ.
+..............
+""",
+    # High-necked 19th-century dress bodice with a lace collar.
+    "dress": """
+.....wxxxw....
+...jjjwxwjjj..
+.JjjjjjwjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjyjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjyjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjyjjjjuJ
+JJjjjjjjjjjjuJ
+.JjjjjjjjjjjJ.
+.JJjjjjjjjjjJ.
+..JJjjjjjjJJ..
+..JjjjjjjjjjJ.
+.JjjjjjjjjjjjJ
+.JjjjjjjjjjjuJ
+""",
+}
+
+# Back of the torso (ladder view), 14x16.
+TORSO_BACK = """
+.....sSSSs....
+...jjjjjjjjj..
+.JjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjjjjjjuJ
+JjjjjjjJjjjjuJ
+JjjjjjjJjjjjuJ
+JjjjjjjJjjjjuJ
+JjjjjjjJjjjjuJ
+JJjjjjjJjjjjuJ
+PJjjjjjJjjjjjJ
+PPJJjjJ.JjjjJp
+.PPPJJ...JJJpp
+"""
+
+# Pencil skirt to the knee (from the hip line), at (TORSO_X - 1, 29).
+SKIRT = """
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+..JJJJJJJJJJJJJ.
+"""
+# Long dress skirt down to the ankles (the first programmer).
+SKIRT_LONG = """
+.PPPPPPPPPPPPPp.
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JjjjjjjjjjjjjjuJ
+JJjjjjjjjjjjjjuJ
+.JJJJJJJJJJJJJJ.
+"""
+
+# --- Shoes and props -----------------------------------------------------------
+# Shoes facing right; the ankle anchor is at column 2, row 0.
+SHOE = {
+    "flat": """
+.bbbb...
+bbbbBBb.
+bbbbbbnb
+""",
+    "toe": """
+.bbb.
+bbbbb
+.bbBb
+..bbn
+""",
+}
+
+PROPS = {
+    # Briefcase: dark leather, Radicle-red band, gold clasp. Handle anchor at (3, 0).
+    "briefcase": ("""
+..cCCc..
+..c..c..
+cCCCCCCc
+CKkkkkkC
+CkkkkkkC
+rRRRRRRr
+CkkYykkC
+CkkkkkkC
+cCCCCCCc
+""", 3, 0),
+    # A spreadsheet printout. Anchor (1, 1).
+    "sheet": ("""
+ddddddd
+dDfDfDd
+dDDDDDd
+dDfDfDd
+dDDDDDd
+dDfDfDd
+ddddddd
+""", 1, 1),
+}

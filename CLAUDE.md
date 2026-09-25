@@ -155,6 +155,11 @@ docs/          GDD e note di design
 
 ## Asset
 - Asset placeholder generati da `tools/gen_placeholders.sh` con ImageMagick; rigenerabili, mai modificati a mano.
+- **Personaggi disegnati a mano** (stile coin-op fine anni '80) in `tools/pixelart/`: `parts.py` (teste, capelli,
+  barbe, occhiali, busti, gonne, scarpe, oggetti come griglie di lettere-materiale), `figures.py` (pose per
+  articolazioni, palette per personaggio, cast 32×48), `bosses.py` (Angelo e Roberto nativi 64×96), `canvas.py`
+  (lettere → materiali, arti ombreggiati, contorno). `gen_placeholders.sh` chiama `figures.py`; anteprima ingrandita:
+  `tools/pixelart/figures.py client --preview <dir>`. Luce da destra (il lato verso cui guardano).
 - **Contratto di sostituzione:** `assets/sprites/sprites.json` dichiara, per ogni sprite sheet, path, `frame_size` e
   animazioni (indici dei frame, fps, loop). `SpriteSheets.get_frames(&"id")` costruisce gli `SpriteFrames`.
   L'arte definitiva sostituisce i PNG mantenendo layout e dimensioni; `test_sprite_sheets.gd` verifica la coerenza.
