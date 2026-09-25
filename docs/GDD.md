@@ -32,7 +32,7 @@ Filo conduttore: **i dati**. Nella zona A i dati del cliente sono sparsi e corro
 chiavette USB). Il cliente li raccoglie come **record** lungo il livello; nella zona B li porta al cuore di Radicle,
 **il Database**, dove confluiscono e finalmente si mettono in ordine.
 
-Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il messaggio promozionale e il sito di Radicle.
+Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO… E FATTURATO"**, poi il messaggio promozionale e il sito di Radicle.
 
 ## 2. Decisioni prese
 
@@ -116,7 +116,7 @@ Radicle sviluppa su database relazionale e low-code, quindi il DB è il cuore de
 - **Il Database al centro:** i dati del cliente, raccolti e messi in ordine, sono il vero premio della partita.
 - **Messaggio di fondo:** il caos (Excel, carta, dati persi) è il vero nemico; database e gestionali Radicle sono la soluzione.
 - **Biglietti da visita** Radicle come arma secondaria.
-- **Finale:** contratto firmato, "PROGETTO CONSEGNATO", tally del punteggio, claim e sito di Radicle.
+- **Finale:** contratto firmato, "PROGETTO CONSEGNATO… E FATTURATO", tally del punteggio, claim e sito di Radicle.
 - Tutti i testi vivono in un file dati (`src/data/`) per poterli rivedere senza toccare il codice.
 
 ## 4. Personaggi

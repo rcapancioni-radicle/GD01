@@ -1,6 +1,6 @@
 # CLAUDE.md — GD01
 
-Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**), ambientato nel mondo aziendale e IT. Gioco **promozionale** per pubblico esterno di **Radicle** (software house di gestionali: ERP, CRM, database, backup). Protagonista: un cliente che vuole acquistare il software. Nemici: manager; boss separati: i soci Angelo e Roberto (presa in giro affettuosa, mai offensiva). Icone della Silicon Valley solo come omaggi non nominati. Tono epico e serio, divertente ma non comico. Progetto R&D in vibe coding.
+Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**), ambientato nel mondo aziendale e IT. Gioco **promozionale** per pubblico esterno di **Radicle** (software house di gestionali: ERP, CRM, database, backup). Protagonista: un cliente che vuole acquistare il software. Nemici: manager; boss separati: i soci Angelo e Roberto (Angelo: database-first, anti framework JS; Roberto: il commerciale che vive per fatturare; presa in giro affettuosa, mai offensiva). Icone della Silicon Valley solo come omaggi non nominati. Tono epico e serio, divertente ma non comico. Progetto R&D in vibe coding.
 - Contesto: [project_context.md](project_context.md)
 - Design e decisioni: [docs/GDD.md](docs/GDD.md) (aggiornarlo quando cambia una decisione)
 
@@ -42,7 +42,7 @@ docs/          GDD e note di design
 - Collision layer con nome in `project.godot`: 1 world, 2 player, 3 enemy, 4 player_hitbox, 5 enemy_hitbox, 6 pickup, 7 ladder.
 - Codice e commenti in **inglese**, concisi; documentazione in italiano; testi di gioco in italiano con gergo corporate in inglese.
 - Testi di brand Radicle (claim, servizi, frasi dei colleghi) solo nei file dati, mai negli script.
-- **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, colori, termini proprietari come PL/SQL) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
+- **Vincolo brand:** mai citare Oracle o APEX (nomi, loghi, termini proprietari come PL/SQL), né nomi o loghi di framework JS (Angular, React…) in codice, testi o asset. Il database resta protagonista ma in forma generica (SQL standard, cilindro DB).
 - Testi di gioco via `tr()` con chiavi, per la localizzazione futura.
 
 ## Asset
