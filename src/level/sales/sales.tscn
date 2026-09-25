@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://src/level/level_base.tscn" id="1_base"]
 
-[node name="Executive" instance=ExtResource("1_base")]
-level_id = &"executive"
-map_path = "res://src/data/levels/executive.txt"
+[node name="Sales" instance=ExtResource("1_base")]
+level_id = &"sales"
+map_path = "res://src/data/levels/sales.txt"
 exit_mode = 2
 tally_title_key = "TALLY_ROBERTO"

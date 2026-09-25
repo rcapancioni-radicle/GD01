@@ -15,7 +15,7 @@ const FINALE := "res://src/ui/finale/finale.tscn"
 ## Each partner's floor (the order is up to the player).
 const BRANCHES := {
 	&"angelo": "res://src/level/datacenter/datacenter.tscn",
-	&"roberto": "res://src/level/executive/executive.tscn",
+	&"roberto": "res://src/level/sales/sales.tscn",
 }
 
 

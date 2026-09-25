@@ -13,7 +13,7 @@ extends RefCounted
 ##
 ## Directives:
 ##   @name <translation key>            @deadline <seconds>
-##   @theme <lobby|office|archive|radicle|datacenter|executive> <first column>
+##   @theme <lobby|office|archive|radicle|datacenter|sales> <first column>
 ##   @arena <first col> <last col>      boss arena (the boss entity stands inside)
 ##   @spawner <col> <row> <entity char> <interval s> <max alive>
 
@@ -53,7 +53,7 @@ const THEME_TILES := {
 	&"archive": {"floor": TILE_FLOOR_ARCHIVE, "wall": TILE_WALL_ARCHIVE, "platform": TILE_SHELF},
 	&"radicle": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
 	&"datacenter": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
-	&"executive": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
+	&"sales": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
 }
 
 var rows: PackedStringArray = []

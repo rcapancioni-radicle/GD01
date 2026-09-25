@@ -19,7 +19,7 @@ const THEME_LOOK := {
 	&"archive": {"ambient": Color(0.4, 0.4, 0.47), "backdrop": &"WallArchive", "music": &"zone_a"},
 	&"radicle": {"ambient": Color(0.52, 0.52, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
 	&"datacenter": {"ambient": Color(0.4, 0.5, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
-	&"executive": {"ambient": Color(0.8, 0.68, 0.6), "backdrop": &"WindowsOffice", "music": &"radicle"},
+	&"sales": {"ambient": Color(0.8, 0.68, 0.6), "backdrop": &"WindowsOffice", "music": &"radicle"},
 }
 ## What the elevator does: level 1 shows the tally then the boss choice, the
 ## hub goes straight to the choice, a partner's floor returns (hub or finale).

@@ -2,7 +2,7 @@ extends GutTest
 ## The two partners as peer bosses: arena, phases, defeat, rewards, resets.
 
 const DATACENTER := preload("res://src/level/datacenter/datacenter.tscn")
-const EXECUTIVE := preload("res://src/level/executive/executive.tscn")
+const SALES := preload("res://src/level/sales/sales.tscn")
 
 var level: Level
 
@@ -61,7 +61,7 @@ func test_entering_the_arena_starts_the_fight() -> void:
 
 
 func test_phase_two_below_half_health() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	await _enter_arena()
 	var hit := Hitbox.new()
 	hit.damage = level.boss.health.max_health / 2
@@ -86,7 +86,7 @@ func test_defeating_angelo_releases_the_software_and_grants_select() -> void:
 
 
 func test_defeating_roberto_signs_the_contract_and_grants_the_shield() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	await _enter_arena()
 	level.boss.health.kill()
 	await wait_physics_frames(200)
@@ -119,7 +119,7 @@ func test_losing_a_life_in_the_arena_resets_the_fight() -> void:
 
 
 func test_roberto_is_untouchable_behind_his_clauses() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	await _enter_arena()
 	var clause := ClauseBarrier.new()
 	level.boss.spawn(clause, level.boss.global_position + Vector2(-40, 0))
@@ -131,7 +131,7 @@ func test_roberto_is_untouchable_behind_his_clauses() -> void:
 
 
 func test_handshake_takes_budget() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	GameManager.add_budget(100)
 	var grab: Hitbox = level.boss.get_node("%GrabHitbox")
 	level.player.hurtbox.receive(grab)
@@ -196,7 +196,7 @@ func test_delete_removes_the_nearest_platform() -> void:
 
 
 func test_upselling_modules_home_in_on_the_client() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	await _enter_arena()
 	level.boss.state_machine.transition_to(&"Upselling")
 	await wait_physics_frames(2)
@@ -223,7 +223,7 @@ func test_data_driven_volleys_and_rains_fire() -> void:
 
 
 func test_roberto_quotes_and_invoices_fire() -> void:
-	await _load(EXECUTIVE)
+	await _load(SALES)
 	await _enter_arena()
 	level.boss.state_machine.transition_to(&"Quotes")
 	await wait_seconds(1.1)

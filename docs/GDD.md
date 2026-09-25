@@ -319,7 +319,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 - **Angelo (Data Center, davanti al Database):** API REST (`GET` a boomerang, `POST` a parabola), DROP TABLE
   (cratere con scintille, poi il pavimento torna), "la logica sta nel DB" (risucchio); fase 2: DEPLOY 3-2-1 con
   onda d'urto da saltare, pioggia di `node_modules`, Hotfix sotto il 30% (interrompibile colpendolo).
-- **Roberto (piano direzionale, sala riunioni):** preventivi a raffica, stretta di mano (danno + ruba 30 di budget),
+- **Roberto (ufficio commerciale, sala riunioni):** preventivi a raffica, stretta di mano (danno + ruba 30 di budget),
   "ti chiamo io" (sparisce e ricompare dall'altro lato), clausole (si infila gli occhiali: due pergamene da rompere,
   intoccabile finché stanno in piedi), pranzo di lavoro (intoccabile, ma lascia una patch); fase 2: fatture dal cielo.
 - **Ricompense incrociate:** battere Angelo dà Radicle DB (SELECT); battere Roberto dà il **Contratto firmato**
@@ -353,7 +353,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
    Roberto affiancati e della stessa dimensione. Il boss già sconfitto appare con il timbro "RILASCIATO" o "FIRMATO".
 5. **Ramo Angelo: Data Center**: rack come piattaforme, radici luminose, COMMIT → **boss Angelo** davanti al grande Database.
    Vittoria → "SOFTWARE RILASCIATO" e ritorno all'atrio.
-6. **Ramo Roberto: piano direzionale**: corridoi vetrati, sale d'attesa, COMMIT → **boss Roberto** nella sala riunioni.
+6. **Ramo Roberto: ufficio commerciale**: corridoi vetrati, sale d'attesa, COMMIT → **boss Roberto** nella sala riunioni.
    Vittoria → "CONTRATTO FIRMATO" e ritorno all'atrio.
 7. **Finale congiunto** (dopo entrambe le vittorie): i due soci insieme davanti al Database, i record raccolti
    scorrono lungo le radici, "PROGETTO CONSEGNATO… E FATTURATO", tally (punti, budget, dati migrati %) e messaggio promozionale.

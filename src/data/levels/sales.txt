@@ -1,7 +1,7 @@
-; Executive floor: Roberto's meeting room. Arena 52-83.
-@name EXECUTIVE_NAME
+; Sales office: Roberto's meeting room. Arena 52-83.
+@name SALES_NAME
 @deadline 180
-@theme executive 0
+@theme sales 0
 @spawner 38 5 c 10 1
 @arena 52 83
 ####################################################################################

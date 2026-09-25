@@ -182,6 +182,34 @@ person() {
   magick "${a[@]}" "PNG32:$out"
 }
 
+# person_back OUT POSE SUIT SKIN HAIR PANTS  -> the character seen from behind on a ladder
+#   POSE : climb0 | climb1 (arms and legs alternate)
+#   HAIR : color, optionally "ponytail:" (the tail hangs on the back)
+person_back() {
+  local out=$1 pose=$2 suit=$3 skin=$4 hair=$5 pants=$6 tail=0 skirt=""
+  [[ $hair == ponytail:* ]] && tail=1 && hair=${hair#ponytail:}
+  if [[ $pants == skirt:* ]]; then skirt=${pants#skirt:}; pants="#2A2A30"; fi
+  [[ $hair == *:* ]] && hair=${hair#*:}
+  local la=4 ra=8 ll=44 rl=40   # arm tops and leg bottoms (climb0: left hand up, right foot up)
+  [[ $pose == climb1 ]] && la=8 && ra=4 && ll=40 && rl=44
+  local a=(-size 32x48 xc:none +antialias)
+  # Legs and shoes
+  a+=(-fill "$pants" -draw "rectangle 10,32 15,$ll" -draw "rectangle 16,32 21,$rl")
+  a+=(-fill "$SHOES" -draw "rectangle 10,$((ll+1)) 15,$((ll+3))" -draw "rectangle 16,$((rl+1)) 21,$((rl+3))")
+  [[ -n $skirt ]] && a+=(-fill "$skirt" -draw "polygon 9,31 22,31 23,38 8,38")
+  # Back of the jacket with the vent, shoulders
+  a+=(-fill "$suit" -draw "rectangle 9,15 22,31" -fill "$SHADE" -draw "rectangle 15,20 16,31" -draw "rectangle 9,15 10,31")
+  # Arms raised to the rungs, hands on top
+  a+=(-fill "$suit" -draw "rectangle 7,$la 9,17" -draw "rectangle 22,$ra 24,17")
+  a+=(-fill "$skin" -draw "rectangle 7,$((la-2)) 9,$((la-1))" -draw "rectangle 22,$((ra-2)) 24,$((ra-1))")
+  # Back of the head: all hair, neck and ears in skin
+  a+=(-fill "$skin" -draw "rectangle 14,13 17,15" -draw "point 11,8" -draw "point 20,8")
+  a+=(-fill "$hair" -draw "rectangle 12,3 19,12" -draw "rectangle 13,2 18,2" -fill "$SHADE" -draw "rectangle 12,4 12,12")
+  a+=(-fill "$LIGHT" -draw "rectangle 15,3 17,3")
+  [[ $tail == 1 ]] && a+=(-fill "$hair" -draw "rectangle 15,12 16,19" -draw "rectangle 14,13 17,14")
+  magick "${a[@]}" "PNG32:$out"
+}
+
 # strip OUT FRAME...  -> horizontal sprite sheet
 strip() { local out=$1; shift; magick "$@" +repage +append +repage "PNG32:$out"; }
 
@@ -202,7 +230,10 @@ outline_sheet() {
 mkdir -p assets/sprites/{player,enemies,bosses,npc,deco,pickups} assets/tiles assets/backgrounds assets/brand
 
 # --- Player: the client ----------------------------------------------------
-client() { person "$1" "$2" "#2B3A55" "$WHITE" "#3E6FB0" "$SKIN" "#4A3222" none none "#2B3A55" jacket briefcase; }
+client() {
+  if [[ $2 == climb* ]]; then person_back "$1" "$2" "#2B3A55" "$SKIN" "#4A3222" "#2B3A55"; return; fi
+  person "$1" "$2" "#2B3A55" "$WHITE" "#3E6FB0" "$SKIN" "#4A3222" none none "#2B3A55" jacket briefcase
+}
 frames=()
 for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt crouch crouch_swing climb0 climb1; do
   client "$TMP/client_$pose.png" $pose; frames+=("$TMP/client_$pose.png")
@@ -210,7 +241,10 @@ done
 strip assets/sprites/player/client.png "${frames[@]}"
 
 # --- Player: the client (woman) --------------------------------------------
-client_f() { person "$1" "$2" "#2E4A5A" "$WHITE" none "$SKIN" "ponytail:#5A3522" none none "#2E4A5A" jacket briefcase; }
+client_f() {
+  if [[ $2 == climb* ]]; then person_back "$1" "$2" "#2E4A5A" "$SKIN" "ponytail:#5A3522" "skirt:#24404E"; return; fi
+  person "$1" "$2" "#2E4A5A" "$WHITE" none "$SKIN" "ponytail:#5A3522" none none "skirt:#24404E" jacket briefcase
+}
 frames=()
 for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt crouch crouch_swing climb0 climb1; do
   client_f "$TMP/clientf_$pose.png" $pose; frames+=("$TMP/clientf_$pose.png")

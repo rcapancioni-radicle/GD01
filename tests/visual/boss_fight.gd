@@ -2,7 +2,7 @@ extends Node
 ## Visual check for M5: the client (invulnerable) stands in an arena and swings
 ## now and then while the boss cycles through his attacks. Prints state changes.
 ## godot --path . res://tests/visual/boss_fight.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 1800
-## Set `branch` to &"roberto" for the executive floor (or pass -- roberto on the command line).
+## Set `branch` to &"roberto" for the sales office (or pass -- roberto on the command line).
 
 @export var branch: StringName = &"angelo"
 
