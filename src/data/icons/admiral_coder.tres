@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IconData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/icon_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"admiral_coder"
+sprite_id = &"admiral_coder"
+name_key = "ICON_ADMIRAL_NAME"
+tip_key = "ICON_ADMIRAL_TIP"
+reward = &"patch"
+reward_count = 1
+score = 500

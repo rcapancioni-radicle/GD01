@@ -26,6 +26,7 @@ var _options: OptionsPanel
 @onready var _angelo: AnimatedSprite2D = %Angelo
 @onready var _roberto: AnimatedSprite2D = %Roberto
 @onready var _client: AnimatedSprite2D = %Client
+@onready var _client_f: AnimatedSprite2D = %ClientF
 @onready var _blink_timer: Timer = %BlinkTimer
 @onready var _tell_timer: Timer = %TellTimer
 
@@ -33,7 +34,7 @@ var _options: OptionsPanel
 func _ready() -> void:
 	get_tree().paused = false
 	GameManager.attract_mode = false
-	for pair: Array in [[_angelo, &"angelo"], [_roberto, &"roberto"], [_client, &"client"]]:
+	for pair: Array in [[_angelo, &"angelo"], [_roberto, &"roberto"], [_client, &"client"], [_client_f, &"client_f"]]:
 		var sprite: AnimatedSprite2D = pair[0]
 		sprite.sprite_frames = SpriteSheets.get_frames(pair[1])
 		sprite.play(&"idle")
@@ -95,11 +96,22 @@ func menu() -> MenuList:
 	return _menu
 
 
+## GIOCA: first choose the client (he or she), then the run starts.
 func _try_start() -> void:
-	if SceneLoader.is_busy() or not GameManager.new_game():
+	if SceneLoader.is_busy() or not GameManager.can_start():
 		AudioManager.sfx(&"denied")
 		return
-	_client.play(&"attack")
+	_menu.active = false
+	var select := CharacterSelect.new()
+	add_child(select)
+	select.chosen.connect(_start_run)
+	select.tree_exited.connect(func() -> void: _menu.active = true)
+
+
+func _start_run(skin: StringName) -> void:
+	if not GameManager.new_game():
+		return
+	(_client if skin == &"client" else _client_f).play(&"attack")
 	AudioManager.music(&"")
 	if change_scene_on_start:
 		SceneLoader.change_scene(Scenes.LEVEL_1)

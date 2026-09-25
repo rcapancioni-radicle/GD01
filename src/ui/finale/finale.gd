@@ -49,7 +49,7 @@ func _ready() -> void:
 	_sprite(&"angelo", Vector2(84, 152))
 	_roberto = _sprite(&"roberto", Vector2(300, 152))
 	_roberto.flip_h = true
-	_client = _sprite(&"client", Vector2(150, 176))
+	_client = _sprite(GameManager.client_skin, Vector2(150, 176))
 	_line = _label("", Vector2(0, 8), Color.WHITE, 8)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_line.size = Vector2(344, 24)

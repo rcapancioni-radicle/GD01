@@ -45,7 +45,7 @@ func _ready() -> void:
 	goal.size = Vector2(352, 24)
 	add_child(goal)
 	var client := AnimatedSprite2D.new()
-	client.sprite_frames = SpriteSheets.get_frames(&"client")
+	client.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
 	client.play(&"walk")
 	client.position = Vector2(192, 196)
 	add_child(client)

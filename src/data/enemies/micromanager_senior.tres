@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://src/data/drop_entry.gd" id="2_drop"]
+
+[sub_resource type="Resource" id="Drop_budget"]
+script = ExtResource("2_drop")
+kind = &"budget"
+chance = 1.0
+count = 4
+
+[sub_resource type="Resource" id="Drop_patch"]
+script = ExtResource("2_drop")
+kind = &"patch"
+chance = 0.35
+count = 1
+
+[resource]
+script = ExtResource("1_data")
+id = &"micromanager_senior"
+sprite_id = &"micromanager_senior"
+max_health = 7
+score = 400
+contact_damage = 1
+move_speed = 34.0
+chase_speed = 70.0
+detection_range = 150.0
+attack_range = 26.0
+knockback_scale = 1.0
+hurt_time = 0.25
+bubble_key = "BUBBLE_GOT_A_MINUTE"
+drops = Array[ExtResource("2_drop")]([SubResource("Drop_budget"), SubResource("Drop_patch")])

@@ -81,21 +81,24 @@
       "walk": {
         "frames": [
           0,
-          1
+          1,
+          2,
+          3
         ],
-        "fps": 4,
+        "fps": 6,
         "loop": true
       },
       "attack": {
         "frames": [
-          2
+          4,
+          5
         ],
-        "fps": 1,
+        "fps": 8,
         "loop": false
       },
       "hurt": {
         "frames": [
-          3
+          6
         ],
         "fps": 1,
         "loop": false
@@ -112,21 +115,24 @@
       "walk": {
         "frames": [
           0,
-          1
+          1,
+          2,
+          3
         ],
-        "fps": 4,
+        "fps": 6,
         "loop": true
       },
       "attack": {
         "frames": [
-          2
+          4,
+          5
         ],
-        "fps": 1,
+        "fps": 8,
         "loop": false
       },
       "hurt": {
         "frames": [
-          3
+          6
         ],
         "fps": 1,
         "loop": false
@@ -181,9 +187,10 @@
       },
       "attack": {
         "frames": [
+          2,
           3
         ],
-        "fps": 1,
+        "fps": 8,
         "loop": false
       },
       "hurt": {
@@ -219,9 +226,10 @@
       },
       "attack": {
         "frames": [
+          2,
           3
         ],
-        "fps": 1,
+        "fps": 8,
         "loop": false
       },
       "hurt": {
@@ -751,6 +759,252 @@
         ],
         "fps": 1,
         "loop": false
+      }
+    }
+  },
+  "client_f": {
+    "path": "res://assets/sprites/player/client_f.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          6,
+          7
+        ],
+        "fps": 12,
+        "loop": false
+      },
+      "jump": {
+        "frames": [
+          8
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          9
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "crouch": {
+        "frames": [
+          10
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "crouch_attack": {
+        "frames": [
+          10,
+          11
+        ],
+        "fps": 12,
+        "loop": false
+      },
+      "climb": {
+        "frames": [
+          12,
+          13
+        ],
+        "fps": 6,
+        "loop": true
+      }
+    }
+  },
+  "micromanager_f": {
+    "path": "res://assets/sprites/enemies/micromanager_f.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 6,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          6
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
+  },
+  "excel_keeper_f": {
+    "path": "res://assets/sprites/enemies/excel_keeper_f.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 6,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          6
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
+  },
+  "micromanager_senior": {
+    "path": "res://assets/sprites/enemies/micromanager_senior.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 6,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          6
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
+  },
+  "manager_in_call_f": {
+    "path": "res://assets/sprites/enemies/manager_in_call_f.png",
+    "frame_size": [
+      32,
+      32
+    ],
+    "animations": {
+      "fly": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      },
+      "hurt": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
+  },
+  "admiral_coder": {
+    "path": "res://assets/sprites/npc/admiral_coder.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "frozen": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "idle": {
+        "frames": [
+          1,
+          2
+        ],
+        "fps": 2,
+        "loop": true
+      }
+    }
+  },
+  "first_programmer": {
+    "path": "res://assets/sprites/npc/first_programmer.png",
+    "frame_size": [
+      32,
+      48
+    ],
+    "animations": {
+      "frozen": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "idle": {
+        "frames": [
+          1,
+          2
+        ],
+        "fps": 2,
+        "loop": true
       }
     }
   }

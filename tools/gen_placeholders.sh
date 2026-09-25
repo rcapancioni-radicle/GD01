@@ -29,7 +29,7 @@ LIGHT="#FFFFFF33"     # small highlights
 person() {
   local out=$1 pose=$2 suit=$3 shirt=$4 tie=$5 skin=$6 hair=$7 beard=$8 glasses=$9
   local pants=${10} style=${11} prop=${12}
-  local dy=0 lx=0 rx=0 legs_top=32 legs_bot=44 torso_bot=31 arm=down hurt=0 hooked=0
+  local dy=0 lx=0 rx=0 legs_top=32 legs_bot=44 torso_bot=31 arm=down hurt=0 hooked=0 hl_row=2
   case $pose in
     idle1) dy=1 ;;
     walk0) lx=-2; rx=2 ;;
@@ -55,12 +55,15 @@ person() {
   fi
 
   local a=(-size 32x48 xc:none +antialias)
-  local y=$dy
+  local y=$dy skirt=""
+  if [[ $pants == skirt:* ]]; then skirt=${pants#skirt:}; pants="#2A2A30"; fi
   # Legs and shoes
   a+=(-fill "$pants" -draw "rectangle $((10+lx)),$legs_top $((15+lx)),$legs_bot")
   a+=(-fill "$pants" -draw "rectangle $((16+rx)),$legs_top $((21+rx)),$legs_bot")
   a+=(-fill "$SHOES" -draw "rectangle $((9+lx)),$((legs_bot+1)) $((15+lx)),$((legs_bot+3))")
   a+=(-fill "$SHOES" -draw "rectangle $((16+rx)),$((legs_bot+1)) $((22+rx)),$((legs_bot+3))")
+  # Skirt over the (dark tights) legs
+  [[ -n $skirt ]] && a+=(-fill "$skirt" -draw "polygon 9,$torso_bot 22,$torso_bot 23,$((torso_bot+7)) 8,$((torso_bot+7))")
   # Torso
   local torso=$suit; [[ $style != jacket ]] && torso=$shirt
   a+=(-fill "$torso" -draw "rectangle 9,$((15+y)) 22,$torso_bot")
@@ -81,7 +84,26 @@ person() {
   # Head
   a+=(-fill "$skin" -draw "rectangle 14,$((13+y)) 17,$((15+y))")
   a+=(-fill "$skin" -draw "rectangle 12,$((4+y)) 19,$((13+y))")
-  if [[ $hair == receding:* ]]; then
+  local back_hair=""
+  case $hair in
+    ponytail:*|bob:*|long:*|bun:*) back_hair=${hair%%:*}; hair=${hair#*:} ;;
+  esac
+  if [[ -n $back_hair ]]; then
+    a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((9+y))" -draw "rectangle 19,$((5+y)) 19,$((6+y))")
+    case $back_hair in
+      ponytail) a+=(-draw "rectangle 10,$((4+y)) 11,$((6+y))" -draw "rectangle 9,$((6+y)) 10,$((12+y))") ;;
+      bob)      a+=(-draw "rectangle 11,$((4+y)) 11,$((12+y))" -draw "rectangle 12,$((10+y)) 12,$((12+y))" -draw "rectangle 19,$((7+y)) 19,$((11+y))") ;;
+      long)     a+=(-draw "rectangle 10,$((4+y)) 11,$((17+y))" -draw "rectangle 12,$((10+y)) 12,$((16+y))") ;;
+      bun)      a+=(-draw "rectangle 10,$((1+y)) 12,$((3+y))") ;;
+    esac
+    a+=(-fill "#B8625E" -draw "rectangle 16,$((11+y)) 17,$((11+y))")   # lips
+  elif [[ $hair == buzz:* ]]; then
+    # Buzz cut with a high hairline: a thin cap, short sideburns, bare temples.
+    hair=${hair#buzz:}
+    hl_row=3
+    a+=(-fill "$hair" -draw "rectangle 13,$((3+y)) 18,$((3+y))" -draw "rectangle 12,$((5+y)) 12,$((7+y))" \
+        -draw "rectangle 14,$((4+y)) 17,$((4+y))" -fill "$SHADE" -draw "rectangle 13,$((3+y)) 18,$((3+y))")
+  elif [[ $hair == receding:* ]]; then
     # Receding hairline: thinner on top, bare temples (forehead shows at the corners).
     hair=${hair#receding:}
     a+=(-fill "$hair" -draw "rectangle 13,$((2+y)) 18,$((3+y))" -draw "rectangle 12,$((4+y)) 12,$((8+y))" \
@@ -90,8 +112,20 @@ person() {
     a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))")
   fi
   [[ $style == turtleneck ]] && a+=(-fill "$shirt" -draw "rectangle 13,$((13+y)) 18,$((15+y))")
-  [[ $beard != none ]] && a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((14+y))" \
-                              -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
+  if [[ $beard == stubble:* ]]; then
+    # Sparse beard: scattered pixels on the jaw, a light moustache.
+    beard=${beard#stubble:}
+    local st=(-fill "$beard")
+    for (( by = 10; by <= 14; by++ )); do
+      for (( bx = 12; bx <= 19; bx++ )); do
+        (( (bx + by) % 2 == 0 && !(by == 11 && bx >= 15 && bx <= 18) && !(by == 10 && bx >= 14 && bx <= 17) )) && st+=(-draw "point $bx,$((by+y))")
+      done
+    done
+    st+=(-draw "rectangle 15,$((10+y)) 18,$((10+y))" -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
+    a+=("${st[@]}")
+  elif [[ $beard != none ]]; then
+    a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((14+y))" -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
+  fi
   a+=(-fill "$BLACK" -draw "point 15,$((8+y))" -draw "point 18,$((8+y))")
   # Glasses as a real frame (not a mask): top bar, bridge and sides; clear lenses, eyes visible.
   [[ $glasses != none ]] && a+=(-fill "$glasses" -draw "rectangle 13,$((7+y)) 19,$((7+y))" \
@@ -102,7 +136,7 @@ person() {
   a+=(-fill "$SHADE" -draw "rectangle 9,$((15+y)) 10,$torso_bot" \
       -draw "rectangle $((10+lx)),$legs_top $((11+lx)),$legs_bot" \
       -draw "rectangle 12,$((5+y)) 12,$((12+y))" \
-      -fill "$LIGHT" -draw "rectangle 16,$((2+y)) 18,$((2+y))" -draw "rectangle 20,$((16+y)) 21,$((17+y))")
+      -fill "$LIGHT" -draw "rectangle 16,$((hl_row+y)) 18,$((hl_row+y))" -draw "rectangle 20,$((16+y)) 21,$((17+y))")
   # Front arm + prop
   local hand_x=22 prop_x=23 prop_y=29
   case $arm in
@@ -161,10 +195,18 @@ for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt crouch cr
 done
 strip assets/sprites/player/client.png "${frames[@]}"
 
+# --- Player: the client (woman) --------------------------------------------
+client_f() { person "$1" "$2" "#2E4A5A" "$WHITE" none "$SKIN" "ponytail:#5A3522" none none "#2E4A5A" jacket briefcase; }
+frames=()
+for pose in idle0 idle1 walk0 walk1 walk2 walk3 windup swing jump hurt crouch crouch_swing climb0 climb1; do
+  client_f "$TMP/clientf_$pose.png" $pose; frames+=("$TMP/clientf_$pose.png")
+done
+strip assets/sprites/player/client_f.png "${frames[@]}"
+
 # --- Enemies ---------------------------------------------------------------
-enemy() { # id suit tie hair prop
+enemy() { # id suit tie hair prop  -> frames: walk0-3, windup, swing, hurt
   local id=$1 suit=$2 tie=$3 hair=$4 prop=$5 f=()
-  for pose in walk0 walk2 swing hurt; do
+  for pose in walk0 walk1 walk2 walk3 windup swing hurt; do
     person "$TMP/${id}_$pose.png" $pose "$suit" "$WHITE" "$tie" "$SKIN" "$hair" none none "#33363C" jacket "$prop"
     f+=("$TMP/${id}_$pose.png")
   done
@@ -172,6 +214,18 @@ enemy() { # id suit tie hair prop
 }
 enemy micromanager "#5A5F66" "#C8A040" "#3B2F2A" none
 enemy excel_keeper "#4D5B4A" "#1E7A45" "#6B5A4A" sheet
+# Women managers and the senior Micromanager.
+enemy_w() { # id suit tie hair pants prop
+  local id=$1 f=()
+  for pose in walk0 walk1 walk2 walk3 windup swing hurt; do
+    person "$TMP/${id}_$pose.png" $pose "$2" "$WHITE" "$3" "$SKIN" "$4" none none "$5" jacket "$6"
+    f+=("$TMP/${id}_$pose.png")
+  done
+  strip "assets/sprites/enemies/$id.png" "${f[@]}"
+}
+enemy_w micromanager_f "#5A5F66" "#C8A040" "bob:#1E1A18" "skirt:#44484E" none
+enemy_w excel_keeper_f "#4D5B4A" "#1E7A45" "long:#C8A060" "#33363C" sheet
+enemy_w micromanager_senior "#2E3036" "#7A3FA0" "bun:#B8B8B8" "skirt:#24262B" none
 
 # Manager in Call: floating video-call window (32x32)
 call_frame() { # out screen_color
@@ -185,6 +239,15 @@ call_frame() { # out screen_color
     -fill "#E0E0E0" -draw "rectangle 12,23 19,23" \
     "PNG32:$1"
 }
+call_frame_f() { # out screen_color: a woman on the call (long hair)
+  call_frame "$1" "$2"
+  magick "$1" +antialias -fill "#6B4A2A" -draw "rectangle 12,7 19,8" -draw "rectangle 11,8 12,16" -draw "rectangle 19,8 20,15" \
+    -fill "#B8625E" -draw "rectangle 15,14 16,14" "PNG32:$1"
+}
+call_frame_f "$TMP/callf0.png" "#3A6EA5"
+call_frame_f "$TMP/callf1.png" "#4A80BA"
+magick "$TMP/callf1.png" -fill "$DANGER" -colorize 40 "PNG32:$TMP/callf2.png"
+strip assets/sprites/enemies/manager_in_call_f.png "$TMP/callf0.png" "$TMP/callf1.png" "$TMP/callf2.png"
 call_frame "$TMP/call0.png" "#3A6EA5"
 call_frame "$TMP/call1.png" "#4A80BA"
 magick "$TMP/call1.png" -fill "$DANGER" -colorize 40 "PNG32:$TMP/call2.png"
@@ -210,7 +273,7 @@ boss() { # id suit shirt skin hair beard glasses pants style
 # Angelo: light-blue shirt, rolled sleeves, clean-shaven, dark receding hair, no glasses, Radicle lanyard.
 boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "receding:#231A14" none none "#3A3F4A" shirt
 # Roberto: black blazer, open white shirt, salt-and-pepper beard, black glasses (hooked on shirt until the tell).
-boss roberto "#151515" "#F0F0F0" "$SKIN_R" "#8C8C8C" "#9A9A9A" "hooked2x:#000000" "#202020" jacket
+boss roberto "#151515" "#F0F0F0" "$SKIN_R" "buzz:#8C8C8C" "stubble:#9A9A9A" "hooked2x:#000000" "#202020" jacket
 
 # --- Projectiles & props ------------------------------------------------------
 mkdir -p assets/sprites/projectiles assets/sprites/props
@@ -395,6 +458,8 @@ npc hoodie_founder "#8A8F96" "#3E5C8A" "$SKIN" "#6B4A2A" none      none      pla
 npc pc_pioneer     "#7A5A9A" "#6B5A4A" "$SKIN" "#A08050" none      "#303030" plain        # sweater, big glasses
 npc garage_founder "#C8B890" "#4A5A6A" "$SKIN" "#5A4030" "#5A4030" none      plain        # beige shirt, full beard
 npc rocket_founder "#444444" "#202020" "$SKIN" "#2A2A2A" none      none      jacket       # leather jacket over a t-shirt
+npc admiral_coder  "#1E2A4A" "skirt:#1E2A4A" "$SKIN" "bob:#C8C8C8" none none      jacket       # navy uniform, grey bob
+npc first_programmer "#5A3A6A" "skirt:#5A3A6A" "$SKIN" "bun:#2A1E18" none none    plain        # 19th-century dress, hair in a bun
 
 # --- Background: night skyline (384x224) -------------------------------------
 RANDOM=42
@@ -459,6 +524,13 @@ magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.t
 # --- Outlines on characters, pickups and projectiles ---------------------------
 while read -r f fw fh; do outline_sheet "$f" "$fw" "$fh"; done <<'LIST'
 assets/sprites/player/client.png 32 48
+assets/sprites/player/client_f.png 32 48
+assets/sprites/enemies/micromanager_f.png 32 48
+assets/sprites/enemies/excel_keeper_f.png 32 48
+assets/sprites/enemies/micromanager_senior.png 32 48
+assets/sprites/enemies/manager_in_call_f.png 32 32
+assets/sprites/npc/admiral_coder.png 32 48
+assets/sprites/npc/first_programmer.png 32 48
 assets/sprites/enemies/micromanager.png 32 48
 assets/sprites/enemies/excel_keeper.png 32 48
 assets/sprites/enemies/manager_in_call.png 32 32

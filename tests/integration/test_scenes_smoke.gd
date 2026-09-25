@@ -20,7 +20,7 @@ func test_title_scene_shows_peers_and_starts_a_run() -> void:
 	assert_eq(192.0 - angelo.position.x, roberto.position.x - 192.0)
 	assert_ne(title.get_node("%Prompt").text, "")
 	watch_signals(EventBus)
-	title._try_start()
+	title._start_run(&"client")
 	assert_signal_emitted(EventBus, "game_started")
 
 

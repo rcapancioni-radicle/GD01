@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://src/data/drop_entry.gd" id="2_drop"]
+
+[sub_resource type="Resource" id="Drop_record"]
+script = ExtResource("2_drop")
+kind = &"record"
+chance = 1.0
+count = 2
+
+[sub_resource type="Resource" id="Drop_budget"]
+script = ExtResource("2_drop")
+kind = &"budget"
+chance = 0.5
+count = 1
+
+[resource]
+script = ExtResource("1_data")
+id = &"excel_keeper_f"
+sprite_id = &"excel_keeper_f"
+max_health = 3
+score = 250
+contact_damage = 1
+move_speed = 40.0
+chase_speed = 40.0
+detection_range = 190.0
+attack_range = 56.0
+knockback_scale = 0.8
+hurt_time = 0.25
+bubble_key = "BUBBLE_WHO_EDITED"
+drops = Array[ExtResource("2_drop")]([SubResource("Drop_record"), SubResource("Drop_budget")])

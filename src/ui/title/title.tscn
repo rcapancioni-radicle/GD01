@@ -86,7 +86,12 @@ flip_h = true
 
 [node name="Client" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(192, 176)
+position = Vector2(176, 176)
+
+[node name="ClientF" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(208, 176)
+flip_h = true
 
 [node name="Copyright" type="Label" parent="."]
 unique_name_in_owner = true

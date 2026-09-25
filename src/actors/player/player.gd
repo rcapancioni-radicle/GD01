@@ -55,7 +55,7 @@ var _contract_cooldown_left: float = 0.0
 
 func _ready() -> void:
 	add_to_group(&"player")
-	sprite.sprite_frames = SpriteSheets.get_frames(&"client")
+	sprite.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
 	health.reset()

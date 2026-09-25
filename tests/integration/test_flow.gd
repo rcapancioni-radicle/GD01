@@ -72,7 +72,12 @@ func test_title_menu_starts_a_run() -> void:
 	watch_signals(EventBus)
 	title.menu().sounds = false
 	title.menu().handle(_action(&"ui_accept"))
+	var select: CharacterSelect = title.get_children().filter(func(n: Node) -> bool: return n is CharacterSelect)[0]
+	select.select(1)
+	select.choose()
+	assert_eq(GameManager.client_skin, &"client_f", "she plays")
 	assert_signal_emitted(EventBus, "game_started")
+	GameManager.client_skin = &"client"
 
 
 func test_title_shows_insert_coin_without_credits() -> void:

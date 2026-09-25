@@ -7,6 +7,8 @@ const CONFIG_PATH := "res://src/data/game_config.tres"
 var config: GameConfig
 ## Coin-op credits; they survive between runs (the cabinet keeps them).
 var credits: int = 0
+## Sprite sheet of the protagonist: &"client" or &"client_f" (chosen before a run).
+var client_skin: StringName = &"client"
 var score: int = 0
 var budget: int = 0
 var lives: int = 0

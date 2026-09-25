@@ -37,9 +37,15 @@ static func steps() -> Array[Dictionary]:
 	return s
 
 
+## The demo alternates the two clients.
+static var _runs: int = 0
+
+
 func _ready() -> void:
 	get_tree().paused = false
 	GameManager.reset_run()
+	GameManager.client_skin = CharacterSelect.SKINS[_runs % CharacterSelect.SKINS.size()]
+	_runs += 1
 	level = LEVEL.instantiate()
 	level.end_of_level_side_effects = false
 	add_child(level)

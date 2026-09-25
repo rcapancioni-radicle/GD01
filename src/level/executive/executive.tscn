@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://src/level/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://assets/tiles/office_tileset.tres" id="2_tileset"]
@@ -33,6 +33,12 @@
 [ext_resource type="PackedScene" path="res://src/actors/bosses/angelo/angelo.tscn" id="31_xA"]
 [ext_resource type="PackedScene" path="res://src/actors/bosses/roberto/roberto.tscn" id="32_xR"]
 [ext_resource type="PackedScene" path="res://src/level/entities/database.tscn" id="33_xQ"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager_f.tscn" id="34_wu"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/manager_in_call/manager_in_call_f.tscn" id="35_wv"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper_f.tscn" id="36_wy"]
+[ext_resource type="PackedScene" path="res://src/actors/enemies/micromanager/micromanager_senior.tscn" id="37_wM"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_admiral_coder.tscn" id="38_w6"]
+[ext_resource type="PackedScene" path="res://src/level/entities/icon_first_programmer.tscn" id="39_w7"]
 
 [node name="Executive" type="Node2D"]
 script = ExtResource("1_level")
@@ -64,7 +70,13 @@ entity_scenes = {
 "5": ExtResource("30_e30"),
 "A": ExtResource("31_xA"),
 "R": ExtResource("32_xR"),
-"Q": ExtResource("33_xQ")
+"Q": ExtResource("33_xQ"),
+"u": ExtResource("34_wu"),
+"v": ExtResource("35_wv"),
+"y": ExtResource("36_wy"),
+"M": ExtResource("37_wM"),
+"6": ExtResource("38_w6"),
+"7": ExtResource("39_w7")
 }
 
 [node name="Ambient" type="CanvasModulate" parent="."]

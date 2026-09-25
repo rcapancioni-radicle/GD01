@@ -31,7 +31,7 @@ func _move_player_to(at: Vector2) -> void:
 
 
 func test_level_builds_with_all_its_parts() -> void:
-	assert_eq(level.icons_total, 4)
+	assert_eq(level.icons_total, 5)
 	assert_eq(_entities_of(CommitTerminal).size(), 4, "lobby, open space, archive, Radicle atrium")
 	assert_eq(_entities_of(LockedCabinet).size(), 2)
 	assert_eq(_entities_of(EnemySpawner).size(), 2)

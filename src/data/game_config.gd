@@ -37,4 +37,4 @@ extends Resource
 
 @export_group("Game")
 ## Silicon Valley icons in the whole game (for the final tally).
-@export var icons_total: int = 5
+@export var icons_total: int = 7
