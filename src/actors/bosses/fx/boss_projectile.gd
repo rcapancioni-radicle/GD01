@@ -30,9 +30,7 @@ static func make(look: String, token_color: Color = Palette.CYAN) -> BossProject
 	shape.shape = RectangleShape2D.new()
 	p.add_child(shape)
 	if SpriteSheets.has_sheet(StringName(look)):
-		var sprite := AnimatedSprite2D.new()
-		sprite.sprite_frames = SpriteSheets.get_frames(StringName(look))
-		sprite.play(&"idle")
+		var sprite := SpriteSheets.make(StringName(look), &"idle")
 		p.add_child(sprite)
 		(shape.shape as RectangleShape2D).size = Vector2(SpriteSheets.frame_size(StringName(look))) * 0.8
 	else:

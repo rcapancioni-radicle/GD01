@@ -18,9 +18,7 @@ func _ready() -> void:
 	z_index = -1
 	var center := Vector2.ZERO
 	if sheet_id != &"":
-		var sprite := AnimatedSprite2D.new()
-		sprite.sprite_frames = SpriteSheets.get_frames(sheet_id)
-		sprite.play(animation)
+		var sprite := SpriteSheets.make(sheet_id, animation)
 		center = Vector2(0, -SpriteSheets.frame_size(sheet_id).y * 0.5)
 		sprite.position = center
 		sprite.name = "Sprite"

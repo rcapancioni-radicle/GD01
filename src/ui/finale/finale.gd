@@ -147,10 +147,7 @@ func _flow_records() -> void:
 
 
 func _hand_invoice() -> void:
-	var invoice := AnimatedSprite2D.new()
-	invoice.sprite_frames = SpriteSheets.get_frames(&"invoice")
-	invoice.play(&"idle")
-	invoice.position = _roberto.position + Vector2(-20, 0)
+	var invoice := SpriteSheets.make(&"invoice", &"idle", _roberto.position + Vector2(-20, 0))
 	invoice.scale = Vector2(2, 2)
 	add_child(invoice)
 	var tween := invoice.create_tween()

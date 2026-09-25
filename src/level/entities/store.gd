@@ -19,9 +19,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	z_index = -1
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = SpriteSheets.get_frames(&"store_sign")
-	sprite.position = Vector2(0, -16)
+	var sprite := SpriteSheets.make(&"store_sign", &"idle", Vector2(0, -16))
 	add_child(sprite)
 	var light := Lights.point(Palette.RADICLE_RED, 0.9, 40.0)
 	light.position = Vector2(0, -26)

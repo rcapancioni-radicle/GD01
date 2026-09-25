@@ -50,6 +50,15 @@ static func get_frames(id: StringName) -> SpriteFrames:
 	return frames
 
 
+## A playing AnimatedSprite2D for a sheet, positioned at `at`.
+static func make(id: StringName, animation: StringName = &"idle", at: Vector2 = Vector2.ZERO) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = get_frames(id)
+	sprite.play(animation)
+	sprite.position = at
+	return sprite
+
+
 ## Builds SpriteFrames from one manifest entry (exposed for tests).
 static func build(entry: Dictionary) -> SpriteFrames:
 	var texture := load(entry["path"]) as Texture2D

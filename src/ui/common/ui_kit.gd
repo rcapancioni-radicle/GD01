@@ -58,10 +58,7 @@ static func veil(parent: Node, alpha: float = 0.9) -> ColorRect:
 
 
 static func sprite(parent: Node, sheet_id: StringName, at: Vector2, animation: StringName = &"idle") -> AnimatedSprite2D:
-	var s := AnimatedSprite2D.new()
-	s.sprite_frames = SpriteSheets.get_frames(sheet_id)
-	s.play(animation)
-	s.position = at
+	var s := SpriteSheets.make(sheet_id, animation, at)
 	parent.add_child(s)
 	return s
 

@@ -15,9 +15,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	z_index = -1
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = SpriteSheets.get_frames(&"elevator")
-	sprite.position = Vector2(0, -24)
+	var sprite := SpriteSheets.make(&"elevator", &"idle", Vector2(0, -24))
 	add_child(sprite)
 	var light := Lights.point(Palette.GREEN, 0.8, 20.0)
 	light.position = Vector2(0, -46)

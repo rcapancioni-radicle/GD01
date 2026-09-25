@@ -23,10 +23,7 @@ func _init() -> void:
 func _ready() -> void:
 	add_to_group(&"checkpoints")
 	z_index = -1
-	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = SpriteSheets.get_frames(&"commit_terminal")
-	_sprite.play(&"idle")
-	_sprite.position = Vector2(0, -12)
+	_sprite = SpriteSheets.make(&"commit_terminal", &"idle", Vector2(0, -12))
 	add_child(_sprite)
 	_light = Lights.point(IDLE_LIGHT, 0.5, 18.0)
 	_light.position = Vector2(0, -18)

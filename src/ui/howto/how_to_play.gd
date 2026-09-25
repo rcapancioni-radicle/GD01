@@ -25,10 +25,7 @@ func _ready() -> void:
 	UiKit.label(self, tr("HOWTO_PAD"), Vector2(16, 126), Palette.STEEL, 8, false)
 	for i in ITEMS.size():
 		var item: Array = ITEMS[i]
-		var icon := AnimatedSprite2D.new()
-		icon.sprite_frames = SpriteSheets.get_frames(item[0])
-		icon.play(item[1])
-		icon.position = Vector2(218, 34 + i * 15)
+		var icon := SpriteSheets.make(item[0], item[1], Vector2(218, 34 + i * 15))
 		if item[0] == &"commit_terminal":
 			icon.scale = Vector2(0.5, 0.5)
 		add_child(icon)
@@ -41,10 +38,7 @@ func _ready() -> void:
 	goal.custom_minimum_size = Vector2(352, 0)
 	goal.size = Vector2(352, 24)
 	add_child(goal)
-	var client := AnimatedSprite2D.new()
-	client.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
-	client.play(&"walk")
-	client.position = Vector2(192, 196)
+	var client := SpriteSheets.make(GameManager.client_skin, &"walk", Vector2(192, 196))
 	add_child(client)
 	UiKit.label(self, GameManager.brand_line(), Vector2(0, 212), Palette.STEEL)
 	AudioManager.music(&"title")

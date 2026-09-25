@@ -98,10 +98,14 @@ person() {
     esac
     a+=(-fill "#B8625E" -draw "rectangle 16,$((11+y)) 17,$((11+y))")   # lips
   elif [[ $hair == short:* ]]; then
-    # Short but full hair, slightly high hairline: a solid cap, bare corners of the forehead.
+    # Short but full hair following a round skull: a dome narrowing to the top
+    # (no square corners), down the sides, slightly high hairline in front.
     hair=${hair#short:}
-    a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((3+y))" -draw "rectangle 13,$((4+y)) 18,$((4+y))" \
-        -draw "rectangle 12,$((5+y)) 12,$((8+y))")
+    a+=(-fill none -draw "point 12,$((4+y))" -draw "point 19,$((4+y))" \
+        -fill "$hair" -draw "rectangle 14,$((2+y)) 17,$((2+y))" -draw "rectangle 13,$((3+y)) 18,$((3+y))" \
+        -draw "point 12,$((4+y))" -draw "point 19,$((4+y))" -draw "rectangle 13,$((4+y)) 13,$((4+y))" \
+        -draw "rectangle 18,$((4+y)) 18,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))" -draw "point 19,$((5+y))")
+    hl_row=3
   elif [[ $hair == buzz:* ]]; then
     # Buzz cut with a high hairline: a thin cap, short sideburns, bare temples.
     hair=${hair#buzz:}

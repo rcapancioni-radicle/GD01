@@ -24,10 +24,7 @@ func _init() -> void:
 func _ready() -> void:
 	z_index = -1
 	_rng.seed = hash(position)
-	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = SpriteSheets.get_frames(&"cabinet")
-	_sprite.play(&"closed")
-	_sprite.position = Vector2(0, -16)
+	_sprite = SpriteSheets.make(&"cabinet", &"closed", Vector2(0, -16))
 	add_child(_sprite)
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()

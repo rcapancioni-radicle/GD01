@@ -17,10 +17,7 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	z_index = -1
 	_rng.seed = hash(data.id)
-	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = SpriteSheets.get_frames(data.sprite_id)
-	_sprite.play(&"frozen")
-	_sprite.position = Vector2(0, -24)
+	_sprite = SpriteSheets.make(data.sprite_id, &"frozen", Vector2(0, -24))
 	add_child(_sprite)
 	_health = HealthComponent.new()
 	_health.max_health = 1
