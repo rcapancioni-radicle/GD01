@@ -258,9 +258,9 @@ Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `r
   microfantasia con badge (look "evento"). Il boss usa il blazer; il look evento resta per un eventuale cameo.
 
 #### Scheda aspetto — Angelo
-Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escluse da git).
-- **Capelli:** corti, **castano molto scuro / quasi nero**, **un po' stempiato** (tempie scoperte, fronte alta). È il tratto distintivo n.1 insieme alla camicia azzurra.
-- **Barba:** **nessuna**, viso rasato.
+Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `angelo_3.png` (escluse da git).
+- **Capelli:** corti, **castano molto scuro / quasi nero**, **stempiato** (tempie scoperte, fronte alta, un ciuffo al centro), sopracciglia scure e marcate. È il tratto distintivo n.1 insieme alla camicia azzurra.
+- **Barba:** niente barba vera: **barba di qualche giorno** su baffi e mento (dalla terza foto).
 - **Occhiali:** nessuno, un contrasto netto con Roberto.
 - **Abbigliamento:** la **camicia azzurra** ricorre in entrambe le foto ed è il suo colore firma. Button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
   È il tecnico sul campo, sempre operativo.
@@ -268,7 +268,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
   - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già che il rilascio andrà liscio (idle, vittoria);
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
-- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), viso rasato con attaccatura alta, badge che
+- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba di qualche giorno e attaccatura alta, badge che
   oscilla durante i movimenti. Il lanyard è **rosso Radicle** con il logo.
   Quando incassa un colpo si arrotola ancora di più le maniche.
 - **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
@@ -278,7 +278,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
 | Colore dominante | Azzurro camicia | Nero blazer + bianco |
-| Viso | Rasato, stempiato, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
+| Viso | Barba di qualche giorno, stempiato, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
 | Stile | Maniche arrotolate, badge | Giacca, camicia aperta |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 

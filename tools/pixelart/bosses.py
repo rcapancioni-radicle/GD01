@@ -2,9 +2,10 @@
 
 The head and torso volumes are shaded shapes; the features that make them
 recognizable (eyes, brows, nose, ear, mouth, glasses, collar, lanyard, badge) are
-hand-drawn grids on top. Angelo: clean-shaven, dark receding hair, light-blue
-shirt with rolled sleeves and the Radicle-red lanyard. Roberto: round head with
-short full grey hair (slightly high hairline), short full salt-and-pepper beard,
+hand-drawn grids on top. Angelo: a few days' stubble, dark receding hair with a
+tuft in the middle, light-blue shirt with rolled sleeves and the Radicle-red
+lanyard. Roberto: round head with short full grey hair and receding temples, a
+short salt-and-pepper beard with a darker goatee, a confident grin,
 thin black glasses (worn in the tell and the swing, hooked on the shirt
 otherwise), black blazer open on a white shirt.
 """
@@ -80,6 +81,35 @@ FEATURES = """
 ..........................
 ..........................
 """
+# Angelo: dark marked brows, a calm closed smile, the eyes narrowed.
+FEATURES_ANGELO = """
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..........................
+..............eeeee...eee.
+..............e.......e...
+.............eooee...ee...
+..............sss.........
+......ssS...........l.....
+.....sSlSs..........lL....
+.....slsSs..........Sl....
+......sSs..........ssl....
+......s...........sss.....
+.................m....m...
+..................mmmm....
+...................sss....
+..........................
+..........................
+..........................
+..........................
+..........................
+"""
 # Roberto: a confident grin (teeth showing), the eyes narrowed by the smile.
 FEATURES_ROBERTO = """
 ..........................
@@ -147,9 +177,23 @@ def hair_receding(x, y):
     if not inside:
         return False
     top = py < 2.8 + max(0.0, (16.0 - px)) * 0.25 and px < 18.5
+    tuft = 13.0 <= px < 16.5 and py < 5.0 - abs(px - 14.8) * 0.6    # the tuft left in the middle
     back = (px < 8.0 and py < 13.0) or (px < 5.0 and py < 16.0)
     temple = 8.0 <= px < 10.0 and py < 12.0
-    return top or back or temple
+    return top or tuft or back or temple
+
+
+def stubble_angelo(x, y):
+    """A few days' stubble: moustache and chin, thinning out on the jaw."""
+    px, py = x + 0.5, y + 0.5
+    if not head_mask(x, y) or py < 16.0 or (px < 11.0 and py < 21.0):
+        return None
+    if 17.0 <= px <= 22.5 and 18.0 <= py <= 20.0:       # the mouth stays clear
+        return None
+    dense = (16.5 <= px <= 23.5 and py < 18.0) or (16.0 <= px <= 22.5 and py > 20.0)
+    if dense:
+        return "stubble" if noise(x, y, 4) else None
+    return "stubble" if noise(x, y, 3) == 0 and py > 19.0 else None
 
 
 def beard_roberto(x, y):
@@ -195,6 +239,8 @@ def draw_head(cv, x0, y0, spec, glasses):
                 r = noise(x, y, 7)
                 if tone == "dark":
                     lvl = 0 if r < 4 else 1
+                elif tone == "stubble":
+                    lvl = 0 if r < 3 else 1
                 elif tone == "sparse":
                     lvl = 3
                 elif tone == "grey":
@@ -405,10 +451,12 @@ def ramp(*c):
 
 BOSSES = {
     "angelo": dict(
-        out="assets/sprites/bosses/angelo.png", hair=hair_receding, torso=ANGELO_TORSO, torso_rows=26,
+        out="assets/sprites/bosses/angelo.png", hair=hair_receding, beard=stubble_angelo,
+        features=FEATURES_ANGELO, torso=ANGELO_TORSO, torso_rows=26,
         forearm="skin",
         palette=dict(skin=ramp("#8A4E32", "#C2805A", "#E2A67E", "#F4C8A0"), feature=["#241410"],
-                     eye=["#F4F4F0"], lips=["#A0564A"], hair=ramp("#120C08", "#241A14", "#382A20", "#4A382C"),
+                     eye=["#F4F4F0"], lips=["#8E4A40"], hair=ramp("#120C08", "#241A14", "#382A20", "#4A382C"),
+                     beard=ramp("#5A4234", "#7E604C"),
                      coat=ramp("#4E6E98", "#7496C4", "#9CBCE4", "#C4DAF4"), shirt=ramp("#7496C4", "#9CBCE4"),
                      pants=ramp("#1E2128", "#2E323C", "#444A56"), shoes=ramp("#0C0C10", "#2A2420", "#5A4E46"),
                      accent=ramp("#7E170F", "#AF2318"), paper=ramp("#AF2318", "#F2F4F6", "#3A4250"),
