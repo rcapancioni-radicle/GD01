@@ -26,7 +26,7 @@ var attract_mode: bool = false
 var defeated_bosses: Array[StringName] = []
 
 
-## "RADICLE - RADICLE.IT": claim and website for on-screen credits.
+## "CREATORI DI SOFTWARE - RADICLE.IT": claim and website for on-screen credits.
 func brand_line() -> String:
 	return "%s - %s" % [config.brand_claim.to_upper(), config.brand_site.to_upper()]
 

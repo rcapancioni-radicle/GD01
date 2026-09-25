@@ -4,7 +4,7 @@ extends Resource
 
 @export_group("Brand")
 ## Radicle claim and website, shown in the demo, title, leaderboard and finale.
-@export var brand_claim: String = "RADICLE: SOFTWARE ENTERPRISE"
+@export var brand_claim: String = "CREATORI DI SOFTWARE"
 @export var brand_site: String = "radicle.it"
 
 @export_group("Cabinet")
