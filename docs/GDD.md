@@ -230,12 +230,14 @@ Moveset:
 - **Sconfitto:** firma il contratto, stringe la mano al cliente e… **emette subito la fattura**.
   Il finale diventa: **"PROGETTO CONSEGNATO… E FATTURATO"**.
 
-Battute (proposte, da validare con Roberto):
-- Pre-scontro: *"Prima di firmare… parliamo di numeri."*
-- *"Ti faccio un prezzo da amico."*
-- *"Firmiamo entro venerdì e la formazione te la regalo."*
-- *"Fattura in arrivo!"*
-- Sconfitto: *"Affare fatto. La fattura ti arriva stasera."*
+Battute (tono: il commerciale B2B di una software house, niente cliché da venditore):
+- Pre-scontro: *"Prima del codice, il perimetro. Vediamo se il tuo regge."*
+- In battaglia: *"Ogni requisito ha un costo."*, *"Il perimetro è tutto."*, *"Rivediamo le priorità."*
+- Mosse: preventivi *"Tre opzioni. Una è giusta."*; stretta di mano *"Parola data, niente mail."*;
+  sparisce *"Allineiamoci offline."*; clausole *"Articolo 7, comma 2."*; pranzo *"Se ne parla a pranzo."*;
+  pioggia di fatture *"SAL al 50%."*; upselling *"Già che ci siamo: CRM?"*
+- Sconfitto: *"Perimetro chiaro, obiettivi chiari. Possiamo partire."*
+- Finale: *"Benvenuto in Radicle. Da qui in poi, il problema è nostro."*
 
 #### Scheda aspetto — Roberto
 Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).

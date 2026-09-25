@@ -198,3 +198,12 @@ func test_how_to_play_screen_builds() -> void:
 	assert_true(tr("HOWTO_GOAL") in texts)
 	for label: Label in howto.get_children().filter(func(n: Node) -> bool: return n is Label):
 		assert_lte(label.position.x + label.get_minimum_size().x, 384.0 + 1.0, "'%s' fits on screen" % label.text)
+
+
+func test_speech_bubbles_stay_on_screen() -> void:
+	var anchor := Node2D.new()
+	add_child_autofree(anchor)
+	anchor.global_position = Vector2(4, 120)  # at the left edge of the screen
+	var bubble := SpeechBubble.show_line(anchor, tr("BOSS_ROBERTO_QUOTE"), Vector2.ZERO)
+	assert_gte(bubble.global_position.x, 0.0, "not cut on the left")
+	assert_lte(bubble.global_position.x + bubble.size.x, UiKit.SCREEN.x, "nor on the right")
