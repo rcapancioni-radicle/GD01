@@ -25,10 +25,9 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	b.apply_gravity(delta)
 	var tell := b.timed(TELL)
-	if time >= tell and time < tell + DASH:
+	if elapsed >= tell and elapsed < tell + DASH:
 		if not _grab.active:
 			_grab.activate()
 			b.play_animation(&"attack")
@@ -42,5 +41,5 @@ func physics_update(delta: float) -> void:
 		_grab.deactivate()
 		b.brake(delta, 900.0)
 	b.move_and_slide()
-	if time >= tell + DASH + RECOVER:
+	if elapsed >= tell + DASH + RECOVER:
 		back_to_idle()

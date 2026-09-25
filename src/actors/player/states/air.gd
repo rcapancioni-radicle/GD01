@@ -1,6 +1,6 @@
 extends PlayerState
 ## Jumping or falling. Variable jump height: releasing jump while rising cuts
-## the upward speed once. Coyote time allows a late jump after leaving a ledge.
+## the upward speed once. Coyote elapsed allows a late jump after leaving a ledge.
 
 var _cut_done: bool = false
 

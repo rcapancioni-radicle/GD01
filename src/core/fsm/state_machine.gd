@@ -34,6 +34,7 @@ func _ready() -> void:
 		await actor.ready
 	if initial_state != null:
 		current_state = initial_state
+		current_state.elapsed = 0.0
 		current_state.enter()
 
 
@@ -53,6 +54,7 @@ func transition_to(state_name: StringName, data: Dictionary = {}) -> void:
 	if current_state:
 		current_state.exit()
 	current_state = _states[state_name]
+	current_state.elapsed = 0.0
 	current_state.enter(data)
 	state_changed.emit(from, state_name)
 
@@ -69,6 +71,7 @@ func _physics_process(delta: float) -> void:
 
 func physics_step(delta: float) -> void:
 	if current_state:
+		current_state.elapsed += delta
 		current_state.physics_update(delta)
 
 

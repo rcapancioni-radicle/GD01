@@ -1,13 +1,11 @@
 extends PlayerState
 ## Out of energy: short hop, then `Player.died` after `death_delay`.
 
-var _time: float = 0.0
 var _announced: bool = false
 
 
 func enter(_data: Dictionary = {}) -> void:
 	var p := player
-	_time = 0.0
 	_announced = false
 	p.velocity = Vector2(0.0, p.stats.knockback.y)
 	p.melee_hitbox.deactivate()
@@ -23,10 +21,9 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	var p := player
-	_time += delta
 	p.brake(delta, p.stats.ground_friction)
 	p.apply_gravity(delta)
 	p.move()
-	if not _announced and _time >= p.stats.death_delay:
+	if not _announced and elapsed >= p.stats.death_delay:
 		_announced = true
 		p.died.emit()

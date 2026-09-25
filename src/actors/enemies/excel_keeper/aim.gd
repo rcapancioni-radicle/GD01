@@ -7,12 +7,9 @@ const SHEET_SCENE := preload("res://src/actors/projectiles/excel_sheet.tscn")
 ## Fan of launch velocities (x is multiplied by facing): high lob, mid, low fast.
 const FAN: Array[Vector2] = [Vector2(95, -210), Vector2(130, -140), Vector2(165, -70)]
 
-var _time: float = 0.0
-
 
 func enter(_data: Dictionary = {}) -> void:
 	var e := enemy
-	_time = 0.0
 	e.velocity.x = 0.0
 	e.face_player()
 	e.play_animation(&"attack")
@@ -22,9 +19,8 @@ func enter(_data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var e := enemy
-	_time += delta
 	ground_physics(delta)
-	if _time >= DURATION:
+	if elapsed >= DURATION:
 		_throw()
 		finish(&"Cooldown")
 

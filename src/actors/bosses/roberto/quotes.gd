@@ -19,14 +19,13 @@ func enter(data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	settle(delta)
 	b.face_player()
-	if _fired < _shots and time >= b.timed(0.4 + _fired * INTERVAL):
+	if _fired < _shots and elapsed >= b.timed(0.4 + _fired * INTERVAL):
 		_fired += 1
 		var p := BossProjectile.make("quote")
 		p.velocity = Vector2(b.facing * 200.0 * b.speed, 0)
 		b.spawn(p, b.global_position + Vector2(b.facing * 22, -52 + (_fired % 2) * 26))
 		AudioManager.sfx(&"throw", 0.1)
-	if _fired >= _shots and time >= b.timed(0.4 + _shots * INTERVAL + 0.5):
+	if _fired >= _shots and elapsed >= b.timed(0.4 + _shots * INTERVAL + 0.5):
 		back_to_idle()

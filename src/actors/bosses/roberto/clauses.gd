@@ -17,9 +17,8 @@ func enter(data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	settle(delta)
-	if not _raised and time >= b.timed(TELL):
+	if not _raised and elapsed >= b.timed(TELL):
 		_raised = true
 		AudioManager.sfx(&"cabinet")
 		for offset in [-40.0, 40.0]:
@@ -27,5 +26,5 @@ func physics_update(delta: float) -> void:
 			var clause := ClauseBarrier.new()
 			b.spawn(clause, Vector2(x, b.floor_y()))
 			b.get_tree().create_timer(LIFETIME, false).timeout.connect(clause.tear)
-	if time >= b.timed(TELL) + 1.0:
+	if elapsed >= b.timed(TELL) + 1.0:
 		back_to_idle()

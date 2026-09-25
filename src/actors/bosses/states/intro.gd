@@ -14,8 +14,7 @@ func enter(data: Dictionary = {}) -> void:
 
 
 func physics_update(delta: float) -> void:
-	time += delta
 	settle(delta)
-	if time >= DURATION:
+	if elapsed >= DURATION:
 		boss.contact_hitbox.activate()
 		back_to_idle()

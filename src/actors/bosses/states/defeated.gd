@@ -26,10 +26,9 @@ func enter(data: Dictionary = {}) -> void:
 
 
 func physics_update(delta: float) -> void:
-	time += delta
 	settle(delta)
-	if time >= 0.6:
+	if elapsed >= 0.6:
 		boss.play_animation(&"idle")
-	if time >= DURATION and not _done:
+	if elapsed >= DURATION and not _done:
 		_done = true
 		boss.finish_defeat()

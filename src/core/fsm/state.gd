@@ -10,6 +10,8 @@ signal transitioned(next_state: StringName, data: Dictionary)
 var actor: Node
 ## The owning machine, injected by StateMachine.
 var state_machine: StateMachine
+## Seconds (game time) since this state was entered; kept by StateMachine.
+var elapsed: float = 0.0
 
 
 ## Called when the state becomes active. `data` carries optional context.

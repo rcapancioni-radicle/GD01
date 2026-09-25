@@ -24,15 +24,14 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	settle(delta)
-	b.modulate.a = clampf(1.0 - time / FADE, 0.0, 1.0) if not _moved else clampf((time - FADE - AWAY) / FADE, 0.0, 1.0)
-	if not _moved and time >= FADE + AWAY:
+	b.modulate.a = clampf(1.0 - elapsed / FADE, 0.0, 1.0) if not _moved else clampf((elapsed - FADE - AWAY) / FADE, 0.0, 1.0)
+	if not _moved and elapsed >= FADE + AWAY:
 		_moved = true
 		var p := b.player()
 		var side := -signf(p.global_position.x - b.arena_center_x()) if p else 1.0
 		b.global_position.x = clampf(b.arena_center_x() + side * b.arena.size.x * 0.35,
 				b.arena.position.x + 32.0, b.arena.end.x - 32.0)
 		b.face_player()
-	if _moved and time >= FADE * 2.0 + AWAY:
+	if _moved and elapsed >= FADE * 2.0 + AWAY:
 		back_to_idle()

@@ -4,12 +4,9 @@ extends EnemyState
 
 const DURATION := 0.35
 
-var _time: float = 0.0
-
 
 func enter(_data: Dictionary = {}) -> void:
 	var e := enemy
-	_time = 0.0
 	e.velocity = Vector2.ZERO
 	e.contact_hitbox.deactivate()
 	e.hurtbox.set_deferred(&"monitoring", false)
@@ -18,8 +15,7 @@ func enter(_data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var e := enemy
-	_time += delta
-	e.sprite.position.x = (1.0 if int(_time * 40.0) % 2 == 0 else -1.0)
+	e.sprite.position.x = (1.0 if int(elapsed * 40.0) % 2 == 0 else -1.0)
 	ground_physics(delta)
-	if _time >= DURATION:
+	if elapsed >= DURATION:
 		e.finish_defeat()

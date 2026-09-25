@@ -18,7 +18,6 @@ func enter(data: Dictionary = {}) -> void:
 
 
 func physics_update(delta: float) -> void:
-	time += delta
 	settle(delta)
-	if time >= boss.timed(0.22 * COUNT + 1.2):
+	if elapsed >= boss.timed(0.22 * COUNT + 1.2):
 		back_to_idle()

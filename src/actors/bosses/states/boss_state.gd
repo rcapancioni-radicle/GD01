@@ -1,16 +1,10 @@
 class_name BossState
 extends State
-## Base for boss states, with a timer and common helpers.
-
-var time: float = 0.0
+## Base for boss states, with common helpers (time in State.elapsed).
 
 var boss: Boss:
 	get:
 		return actor as Boss
-
-
-func enter(_data: Dictionary = {}) -> void:
-	time = 0.0
 
 
 ## Standard physics: gravity, brake, move.

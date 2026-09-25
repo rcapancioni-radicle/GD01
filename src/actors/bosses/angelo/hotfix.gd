@@ -22,12 +22,11 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	settle(delta)
 	if b.health.current < _hp_at_start:
 		AudioManager.sfx(&"denied")
 		back_to_idle()
-	elif time >= CHANNEL:
+	elif elapsed >= CHANNEL:
 		b.health.heal(HEAL)
 		AudioManager.sfx(&"patch")
 		Fx.score_popup(b, b.global_position + Vector2(0, -100), "+%d" % HEAL, Palette.GREEN)

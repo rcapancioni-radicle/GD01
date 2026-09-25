@@ -13,8 +13,7 @@ func enter(data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	b.face_player()
 	settle(delta)
-	if time >= b.timed(b.idle_time * (0.75 if b.phase == 2 else 1.0)) and b.has_live_player():
+	if elapsed >= b.timed(b.idle_time * (0.75 if b.phase == 2 else 1.0)) and b.has_live_player():
 		finish(b.next_attack())

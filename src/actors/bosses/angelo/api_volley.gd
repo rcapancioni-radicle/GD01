@@ -18,14 +18,13 @@ func enter(data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	var b := boss
-	time += delta
 	settle(delta)
 	b.face_player()
-	if _fired < _shots and time >= b.timed(0.35 + _fired * INTERVAL):
+	if _fired < _shots and elapsed >= b.timed(0.35 + _fired * INTERVAL):
 		_fire(_fired % 2 == 0)
 		_fired += 1
 		b.play_animation(&"attack")
-	if _fired >= _shots and time >= b.timed(0.35 + _shots * INTERVAL + 0.4):
+	if _fired >= _shots and elapsed >= b.timed(0.35 + _shots * INTERVAL + 0.4):
 		back_to_idle()
 
 
