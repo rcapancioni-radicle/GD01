@@ -47,7 +47,7 @@ Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il
 | 7 | Insert Coin / Continue | Sì, stilistico (continue infiniti, punteggio azzerato) |
 | 9 | Asset | Placeholder procedurali ImageMagick, poi arte definitiva con brand Radicle |
 | 10 | Risoluzione | Interna **384×224** (CPS1), integer scaling, tile **16×16** |
-| 11 | Palette | Uffici notturni e neon freddi + colori del brand Radicle per gli accenti |
+| 11 | Palette | Uffici notturni e neon freddi + **rosso Radicle `#AF2318`** per gli accenti di brand |
 | 12 | Audio | SFX generati (stile sfxr) e/o asset CC0 come placeholder |
 | 13 | Linguaggio | Solo **GDScript**, tipizzazione statica |
 | 14 | Input | Tastiera + gamepad da subito |
@@ -69,7 +69,7 @@ Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO"**, poi il
 | 30 | Ruoli boss | **Angelo = tecnico** (boss di metà livello), **Roberto = commerciale** (boss finale) |
 | 31 | Prodotti | Nomi generici: **Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code**… |
 | 32 | Database protagonista | Il **database** è l'elemento centrale di storia, meccaniche e grafica (§3.1) |
-| 33 | Vincolo brand | **Mai citare Oracle o APEX** (né nomi, né loghi, né il rosso Oracle, né termini proprietari come PL/SQL); solo SQL e concetti DB generici |
+| 33 | Vincolo brand | **Mai citare Oracle o APEX** (né nomi, né loghi, né termini proprietari come PL/SQL; il rosso è quello di Radicle, usato con il suo logo); solo SQL e concetti DB generici |
 
 ## 3. Core gameplay
 
@@ -176,7 +176,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
 - **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba scura compatta, badge che
-  oscilla durante i movimenti. Il lanyard va nei **colori Radicle**, non rosso, per evitare rimandi ad altri brand.
+  oscilla durante i movimenti. Il lanyard è **rosso Radicle** con il logo.
   Quando incassa un colpo si arrotola ancora di più le maniche.
 - **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
   un'apparizione nelle cutscene o come cameo in un livello futuro.
@@ -229,11 +229,24 @@ Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei 
 
 ## 7. Direzione artistica & pipeline asset
 - Pixel art a 384×224, tile 16×16, sprite del protagonista ~32×48.
-- Palette: zona A grigio/beige da ufficio con luce al neon; zona B pulita, con gli **accenti dei colori Radicle**; rosso per pericolo e danno.
+- Palette: zona A grigio/beige da ufficio con luce al neon; zona B pulita, con gli **accenti in rosso Radicle**.
+  Poiché il rosso è il colore del brand (il "buono"), **pericolo e danno usano arancio, giallo e flash bianco**, mai il rosso Radicle.
 - **Roberto e Angelo** in pixel art riconoscibile (tratti da fornire, vedi §10).
 - Asset placeholder generati da script in `tools/` (ImageMagick) → output in `assets/`.
 - **Contratto di sostituzione:** dimensioni dei frame, numero di frame e nomi delle animazioni fissati in un file dati;
   l'arte definitiva sostituisce solo i PNG.
+
+## 7bis. Brand Radicle
+- **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).
+- **Colore:** rosso Radicle **`#AF2318`**, unico colore del brand.
+- **Motivo delle radici:** nel logo la "I" diventa una radice che si ramifica. Radicle = radice, e il motivo entra nel gioco:
+  - il **grande Database** della zona B affonda **radici rosse luminose** che attraversano pavimenti e pareti dell'edificio;
+  - nel finale i **record raccolti scorrono lungo le radici** e confluiscono nel Database;
+  - **Radicle Low-Code** fa "crescere" all'istante una piattaforma o un ponte a forma di radice;
+  - i **terminali COMMIT** sono collegati alle radici e si accendono di rosso quando salvano;
+  - il titolo e l'attract mode mostrano il logo con le radici che crescono e si illuminano.
+- **Font:** il lettering del logo è squadrato e tecnico. Per HUD e testi si usa un font pixel coin-op con licenza OFL,
+  il logo resta un'immagine.
 
 ## 8. Architettura (sintesi)
 Dettagli in [../CLAUDE.md](../CLAUDE.md).
@@ -256,6 +269,6 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 
 ## 10. Domande aperte
 1. **Angelo e Roberto:** aspetto definito; mancano **tic e frasi tipiche** di entrambi per le mosse e le battute pre-combattimento.
-2. **Brand:** file del logo, colori, claim e sito (fino ad allora si usano placeholder).
+2. **Brand:** logo e colore acquisiti; mancano **claim** e **sito** da mostrare nel finale.
 3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?
