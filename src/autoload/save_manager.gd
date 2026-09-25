@@ -30,6 +30,7 @@ func default_data() -> Dictionary:
 			"sfx_volume": 1.0,
 			"fullscreen": false,
 			"locale": "it",
+			"touch_controls": "auto",
 		},
 		"progress": {
 			"max_level": 1,

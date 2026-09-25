@@ -1,0 +1,86 @@
+extends GutTest
+## Touch support: on-screen buttons fire the gameplay actions, menus react to taps.
+
+var _saved_setting: Variant
+
+
+func before_each() -> void:
+	_saved_setting = SaveManager.get_setting("touch_controls", "auto")
+
+
+func after_each() -> void:
+	SaveManager.set_setting("touch_controls", _saved_setting)
+	Input.action_release(&"jump")
+
+
+func _touch(at: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = 0
+	event.position = at
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func test_setting_decides_visibility() -> void:
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	SaveManager.set_setting("touch_controls", "on")
+	controls.refresh()
+	assert_true(controls.visible)
+	SaveManager.set_setting("touch_controls", "off")
+	controls.refresh()
+	assert_false(controls.visible)
+
+
+func test_jump_button_fires_the_jump_action() -> void:
+	SaveManager.set_setting("touch_controls", "on")
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	await wait_frames(2)
+	var jump := controls.buttons[&"jump"]
+	var center := jump.position + jump.texture_normal.get_size() * 0.5
+	_touch(center, true)
+	await wait_frames(2)
+	assert_true(Input.is_action_pressed(&"jump"), "touching the button presses jump")
+	_touch(center, false)
+	await wait_frames(2)
+	assert_false(Input.is_action_pressed(&"jump"), "and releasing it releases jump")
+
+
+func test_every_action_has_a_button() -> void:
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	for action in [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"attack", &"special", &"pause"]:
+		assert_true(controls.buttons.has(action), "button for %s" % action)
+
+
+func test_tapping_a_menu_row_chooses_it() -> void:
+	var menu: MenuList = add_child_autofree(MenuList.new())
+	menu.sounds = false
+	var picked: Array[int] = []
+	menu.chosen.connect(func(i: int) -> void: picked.append(i))
+	menu.set_rows([func() -> String: return "A", func() -> String: return "B"] as Array[Callable])
+	menu.tap(1)
+	assert_eq(picked, [1] as Array[int])
+
+
+func test_tapping_the_sides_of_a_value_row_adjusts_it() -> void:
+	var menu: MenuList = add_child_autofree(MenuList.new())
+	menu.sounds = false
+	menu.adjustable_rows = [0]
+	var steps: Array[int] = []
+	menu.adjusted.connect(func(_row: int, direction: int) -> void: steps.append(direction))
+	menu.set_rows([func() -> String: return "MUSICA < 8 >"] as Array[Callable])
+	menu.tap(0, 0.1)
+	menu.tap(0, 0.9)
+	assert_eq(steps, [-1, 1] as Array[int])
+
+
+func test_options_cycle_the_touch_setting() -> void:
+	var options: OptionsPanel = add_child_autofree(OptionsPanel.new())
+	var path := SaveManager.save_path
+	SaveManager.save_path = "user://test_touch_save.json"
+	SaveManager.set_setting("touch_controls", "auto")
+	options.menu().sounds = false
+	options.menu().tap(4, 0.9)
+	assert_eq(SaveManager.get_setting("touch_controls"), "on")
+	options.menu().tap(4, 0.9)
+	assert_eq(SaveManager.get_setting("touch_controls"), "off")
+	SaveManager.save_path = path

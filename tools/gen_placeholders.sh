@@ -509,6 +509,27 @@ npc rocket_founder "#444444" "#202020" "$SKIN" "#2A2A2A" none      none      jac
 npc admiral_coder  "#1E2A4A" "skirt:#1E2A4A" "$SKIN" "bob:#C8C8C8" none none      jacket       # navy uniform, grey bob
 npc first_programmer "#5A3A6A" "skirt:#5A3A6A" "$SKIN" "bun:#2A1E18" none none    plain        # 19th-century dress, hair in a bun
 
+# --- Touch controls (mobile): translucent round buttons, normal + pressed ------
+mkdir -p assets/ui/touch
+touch_button() { # name size glyph-draw-args...
+  local name=$1 size=$2; shift 2
+  local r=$(( size / 2 - 1 )) c=$(( size / 2 ))
+  for state in normal pressed; do
+    local fill="#FFFFFF30" ring="#FFFFFFA0"
+    [[ $state == pressed ]] && fill="#FFFFFF80" && ring="#FFFFFFFF"
+    magick -size ${size}x${size} xc:none +antialias -fill "$fill" -stroke "$ring" -strokewidth 1 \
+      -draw "circle $c,$c $c,$((c - r))" -stroke none -fill "#FFFFFFE0" "$@" "PNG32:assets/ui/touch/${name}_${state}.png"
+  done
+}
+touch_button left 22 -draw "polygon 7,11 13,6 13,16"
+touch_button right 22 -draw "polygon 15,11 9,6 9,16"
+touch_button up 22 -draw "polygon 11,6 6,13 16,13"
+touch_button down 22 -draw "polygon 11,16 6,9 16,9"
+touch_button jump 30 -draw "polygon 15,7 8,16 12,16 12,22 18,22 18,16 22,16"
+touch_button attack 30 -fill "#5C3A1E" -draw "rectangle 9,11 21,20" -fill "$RADICLE_RED" -draw "rectangle 9,14 21,15" -fill "#FFFFFFE0" -draw "rectangle 13,8 17,10"
+touch_button special 24 -font assets/fonts/PressStart2P-Regular.ttf -pointsize 8 -gravity center -annotate +1+1 "DB"
+touch_button pause 18 -draw "rectangle 6,5 7,12" -draw "rectangle 10,5 11,12"
+
 # --- Background: night skyline (384x224) -------------------------------------
 RANDOM=42
 sky=(-size 384x224 gradient:"#1A2A4E"-"#4A5A86")

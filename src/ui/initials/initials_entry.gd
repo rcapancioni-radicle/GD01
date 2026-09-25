@@ -26,8 +26,16 @@ func _ready() -> void:
 		var slot := Label.new()
 		slot.add_theme_font_size_override(&"font_size", 32)
 		slot.position = Vector2(140 + i * 38, 104)
+		slot.mouse_filter = Control.MOUSE_FILTER_STOP
+		slot.custom_minimum_size = Vector2(32, 40)
+		slot.gui_input.connect(_on_slot_input.bind(i, slot))
 		add_child(slot)
 		_slots.append(slot)
+	var ok := UiKit.label(self, tr("INITIALS_OK"), Vector2(172, 156), Palette.GOLD, 16, false)
+	ok.mouse_filter = Control.MOUSE_FILTER_STOP
+	ok.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and not _done:
+			confirm())
 	UiKit.label(self, tr("INITIALS_HINT"), Vector2(0, 180), Palette.STEEL, 8)
 	_refresh()
 	AudioManager.music(&"title")
@@ -57,6 +65,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	_refresh()
 	get_viewport().set_input_as_handled()
+
+
+func _on_slot_input(event: InputEvent, i: int, slot: Label) -> void:
+	if _done or not (event is InputEventMouseButton and event.pressed):
+		return
+	cursor = i
+	change_letter(1 if (event as InputEventMouseButton).position.y < slot.size.y * 0.5 else -1)
 
 
 func initials() -> String:

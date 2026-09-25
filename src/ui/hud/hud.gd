@@ -26,6 +26,7 @@ var _dialogue_tween: Tween
 var pause: PauseMenu
 var continue_screen: ContinueScreen
 var boss_bar: BossBar
+var touch_controls: TouchControls
 
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
@@ -72,6 +73,8 @@ func _ready() -> void:
 	continue_screen.expired.connect(continue_expired.emit)
 	boss_bar = BossBar.new()
 	add_child(boss_bar)
+	touch_controls = TouchControls.new()
+	add_child(touch_controls)
 	EventBus.score_changed.connect(_on_score_changed)
 	EventBus.budget_changed.connect(_on_budget_changed)
 	EventBus.records_changed.connect(_on_records_changed.unbind(2))

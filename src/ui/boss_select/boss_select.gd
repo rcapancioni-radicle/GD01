@@ -30,7 +30,9 @@ func _ready() -> void:
 	UiKit.veil(self, 0.9)
 	UiKit.label(self, tr("SELECT_TITLE"), Vector2(0, 14), Palette.RADICLE_RED)
 	for i in boss_ids.size():
-		_cards.append(_card(boss_ids[i], Vector2(40 + i * 164, 36)))
+		var card := _card(boss_ids[i], Vector2(40 + i * 164, 36))
+		card.gui_input.connect(_on_card_input.bind(i))
+		_cards.append(card)
 	# Start on the first partner still to face.
 	for i in boss_ids.size():
 		if not GameManager.is_boss_defeated(boss_ids[i]):
@@ -50,6 +52,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _on_card_input(event: InputEvent, i: int) -> void:
+	if not _done and event is InputEventMouseButton and event.pressed:
+		index = i
+		_refresh()
+		choose()
 
 
 func select(i: int) -> void:

@@ -41,6 +41,7 @@ func _ready() -> void:
 		label.position = card.position + Vector2(0, 104)
 		label.size = Vector2(96, 8)
 		add_child(label)
+		card.gui_input.connect(_on_card_input.bind(i))
 		_cards.append(card)
 		_sprites.append(sprite)
 	_refresh()
@@ -59,6 +60,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _on_card_input(event: InputEvent, i: int) -> void:
+	if not _done and event is InputEventMouseButton and event.pressed:
+		index = i
+		choose()
 
 
 func select(i: int) -> void:

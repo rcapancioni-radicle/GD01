@@ -81,7 +81,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"insert_coin"):
+	var tap: bool = event is InputEventMouseButton and event.pressed and not _menu.visible
+	if event.is_action_pressed(&"insert_coin") or tap:
 		GameManager.insert_coin()
 		AudioManager.sfx(&"coin_insert")
 		get_viewport().set_input_as_handled()

@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 		_leave(Scenes.DEMO if GameManager.attract_mode else Scenes.TITLE)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
 		GameManager.attract_mode = false
 		_leave(Scenes.TITLE)

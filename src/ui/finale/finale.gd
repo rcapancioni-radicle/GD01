@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 		_finish()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if _time >= T_BRAND and event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
 		_finish()
 

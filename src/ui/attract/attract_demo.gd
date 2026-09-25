@@ -50,6 +50,7 @@ func _ready() -> void:
 	level.end_of_level_side_effects = false
 	add_child(level)
 	level.player.health.invulnerable = true
+	level.hud.touch_controls.visible = false
 	var timeline := InputTimeline.new()
 	add_child(timeline)
 	timeline.start(level.player, steps())

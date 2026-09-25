@@ -17,6 +17,7 @@ var _timer: Timer
 
 func _ready() -> void:
 	add_theme_stylebox_override(&"panel", UiKit.panel_style())
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	position = Vector2(112, 56)
 	custom_minimum_size = Vector2(160, 96)
 	visible = false
@@ -81,7 +82,8 @@ func handle(event: InputEvent) -> bool:
 		GameManager.insert_coin()
 		AudioManager.sfx(&"coin_insert")
 		_refresh()
-	elif event.is_action_pressed(&"start") or event.is_action_pressed(&"ui_accept"):
+	elif event.is_action_pressed(&"start") or event.is_action_pressed(&"ui_accept") \
+			or (event is InputEventMouseButton and event.pressed):
 		try_continue()
 	else:
 		return false

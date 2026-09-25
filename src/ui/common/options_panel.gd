@@ -29,8 +29,10 @@ func _ready() -> void:
 		func() -> String: return tr("OPT_SFX") % _volume_steps("sfx_volume"),
 		func() -> String: return tr("OPT_LANGUAGE") % tr("OPT_LANGUAGE_NAME"),
 		func() -> String: return tr("OPT_FULLSCREEN") % tr("OPT_ON" if SaveManager.get_setting("fullscreen", false) else "OPT_OFF"),
+		func() -> String: return tr("OPT_TOUCH") % tr("OPT_TOUCH_" + String(SaveManager.get_setting("touch_controls", "auto")).to_upper()),
 		func() -> String: return tr("MENU_BACK"),
 	] as Array[Callable])
+	_menu.adjustable_rows = [0, 1, 2, 3, 4]
 	_menu.adjusted.connect(_on_adjusted)
 	_menu.chosen.connect(_on_chosen)
 	_menu.cancelled.connect(_close)
@@ -74,6 +76,8 @@ func _on_adjusted(row: int, direction: int) -> void:
 			_toggle_language()
 		3:
 			_toggle_fullscreen()
+		4:
+			_cycle_touch(direction)
 	SaveManager.save_game()
 	_menu.refresh()
 
@@ -85,6 +89,8 @@ func _on_chosen(row: int) -> void:
 		3:
 			_on_adjusted(3, 1)
 		4:
+			_on_adjusted(4, 1)
+		5:
 			_close()
 
 
@@ -97,6 +103,14 @@ func _toggle_language() -> void:
 func _toggle_fullscreen() -> void:
 	SaveManager.set_setting("fullscreen", not SaveManager.get_setting("fullscreen", false))
 	SaveManager.apply_settings()
+
+
+func _cycle_touch(direction: int) -> void:
+	var modes: Array[String] = ["auto", "on", "off"]
+	var i := modes.find(String(SaveManager.get_setting("touch_controls", "auto")))
+	SaveManager.set_setting("touch_controls", modes[wrapi(i + direction, 0, modes.size())])
+	for node in get_tree().get_nodes_in_group(&"touch_controls"):
+		(node as TouchControls).refresh()
 
 
 func _close() -> void:
