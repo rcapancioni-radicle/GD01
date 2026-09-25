@@ -131,19 +131,58 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 | **Il Custode dell'Excel** | Distanza | Idle → Aim → lancia fogli Excel/email in ventaglio → Cooldown; si allontana se il player è vicino |
 
 ### 4.2 Villain: Angelo e Roberto
-- **Angelo, il tecnico** (boss di metà livello): combatte davanti al grande Database, che è la sua arena. Moveset proposto:
-  - `DROP TABLE`: porzioni del pavimento (tabelle) crollano e vanno evitate;
-  - `JOIN`: catene di luce che collegano due punti dell'arena e fanno da barriera;
-  - **tempesta di acronimi**: blocchi ERP/CRM/SQL/DB che piovono dall'alto;
-  - **DEADLOCK** (fase 2, sotto il 50%): due blocchi si chiudono sul giocatore da lati opposti;
-  - sconfitto, "approva la migrazione" e apre la strada verso la sala riunioni.
-- **Roberto, il commerciale** (boss finale, sala riunioni): la trattativa. Moveset proposto:
-  - **preventivi** lanciati come proiettili;
-  - **clausole contrattuali**: barriere di pergamena da rompere per raggiungerlo;
-  - **"ti chiamo io"**: sparisce e ricompare in un altro punto dell'arena;
-  - **"ultima offerta"** (fase 2): attacchi più rapidi;
-  - sconfitto, **firma il contratto** e stringe la mano al cliente.
-- Le mosse vanno personalizzate con tratti fisici e frasi tipiche reali (vedi §10).
+
+#### Angelo, il tecnico: "Tutto nel database"
+**Filosofia:** database-first, con la logica dentro il DB esposta via API; è contrario ai frontend JavaScript
+pesanti (framework, `node_modules` infiniti). Boss di metà livello, combatte davanti al grande Database con le radici rosse.
+
+Moveset:
+- **API REST**: lancia endpoint come proiettili, ognuno con un comportamento diverso e leggibile:
+  - `GET`: va e torna come un boomerang;
+  - `POST`: traiettoria a parabola, esplode a terra;
+  - `PUT`: sostituisce una piattaforma con un'altra in un punto diverso;
+  - `DELETE`: cancella per qualche secondo la piattaforma su cui sta il giocatore.
+- **"La logica sta nel DB"**: il Database risucchia il giocatore verso di sé, e bisogna correre in direzione opposta.
+- `DROP TABLE`: porzioni del pavimento (tabelle) crollano e vanno evitate.
+- **`node_modules`** (fase 2): una valanga di pacchetti cade e riempie l'arena, da distruggere o scavalcare.
+  È la sua frecciata al mondo JavaScript: "Tutto questo… per un bottone?"
+- **DEADLOCK** (fase 2, sotto il 50%): due blocchi si chiudono sul giocatore da lati opposti.
+- **Tell:** prima di ogni attacco passa dall'espressione calma a quella scettica, con il sopracciglio alzato.
+- **Sconfitto:** "approva la migrazione", le radici si accendono e si apre la strada verso la sala riunioni.
+
+Battute (proposte, da validare con Angelo):
+- Pre-scontro: *"Frontend in JavaScript? Vediamo se sopravvive a una query vera."*
+- *"La logica sta nel database. Il resto è un'API."*
+- *"Un altro framework? Aspetta la prossima settimana, ne esce uno nuovo."*
+- *"Sei sicuro della tua query?"*
+- Sconfitto: *"Ok… i dati sono in buone mani. Migrazione approvata."*
+
+> **Nota brand:** framework e librerie JavaScript restano **generici** ("il framework del mese", `node_modules`,
+> `npm install`), senza loghi né nomi commerciali (Angular, React…), come vale per Oracle.
+
+#### Roberto, il commerciale: "Parliamo di numeri"
+**Filosofia:** lo stereotipo del commerciale che vive per **fatturare**. Sempre sorridente, sempre con un'offerta pronta. Boss finale nella sala riunioni.
+
+Moveset:
+- **Preventivi**: lanciati come proiettili a raffica.
+- **Stretta di mano**: presa a distanza ravvicinata che immobilizza il giocatore e **gli sottrae Budget**,
+  oltre all'Energia. È l'unico boss che ti prende i soldi.
+- **Upselling**: evoca moduli aggiuntivi ("…e ci mettiamo anche il CRM?") che inseguono il giocatore.
+- **Clausole contrattuali**: barriere di pergamena da rompere per raggiungerlo; il tell è che **si infila gli occhiali**
+  per "leggere bene il contratto".
+- **Canone annuale**: un'ondata che si ripete a ritmo fisso, prevedibile, da imparare a schivare.
+- **Pranzo di lavoro**: si siede al tavolo ed è invulnerabile per qualche secondo; è il momento di raccogliere cure e budget.
+- **"Ti chiamo io"**: sparisce e ricompare in un altro punto dell'arena.
+- **Ultima offerta** (fase 2): occhiali sempre indossati, attacchi più rapidi, pioggia di **fatture**.
+- **Sconfitto:** firma il contratto, stringe la mano al cliente e… **emette subito la fattura**.
+  Il finale diventa: **"PROGETTO CONSEGNATO… E FATTURATO"**.
+
+Battute (proposte, da validare con Roberto):
+- Pre-scontro: *"Prima di firmare… parliamo di numeri."*
+- *"Ti faccio un prezzo da amico."*
+- *"Firmiamo entro venerdì e la formazione te la regalo."*
+- *"Fattura in arrivo!"*
+- Sconfitto: *"Affare fatto. La fattura ti arriva stasera."*
 
 #### Scheda aspetto — Roberto
 Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (escluse da git).
@@ -215,7 +254,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 4. **Radicle Store / area break**: negozio e checkpoint.
 5. **Sala server → il cuore del Database**: rack come piattaforme, ascensori, terminali COMMIT → **boss Angelo** davanti al grande cilindro del DB.
 6. **Sala riunioni** → **boss Roberto** → contratto firmato; i record raccolti confluiscono nel Database;
-   "PROGETTO CONSEGNATO", tally (punti, budget, dati migrati %) e finale promozionale.
+   "PROGETTO CONSEGNATO… E FATTURATO", tally (punti, budget, dati migrati %) e finale promozionale.
 
 Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno, vetrate e uffici, primo piano.
 Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei colori Radicle.
@@ -268,7 +307,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
-1. **Angelo e Roberto:** aspetto definito; mancano **tic e frasi tipiche** di entrambi per le mosse e le battute pre-combattimento.
+1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.
 2. **Brand:** logo e colore acquisiti; mancano **claim** e **sito** da mostrare nel finale.
 3. **Icone della Silicon Valley:** confermare l'approccio "omaggio non nominato" (§4.3).
 4. **Premessa narrativa** (§1): va bene?
