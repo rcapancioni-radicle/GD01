@@ -1,6 +1,6 @@
 # CLAUDE.md — GD01
 
-Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**), ambientato nel mondo aziendale e IT. Gioco **promozionale** per pubblico esterno di **Radicle** (software house di gestionali: ERP, CRM, database, backup). Protagonista: un cliente che vuole acquistare il software. Nemici: manager; boss separati: i soci Angelo e Roberto (Angelo: database-first, anti framework JS; Roberto: il commerciale che vive per fatturare; presa in giro affettuosa, mai offensiva). Icone della Silicon Valley solo come omaggi non nominati. Tono epico e serio, divertente ma non comico. Progetto R&D in vibe coding.
+Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**), ambientato nel mondo aziendale e IT. Gioco **promozionale** per pubblico esterno di **Radicle** (software house di gestionali: ERP, CRM, database, backup). Protagonista: un cliente che vuole acquistare il software. Nemici: manager; boss separati e alla pari (ordine a scelta del giocatore): i soci Angelo e Roberto (Angelo: database-first, anti framework JS; Roberto: il commerciale che vive per fatturare; presa in giro affettuosa, mai offensiva). Icone della Silicon Valley solo come omaggi non nominati. Tono epico e serio, divertente ma non comico. Progetto R&D in vibe coding.
 - Contesto: [project_context.md](project_context.md)
 - Design e decisioni: [docs/GDD.md](docs/GDD.md) (aggiornarlo quando cambia una decisione)
 

@@ -14,25 +14,29 @@ clienti, prospect, visitatori di fiere ed eventi.
   l'ironia nasce dal riconoscersi nelle situazioni aziendali (Excel condivisi, reply-all, riunioni infinite).
 - **Protagonista:** un **cliente** che vuole acquistare un software gestionale.
 - **Nemici:** **manager** che ostacolano il progetto.
-- **Villain:** **Roberto e Angelo**, i soci di Radicle, da sconfiggere **separatamente**. Sono villain
+- **Villain:** **Angelo e Roberto**, i soci di Radicle, da sconfiggere **separatamente**, **alla pari e senza gerarchia**:
+  il giocatore **sceglie chi affrontare per primo**. Sono villain
   "da arcade": gli ultimi e più duri guardiani del miglior software. È una presa in giro affettuosa e mai offensiva.
 - **Personaggi di supporto:** icone della Silicon Valley (vedi §4.3), bloccate in riunione e da liberare.
 - **Nessuno muore:** i nemici sconfitti "escono dalla riunione" in un turbine di fogli e post-it.
-  Roberto e Angelo, battuti, stringono la mano al cliente.
+  Angelo e Roberto, battuti, stringono la mano al cliente.
 
 ### Premessa narrativa (proposta)
 L'azienda del protagonista affoga nel caos: Excel condivisi, dati persi, email infinite, backup mai fatti.
 Il cliente ha deciso: vuole **il gestionale Radicle**. Prima però deve farsi strada tra i manager della sua
 azienda, che resistono al cambiamento ("abbiamo sempre fatto così"), poi arrivare in Radicle e **superare la prova
-dei due soci**:
-- **Angelo** mette alla prova il cliente sul piano tecnico e di prodotto;
-- **Roberto** lo sfida nella trattativa finale.
+dei due soci**, nell'ordine che preferisce:
+- **Angelo** mette alla prova il cliente sul piano tecnico: la **migrazione dei dati**;
+- **Roberto** lo sfida sul piano commerciale: la **trattativa**.
+
+Servono entrambe le vittorie: la migrazione approvata da Angelo **e** il contratto firmato da Roberto.
 
 Filo conduttore: **i dati**. Nella zona A i dati del cliente sono sparsi e corrotti (fogli Excel, faldoni,
 chiavette USB). Il cliente li raccoglie come **record** lungo il livello; nella zona B li porta al cuore di Radicle,
 **il Database**, dove confluiscono e finalmente si mettono in ordine.
 
-Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO… E FATTURATO"**, poi il messaggio promozionale e il sito di Radicle.
+Battuti entrambi, nel **finale congiunto** i due soci compaiono insieme davanti al Database: Angelo avvia la
+migrazione, Roberto consegna il contratto (e la fattura). **"PROGETTO CONSEGNATO… E FATTURATO"**, poi il messaggio promozionale e il sito di Radicle.
 
 ## 2. Decisioni prese
 
@@ -64,9 +68,9 @@ Battuti entrambi, arriva il contratto firmato: **"PROGETTO CONSEGNATO… E FATTU
 | 25 | Protagonista | **Il cliente**, con due skin selezionabili (uomo/donna) e stesso gameplay |
 | 26 | Sessione | Partite da 5–10 minuti, classifica locale; ideale per stand ed eventi |
 | 27 | Pubblico | **Esterno** (gioco promozionale) |
-| 28 | Villain | **Roberto e Angelo**, due boss separati |
+| 28 | Villain | **Angelo e Roberto**, due boss separati **di pari importanza**; il giocatore sceglie l'ordine |
 | 29 | NPC | Icone della Silicon Valley come **omaggi/parodie non nominate** (vedi §4.3) |
-| 30 | Ruoli boss | **Angelo = tecnico** (boss di metà livello), **Roberto = commerciale** (boss finale) |
+| 30 | Ruoli boss | **Angelo = tecnico**, **Roberto = commerciale**; nessuna gerarchia (§4.2) |
 | 31 | Prodotti | Nomi generici: **Radicle CRM, Radicle ERP, Radicle DB, Radicle Backup, Radicle Low-Code**… |
 | 32 | Database protagonista | Il **database** è l'elemento centrale di storia, meccaniche e grafica (§3.1) |
 | 33 | Vincolo brand | **Mai citare Oracle o APEX** (né nomi, né loghi, né termini proprietari come PL/SQL; il rosso è quello di Radicle, usato con il suo logo); solo SQL e concetti DB generici |
@@ -132,9 +136,20 @@ Archetipi riconoscibili, trattati con serietà: sono avversari, non macchiette.
 
 ### 4.2 Villain: Angelo e Roberto
 
+#### Parità tra i due boss (regola di design)
+- **Nessuna gerarchia:** stessa importanza narrativa, stessa durata dello scontro, stessi HP di base, stesso numero di fasi (2).
+- **Ordine libero:** il giocatore sceglie chi affrontare per primo (vedi §5, "Atrio Radicle").
+- **Difficoltà bilanciata sull'ordine:** chi viene affrontato **per secondo** riceve lo stesso potenziamento
+  (+velocità degli attacchi); vale per entrambi, così nessuno dei due è "il boss finale".
+- **Ricompense incrociate** (stile Mega Man): ogni vittoria dà un potenziamento utile contro l'altro.
+  - Battere **Angelo** → **Radicle DB**: `SELECT` potenziata, efficace contro preventivi e fatture di Roberto.
+  - Battere **Roberto** → **Contratto firmato**: scudo che blocca un proiettile, efficace contro le API di Angelo.
+- **Presentazione paritaria:** ritratti della stessa dimensione, nomi in ordine alfabetico (Angelo, Roberto),
+  stesse schermate di intro e di vittoria.
+
 #### Angelo, il tecnico: "Tutto nel database"
 **Filosofia:** database-first, con la logica dentro il DB esposta via API; è contrario ai frontend JavaScript
-pesanti (framework, `node_modules` infiniti). Boss di metà livello, combatte davanti al grande Database con le radici rosse.
+pesanti (framework, `node_modules` infiniti). Combatte nel **Data Center**, davanti al grande Database con le radici rosse.
 
 Moveset:
 - **API REST**: lancia endpoint come proiettili, ognuno con un comportamento diverso e leggibile:
@@ -161,7 +176,7 @@ Battute (proposte, da validare con Angelo):
 > `npm install`), senza loghi né nomi commerciali (Angular, React…), come vale per Oracle.
 
 #### Roberto, il commerciale: "Parliamo di numeri"
-**Filosofia:** lo stereotipo del commerciale che vive per **fatturare**. Sempre sorridente, sempre con un'offerta pronta. Boss finale nella sala riunioni.
+**Filosofia:** lo stereotipo del commerciale che vive per **fatturare**. Sempre sorridente, sempre con un'offerta pronta. Combatte nella **sala riunioni**.
 
 Moveset:
 - **Preventivi**: lanciati come proiettili a raffica.
@@ -250,11 +265,18 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 2. **Open space**: scrivanie come piattaforme, Manager in Call, prima icona della Silicon Valley bloccata in riunione.
 3. **Archivio cartaceo**: pile di faldoni, scale, Custodi dell'Excel, percorso alternativo con budget extra.
 
-**Zona B — Radicle** (la meta)
-4. **Radicle Store / area break**: negozio e checkpoint.
-5. **Sala server → il cuore del Database**: rack come piattaforme, ascensori, terminali COMMIT → **boss Angelo** davanti al grande cilindro del DB.
-6. **Sala riunioni** → **boss Roberto** → contratto firmato; i record raccolti confluiscono nel Database;
-   "PROGETTO CONSEGNATO… E FATTURATO", tally (punti, budget, dati migrati %) e finale promozionale.
+**Zona B — Radicle** (la meta, struttura a hub)
+4. **Atrio Radicle** (hub): Radicle Store, terminale COMMIT e un **ascensore** con due destinazioni.
+   Entrando nell'ascensore compare la schermata coin-op **"SCEGLI IL TUO AVVERSARIO"**, con i ritratti di Angelo e
+   Roberto affiancati e della stessa dimensione. Il boss già sconfitto appare con il timbro "APPROVATO" o "FIRMATO".
+5. **Ramo Angelo: Data Center**: rack come piattaforme, radici luminose, COMMIT → **boss Angelo** davanti al grande Database.
+   Vittoria → "MIGRAZIONE APPROVATA" e ritorno all'atrio.
+6. **Ramo Roberto: piano direzionale**: corridoi vetrati, sale d'attesa, COMMIT → **boss Roberto** nella sala riunioni.
+   Vittoria → "CONTRATTO FIRMATO" e ritorno all'atrio.
+7. **Finale congiunto** (dopo entrambe le vittorie): i due soci insieme davanti al Database, i record raccolti
+   scorrono lungo le radici, "PROGETTO CONSEGNATO… E FATTURATO", tally (punti, budget, dati migrati %) e messaggio promozionale.
+
+I due rami hanno **lunghezza e difficoltà equivalenti**.
 
 Deadline del livello: ~300 s. Parallasse a 3 strati: skyline notturno, vetrate e uffici, primo piano.
 Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei colori Radicle.
@@ -270,7 +292,7 @@ Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei 
 - Pixel art a 384×224, tile 16×16, sprite del protagonista ~32×48.
 - Palette: zona A grigio/beige da ufficio con luce al neon; zona B pulita, con gli **accenti in rosso Radicle**.
   Poiché il rosso è il colore del brand (il "buono"), **pericolo e danno usano arancio, giallo e flash bianco**, mai il rosso Radicle.
-- **Roberto e Angelo** in pixel art riconoscibile (tratti da fornire, vedi §10).
+- **Angelo e Roberto** in pixel art riconoscibile (schede aspetto in §4.2), con sprite di pari dettaglio e dimensione.
 - Asset placeholder generati da script in `tools/` (ImageMagick) → output in `assets/`.
 - **Contratto di sostituzione:** dimensioni dei frame, numero di frame e nomi delle animazioni fissati in un file dati;
   l'arte definitiva sostituisce solo i PNG.
@@ -304,7 +326,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M2 – Nemici & juice** | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
 | **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
-| **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, finale promozionale, bilanciamento, preset export | Boss FSM, export |
+| **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte
 1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.
