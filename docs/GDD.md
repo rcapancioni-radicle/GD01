@@ -157,17 +157,22 @@ Foto di riferimento locale in `docs/reference/roberto.png` (esclusa da git).
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 
 #### Scheda aspetto — Angelo
-Foto di riferimento locale in `docs/reference/angelo.png` (esclusa da git).
-- **Capelli:** corti, **castano scuro**, stempiatura leggera e fronte alta.
+Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escluse da git).
+- **Capelli:** corti, **castano molto scuro / quasi nero**, lati corti e un po' più volume sopra, stempiatura leggera, fronte alta.
 - **Barba:** corta e **scura, piena**, ben definita su guance e mento, con i baffi. È il tratto distintivo n.1: più scura e
   "piena" di quella di Roberto, così i due si distinguono subito.
 - **Occhiali:** nessuno, un contrasto netto con Roberto.
-- **Abbigliamento:** **camicia azzurra** button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
+- **Abbigliamento:** la **camicia azzurra** ricorre in entrambe le foto ed è il suo colore firma. Button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
   È il tecnico sul campo, sempre operativo.
-- **Espressione:** sorriso tranquillo con gli occhi socchiusi, da chi sa già come finirà la migrazione.
+- **Espressione:** due registri, utili per il boss:
+  - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già come finirà la migrazione (idle, vittoria);
+  - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
+    (battuta prima dello scontro, taunt tra un attacco e l'altro).
 - **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba scura compatta, badge che
   oscilla durante i movimenti. Il lanyard va nei **colori Radicle**, non rosso, per evitare rimandi ad altri brand.
   Quando incassa un colpo si arrotola ancora di più le maniche.
+- **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
+  un'apparizione nelle cutscene o come cameo in un livello futuro.
 
 #### Contrasto visivo tra i due boss
 | | Angelo (tecnico) | Roberto (commerciale) |
