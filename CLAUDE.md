@@ -10,7 +10,7 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Avvia il gioco: `godot --path .`
 - Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
 - Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
-- Rigenera asset placeholder: `tools/gen_placeholders.sh`
+- Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
 - Rigenera la mappa dei controlli in `project.godot`: `godot --headless --path . -s tools/setup_input_map.gd`
   (non modificare a mano la sezione `[input]`: si cambia `tools/setup_input_map.gd`)
 - Verifica visiva senza intervento umano (Movie Maker, un PNG per frame a 384×224):
@@ -103,6 +103,27 @@ docs/          GDD e note di design
 - Mai creare/aggiungere corpi fisici dentro un callback fisico (`body_entered`, ecc.): usare `call_deferred`
   (vedi `Pickup.spawn`, `LockedCabinet`, `LevelExit`).
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
+
+## Flusso di gioco e UI
+- Scene del flusso in `Scenes` (`src/core/scenes.gd`): titolo → livello → (CONTINUE / tally) → iniziali se record →
+  classifica → titolo. Attract mode: titolo inattivo 20 s → classifica → demo (`src/ui/attract/`) → titolo.
+- Menu: `MenuList` (righe = callable, cursore, `ui_*` + `start`), `OptionsPanel` (volumi, lingua, schermo; salva
+  subito). Chi mette in pausa il gioco (pausa, Store, CONTINUE) gestisce anche la ripresa; `SceneLoader` toglie
+  sempre la pausa al cambio scena.
+- Store: `StoreItem` in `src/data/store/*.tres`, acquisti in `GameManager.buy()` → `EventBus.upgrade_bought`
+  (il Player applica ERP/Firewall/Patch, il Level la Proroga). CRM = biglietti a ricerca, DB = SELECT (tasto C).
+- I test che salvano usano un file separato (`SaveManager.save_path`), per non toccare la classifica reale.
+
+## Audio
+- `AudioManager.sfx(&"id")` e `AudioManager.music(&"id")`; id elencati in `SFX_IDS` / `MUSIC_FILES`
+  (verificati dai test). Musica in loop via `edit/loop_mode=2` negli `.import`.
+- Tutto l'audio è generato da `tools/gen_audio.py` (solo libreria standard Python). Il tema della zona A è ispirato
+  al riferimento in `docs/reference/audio/` (tempo, tonalità, arco di energia), non copiato.
+
+## Materiali di riferimento
+- File forniti come riferimento (musica, immagini, foto) vanno in `docs/reference/`: esclusi da git e, grazie a
+  `docs/.gdignore`, anche da Godot e dall'export. **Non vanno mai usati come asset del gioco**: si analizzano e si
+  crea materiale originale con la stessa atmosfera.
 
 ## Asset
 - Asset placeholder generati da `tools/gen_placeholders.sh` con ImageMagick; rigenerabili, mai modificati a mano.

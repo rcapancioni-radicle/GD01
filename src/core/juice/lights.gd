@@ -5,6 +5,10 @@ extends RefCounted
 static var _radial: GradientTexture2D
 
 
+static func clear_cache() -> void:
+	_radial = null
+
+
 static func radial_texture() -> GradientTexture2D:
 	if _radial == null:
 		var gradient := Gradient.new()

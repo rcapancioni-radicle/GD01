@@ -47,3 +47,12 @@ extends Resource
 @export var card_damage: int = 1
 @export var card_speed: float = 240.0
 @export var card_lifetime: float = 0.6
+## Radicle CRM: cards steer toward managers (radians per second).
+@export var card_homing_turn: float = 7.0
+@export var card_homing_range: float = 160.0
+
+@export_group("SELECT (Radicle DB)")
+@export var select_damage: int = 2
+@export var select_length: float = 220.0
+@export var select_duration: float = 0.3
+@export var select_cooldown: float = 2.5

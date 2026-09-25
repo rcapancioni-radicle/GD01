@@ -32,6 +32,7 @@ func physics_update(delta: float) -> void:
 func _throw() -> void:
 	var e := enemy
 	var hand: Marker2D = e.get_node("%Hand")
+	AudioManager.sfx(&"throw", 0.1)
 	for launch in FAN:
 		var sheet: ExcelSheet = SHEET_SCENE.instantiate()
 		sheet.velocity = Vector2(launch.x * e.facing, launch.y)

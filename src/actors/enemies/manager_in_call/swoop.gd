@@ -20,6 +20,7 @@ func enter(_data: Dictionary = {}) -> void:
 	e.set_facing(_direction)
 	var p := e.player()
 	_target_y = p.global_position.y - TARGET_HEIGHT if p else _start.y
+	AudioManager.sfx(&"swoop")
 	if e.rng.randf() < BUBBLE_CHANCE:
 		e.say(e.data.bubble_key)
 

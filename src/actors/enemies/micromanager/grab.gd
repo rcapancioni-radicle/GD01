@@ -15,6 +15,7 @@ func enter(_data: Dictionary = {}) -> void:
 	_grab.activate()
 	e.velocity.x = e.facing * LUNGE_SPEED
 	e.play_animation(&"attack")
+	AudioManager.sfx(&"grab")
 
 
 func exit() -> void:

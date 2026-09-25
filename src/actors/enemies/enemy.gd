@@ -134,6 +134,7 @@ func finish_defeat() -> void:
 	Fx.paper_burst(self, center, 18)
 	Fx.score_popup(self, center + Vector2(0, -12), "%d" % data.score)
 	Juice.shake(DEFEAT_SHAKE)
+	AudioManager.sfx(&"enemy_out", 0.05)
 	var parent := get_parent()
 	for kind in data.roll_drops(rng):
 		if kind == &"record" and suppress_record_drops:
@@ -147,6 +148,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
 	flash.flash()
+	AudioManager.sfx(&"hit", 0.1)
 	Fx.paper_burst(self, hitbox.global_position, 5)
 	Juice.hit_stop(DEFEAT_HIT_STOP if health.is_dead() else hitbox.hit_stop)
 	if not health.is_dead():

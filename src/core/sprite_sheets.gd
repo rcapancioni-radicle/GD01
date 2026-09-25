@@ -23,6 +23,12 @@ static func manifest() -> Dictionary:
 	return _manifest
 
 
+## Releases the cached textures (called on exit, see GameManager).
+static func clear_cache() -> void:
+	_cache.clear()
+	_manifest = {}
+
+
 static func has_sheet(id: StringName) -> bool:
 	return manifest().has(String(id))
 

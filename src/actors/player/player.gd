@@ -8,6 +8,7 @@ signal died
 signal health_changed(current: int, maximum: int)
 
 const CARD_SCENE := preload("res://src/actors/projectiles/business_card.tscn")
+const SELECT_BEAM_SCENE := preload("res://src/actors/projectiles/select_beam.tscn")
 const MELEE_Y_STAND := -26.0
 const MELEE_Y_CROUCH := -14.0
 const BLINK_PERIOD_MS := 60
@@ -28,6 +29,7 @@ var ladder: Ladder = null
 var _coyote_left: float = 0.0
 var _jump_buffer_left: float = 0.0
 var _card_cooldown_left: float = 0.0
+var _select_cooldown_left: float = 0.0
 var _drop_through_left: float = 0.0
 var _on_platform: bool = false
 var _slow_factor: float = 1.0
@@ -60,6 +62,9 @@ func _ready() -> void:
 	melee_hitbox.hit_stop = stats.melee_hit_stop
 	melee_hitbox.deactivate()
 	set_crouching(false)
+	apply_upgrades()
+	health.reset()
+	EventBus.upgrade_bought.connect(_on_upgrade_bought)
 
 
 func _physics_process(delta: float) -> void:
@@ -110,6 +115,7 @@ func move() -> void:
 	move_and_slide()
 	if is_on_floor() and not _was_on_floor and fall_speed > 150.0:
 		Fx.dust(self, global_position)
+		AudioManager.sfx(&"land", 0.1)
 	_was_on_floor = is_on_floor()
 	_on_platform = false
 	if is_on_floor():
@@ -137,6 +143,7 @@ func try_jump() -> bool:
 func start_jump(velocity_scale: float = 1.0) -> void:
 	if is_on_floor():
 		Fx.dust(self, global_position)
+	AudioManager.sfx(&"jump", 0.05)
 	velocity.y = stats.jump_velocity * velocity_scale
 	_coyote_left = 0.0
 	_jump_buffer_left = 0.0
@@ -186,6 +193,48 @@ func throw_card() -> void:
 	parent.add_child(card)
 	card.global_position = card_spawn.global_position
 	_card_cooldown_left = stats.card_cooldown
+	AudioManager.sfx(&"card", 0.05)
+
+
+# --- SELECT (Radicle DB) ---
+
+func has_select() -> bool:
+	return GameManager.has_upgrade(&"db")
+
+
+func can_select() -> bool:
+	return has_select() and _select_cooldown_left <= 0.0
+
+
+## 0..1, 1 = ready (for the HUD).
+func select_readiness() -> float:
+	return 1.0 - clampf(_select_cooldown_left / stats.select_cooldown, 0.0, 1.0)
+
+
+func fire_select() -> void:
+	var beam: SelectBeam = SELECT_BEAM_SCENE.instantiate()
+	beam.setup(stats)
+	facing_pivot.add_child(beam)
+	_select_cooldown_left = stats.select_cooldown
+	AudioManager.sfx(&"select_beam")
+
+
+# --- Upgrades ---
+
+## Applies the store upgrades of this run (ERP damage, Firewall max energy).
+func apply_upgrades() -> void:
+	melee_hitbox.damage = stats.melee_damage + GameManager.upgrade_count(&"erp")
+	health.max_health = stats.max_health + GameManager.upgrade_count(&"firewall")
+
+
+func _on_upgrade_bought(id: StringName) -> void:
+	apply_upgrades()
+	match id:
+		&"firewall":
+			health.heal(1)
+		&"patch":
+			health.heal(health.max_health)
+	health.health_changed.emit(health.current, health.max_health)
 
 
 ## Crouching lowers the hurtbox (dodge high projectiles) and the melee swing.
@@ -244,6 +293,7 @@ func _update_timers(delta: float) -> void:
 	_coyote_left = stats.coyote_time if is_on_floor() else maxf(_coyote_left - delta, 0.0)
 	_jump_buffer_left = stats.jump_buffer_time if input.jump_pressed else maxf(_jump_buffer_left - delta, 0.0)
 	_card_cooldown_left = maxf(_card_cooldown_left - delta, 0.0)
+	_select_cooldown_left = maxf(_select_cooldown_left - delta, 0.0)
 	if _slow_left > 0.0:
 		_slow_left -= delta
 		if _slow_left <= 0.0:
@@ -273,6 +323,7 @@ func _on_hurt(hitbox: Hitbox, damage_taken: int) -> void:
 	if damage_taken <= 0:
 		return
 	_flash.flash()
+	AudioManager.sfx(&"hurt")
 	Juice.hit_stop(maxf(stats.hurt_hit_stop, hitbox.hit_stop))
 	Juice.shake(stats.hurt_shake)
 	if hitbox.slow_time > 0.0:

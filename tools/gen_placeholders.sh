@@ -75,7 +75,14 @@ person() {
   # Head
   a+=(-fill "$skin" -draw "rectangle 14,$((13+y)) 17,$((15+y))")
   a+=(-fill "$skin" -draw "rectangle 12,$((4+y)) 19,$((13+y))")
-  a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))")
+  if [[ $hair == receding:* ]]; then
+    # Receding hairline: thinner on top, bare temples (forehead shows at the corners).
+    hair=${hair#receding:}
+    a+=(-fill "$hair" -draw "rectangle 13,$((2+y)) 18,$((3+y))" -draw "rectangle 12,$((4+y)) 12,$((8+y))" \
+        -draw "rectangle 15,$((4+y)) 16,$((4+y))")
+  else
+    a+=(-fill "$hair" -draw "rectangle 12,$((2+y)) 19,$((4+y))" -draw "rectangle 12,$((5+y)) 12,$((8+y))")
+  fi
   [[ $style == turtleneck ]] && a+=(-fill "$shirt" -draw "rectangle 13,$((13+y)) 18,$((15+y))")
   [[ $beard != none ]] && a+=(-fill "$beard" -draw "rectangle 12,$((10+y)) 19,$((14+y))" \
                               -fill "$skin" -draw "rectangle 15,$((11+y)) 18,$((11+y))")
@@ -165,8 +172,8 @@ boss() { # id suit shirt skin hair beard glasses pants style
   done
   strip "assets/sprites/bosses/$id.png" "${f[@]}"
 }
-# Angelo: light-blue shirt, rolled sleeves, full dark beard, no glasses, Radicle lanyard.
-boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "#231A14" "#2B211B" none "#3A3F4A" shirt
+# Angelo: light-blue shirt, rolled sleeves, clean-shaven, dark receding hair, no glasses, Radicle lanyard.
+boss angelo "#8FB4E0" "#8FB4E0" "$SKIN_A" "receding:#231A14" none none "#3A3F4A" shirt
 # Roberto: black blazer, open white shirt, salt-and-pepper beard, black glasses (hooked on shirt until the tell).
 boss roberto "#151515" "#F0F0F0" "$SKIN_R" "#8C8C8C" "#9A9A9A" "hooked:#000000" "#202020" jacket
 

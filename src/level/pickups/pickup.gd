@@ -69,6 +69,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func collect(player: Player) -> void:
 	var gained_score := score
+	AudioManager.sfx(&"coin" if kind == &"budget" else kind, 0.03)
 	match kind:
 		&"budget":
 			GameManager.add_budget(value)

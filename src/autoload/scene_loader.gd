@@ -29,6 +29,8 @@ func change_scene(path: String, duration: float = 0.3) -> void:
 		return
 	_busy = true
 	await _fade_to(1.0, duration)
+	# A scene may leave the tree paused (pause menu, store, continue): never carry it over.
+	get_tree().paused = false
 	var error := get_tree().change_scene_to_file(path)
 	if error != OK:
 		push_error("SceneLoader: cannot load %s (error %d)" % [path, error])

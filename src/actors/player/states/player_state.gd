@@ -16,6 +16,9 @@ func try_ground_transitions() -> bool:
 	if p.input.attack_pressed:
 		finish(&"Attack", {"crouch": false})
 		return true
+	if p.input.special_pressed and p.can_select():
+		finish(&"Select")
+		return true
 	if p.input.wants_up() and p.can_climb_up():
 		finish(&"Climb")
 		return true

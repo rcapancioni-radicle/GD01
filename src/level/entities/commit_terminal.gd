@@ -48,6 +48,7 @@ func commit() -> void:
 	_light.energy = 1.0
 	_light.texture_scale *= 1.6
 	Fx.sparks(self, global_position + Vector2(0, -18))
+	AudioManager.sfx(&"commit")
 	EventBus.checkpoint_committed.emit(name)
 	EventBus.banner_requested.emit(tr("BANNER_COMMIT"))
 	committed.emit(self)

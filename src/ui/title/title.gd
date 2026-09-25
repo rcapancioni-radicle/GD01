@@ -1,18 +1,22 @@
 extends Control
-## Coin-op title screen: logo, hi score, the two partners as peers and the client.
-## INSERT COIN / START flow; free play is configured in game_config.tres.
+## Coin-op title screen: logo, hi score, the two partners as peers and the
+## client; menu (play, high scores, options, quit). With no credits (and free
+## play off) it shows INSERT COIN. Idle for a while -> attract mode
+## (leaderboard -> demo -> title).
 
-## START opens level 1 (the sandbox stays available for development).
-const FIRST_SCENE := "res://src/level/level_1/level_1.tscn"
 const BLINK_TIME := 0.5
 ## Seconds between the bosses' idle "tell" animations (they alternate).
 const TELL_INTERVAL := 3.0
 const TELL_TIME := 1.0
+const ATTRACT_AFTER := 20.0
 
 ## Disabled by tests, which must not replace the running scene.
 @export var change_scene_on_start: bool = true
 
 var _tell_turn: int = 0
+var _idle: float = 0.0
+var _menu: MenuList
+var _options: OptionsPanel
 
 @onready var _hi_score: Label = %HiScore
 @onready var _subtitle: Label = %Subtitle
@@ -27,40 +31,111 @@ var _tell_turn: int = 0
 
 
 func _ready() -> void:
-	_hi_score.text = tr("TITLE_HI_SCORE") % SaveManager.top_score()
-	_subtitle.text = tr("TITLE_SUBTITLE")
-	_copyright.text = tr("TITLE_COPYRIGHT")
+	get_tree().paused = false
+	GameManager.attract_mode = false
 	for pair: Array in [[_angelo, &"angelo"], [_roberto, &"roberto"], [_client, &"client"]]:
 		var sprite: AnimatedSprite2D = pair[0]
 		sprite.sprite_frames = SpriteSheets.get_frames(pair[1])
 		sprite.play(&"idle")
+	_menu = MenuList.new()
+	_menu.position = Vector2(150, 102)
+	_menu.add_theme_constant_override(&"separation", 3)
+	add_child(_menu)
+	var rows: Array[Callable] = [
+		func() -> String: return tr("MENU_PLAY"),
+		func() -> String: return tr("MENU_LEADERBOARD"),
+		func() -> String: return tr("MENU_OPTIONS"),
+	]
+	if not OS.has_feature("web"):
+		rows.append(func() -> String: return tr("MENU_QUIT"))
+	_menu.set_rows(rows)
+	_menu.chosen.connect(_on_chosen)
+	_options = OptionsPanel.new()
+	_options.visible = false
+	_options.position = Vector2(56, 48)
+	add_child(_options)
+	_options.closed.connect(func() -> void:
+		_menu.active = true
+		_refresh_texts())
 	_blink_timer.start(BLINK_TIME)
 	_blink_timer.timeout.connect(func() -> void: _prompt.visible = not _prompt.visible)
 	_tell_timer.start(TELL_INTERVAL)
 	_tell_timer.timeout.connect(_on_tell_timeout)
 	EventBus.credits_changed.connect(_refresh_prompt.unbind(1))
-	_refresh_prompt()
+	_refresh_texts()
+	AudioManager.music(&"title")
+
+
+func _process(delta: float) -> void:
+	_idle += delta
+	if _idle >= ATTRACT_AFTER and change_scene_on_start and not _options.visible and not SceneLoader.is_busy():
+		GameManager.attract_mode = true
+		SceneLoader.change_scene(Scenes.LEADERBOARD)
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_pressed():
+		_idle = 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"insert_coin"):
 		GameManager.insert_coin()
-	elif event.is_action_pressed(&"start"):
-		_try_start()
+		AudioManager.sfx(&"coin_insert")
+		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_refresh_texts()
+
+
+func menu() -> MenuList:
+	return _menu
 
 
 func _try_start() -> void:
 	if SceneLoader.is_busy() or not GameManager.new_game():
+		AudioManager.sfx(&"denied")
 		return
 	_client.play(&"attack")
+	AudioManager.music(&"")
 	if change_scene_on_start:
-		SceneLoader.change_scene(FIRST_SCENE)
+		SceneLoader.change_scene(Scenes.LEVEL_1)
+
+
+func _on_chosen(row: int) -> void:
+	match row:
+		0:
+			_try_start()
+		1:
+			if change_scene_on_start:
+				GameManager.last_rank = -1
+				SceneLoader.change_scene(Scenes.LEADERBOARD)
+		2:
+			_menu.active = false
+			_options.open()
+		3:
+			get_tree().quit()
+
+
+func _refresh_texts() -> void:
+	_hi_score.text = tr("TITLE_HI_SCORE") % SaveManager.top_score()
+	_subtitle.text = tr("TITLE_SUBTITLE")
+	_copyright.text = tr("TITLE_COPYRIGHT")
+	_menu.refresh()
+	_refresh_prompt()
 
 
 func _refresh_prompt() -> void:
 	var free_play := GameManager.config.free_play
 	var can_start := GameManager.can_start()
-	_prompt.text = tr("TITLE_PRESS_START") if can_start else tr("TITLE_INSERT_COIN")
+	# Without credits the menu gives way to the blinking INSERT COIN.
+	_prompt.text = tr("TITLE_INSERT_COIN")
+	_blink_timer.paused = can_start
+	_prompt.visible = not can_start
+	_menu.visible = can_start
+	_menu.active = can_start and not _options.visible
 	_credits.text = tr("TITLE_FREE_PLAY") if free_play else tr("TITLE_CREDIT") % GameManager.credits
 
 

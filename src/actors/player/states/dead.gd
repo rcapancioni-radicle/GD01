@@ -14,6 +14,7 @@ func enter(_data: Dictionary = {}) -> void:
 	p.hurtbox.set_deferred(&"monitoring", false)
 	p.set_platform_collision(true)
 	p.play_animation(&"hurt")
+	AudioManager.sfx(&"death")
 
 
 func exit() -> void:

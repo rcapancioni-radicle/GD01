@@ -46,6 +46,7 @@ func open() -> void:
 		return
 	is_open = true
 	_sprite.play(&"open")
+	AudioManager.sfx(&"cabinet")
 	GameManager.add_score(OPEN_SCORE)
 	Fx.sparks(self, global_position + Vector2(0, -16))
 	for kind in contents:

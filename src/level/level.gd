@@ -5,17 +5,19 @@ extends Node2D
 ## (ambient light + backdrop), deadline, COMMIT checkpoints / ROLLBACK,
 ## spawners and the end-of-level tally.
 
-const TITLE_SCENE := "res://src/ui/title/title.tscn"
 const ROOTS_GLOW := preload("res://src/level/entities/roots_glow.tscn")
 const THEME_FADE := 0.6
 const TALLY_SECONDS := 7.0
-## Look of each theme: ambient light (CanvasModulate) and the backdrop layer to show.
+const GAME_OVER_SECONDS := 3.0
+const STORE_EXTENSION := 60.0
+const DEADLINE_TICK_FROM := 10
+## Look of each theme: ambient light (CanvasModulate), backdrop layer, music.
 const THEME_LOOK := {
-	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &""},
-	&"lobby": {"ambient": Color(0.66, 0.7, 0.84), "backdrop": &"WindowsOffice"},
-	&"office": {"ambient": Color(0.58, 0.62, 0.78), "backdrop": &"WindowsOffice"},
-	&"archive": {"ambient": Color(0.4, 0.4, 0.47), "backdrop": &"WallArchive"},
-	&"radicle": {"ambient": Color(0.52, 0.52, 0.64), "backdrop": &"WallRadicle"},
+	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &"", "music": &"zone_a"},
+	&"lobby": {"ambient": Color(0.66, 0.7, 0.84), "backdrop": &"WindowsOffice", "music": &"zone_a"},
+	&"office": {"ambient": Color(0.58, 0.62, 0.78), "backdrop": &"WindowsOffice", "music": &"zone_a"},
+	&"archive": {"ambient": Color(0.4, 0.4, 0.47), "backdrop": &"WallArchive", "music": &"zone_a"},
+	&"radicle": {"ambient": Color(0.52, 0.52, 0.64), "backdrop": &"WallRadicle", "music": &"radicle"},
 }
 ## Tally bonuses.
 const TIME_BONUS := 10
@@ -72,6 +74,10 @@ func _ready() -> void:
 	time_left = deadline
 	hud.set_deadline_visible(deadline > 0.0)
 	EventBus.deadline_extended.connect(_on_deadline_extended)
+	EventBus.upgrade_bought.connect(_on_upgrade_bought)
+	hud.continue_chosen.connect(_on_continue_chosen)
+	hud.continue_expired.connect(_on_continue_expired)
+	hud.quit_to_title_requested.connect(_on_quit_to_title)
 	_apply_theme(map.theme_at(map.spawn.x), true)
 	EventBus.level_started.emit(level_id)
 
@@ -179,6 +185,8 @@ func _update_theme() -> void:
 func _apply_theme(new_theme: StringName, instant: bool) -> void:
 	theme_name = new_theme
 	var look: Dictionary = THEME_LOOK.get(new_theme, THEME_LOOK[&"classic"])
+	if not completed:
+		AudioManager.music(look["music"])
 	if _theme_tween:
 		_theme_tween.kill()
 	var duration := 0.0 if instant else THEME_FADE
@@ -203,9 +211,16 @@ func _update_deadline(delta: float) -> void:
 	if shown != _last_shown_second:
 		_last_shown_second = shown
 		EventBus.deadline_changed.emit(shown)
+		if shown <= DEADLINE_TICK_FROM and shown > 0:
+			AudioManager.sfx(&"deadline_tick")
 	if time_left <= 0.0:
 		EventBus.banner_requested.emit(tr("BANNER_DEADLINE"))
 		player.kill()
+
+
+func _on_upgrade_bought(id: StringName) -> void:
+	if id == &"extension":
+		_on_deadline_extended(STORE_EXTENSION)
 
 
 func _on_deadline_extended(seconds: float) -> void:
@@ -223,13 +238,38 @@ func _on_committed(terminal: CommitTerminal) -> void:
 
 func _on_player_died() -> void:
 	if GameManager.lose_life():
-		if end_of_level_side_effects:
-			SceneLoader.change_scene(TITLE_SCENE)
+		hud.show_continue()
 		return
+	_respawn()
+
+
+func _respawn() -> void:
 	player.respawn(spawn_point)
 	time_left = deadline
 	if spawn_point != map.cell_bottom_center(map.spawn):
 		EventBus.banner_requested.emit(tr("BANNER_ROLLBACK"))
+		AudioManager.sfx(&"rollback")
+
+
+func _on_continue_chosen() -> void:
+	GameManager.continue_game()
+	_respawn()
+
+
+func _on_continue_expired() -> void:
+	EventBus.banner_requested.emit(tr("GAME_OVER"))
+	AudioManager.music(&"")
+	AudioManager.sfx(&"game_over")
+	if not end_of_level_side_effects:
+		return
+	await get_tree().create_timer(GAME_OVER_SECONDS).timeout
+	SceneLoader.change_scene(Scenes.after_run())
+
+
+func _on_quit_to_title() -> void:
+	if end_of_level_side_effects:
+		AudioManager.music(&"")
+		SceneLoader.change_scene(Scenes.TITLE)
 
 
 # --- End of level ---
@@ -256,11 +296,10 @@ func complete() -> void:
 	GameManager.add_score(result["time_bonus"] + result["data_bonus"] + result["icon_bonus"])
 	result["score"] = GameManager.score
 	hud.show_tally(result)
+	AudioManager.music(&"")
+	AudioManager.sfx(&"level_clear")
 	EventBus.level_completed.emit(level_id)
 	if not end_of_level_side_effects:
 		return
-	# Initials entry comes with the M4 game over / high score screens.
-	if SaveManager.add_high_score("CLI", GameManager.score) >= 0:
-		SaveManager.save_game()
 	await get_tree().create_timer(TALLY_SECONDS).timeout
-	SceneLoader.change_scene(TITLE_SCENE)
+	SceneLoader.change_scene(Scenes.after_run())

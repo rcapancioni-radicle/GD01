@@ -1,8 +1,15 @@
 class_name Hud
 extends CanvasLayer
-## In-game HUD: energy, lives (backups), badges, deadline, score, budget,
-## data %; banners (COMMIT, ROLLBACK...), the dialogue box, the end-of-level
-## tally, pause, and the player's state in debug builds.
+## In-game HUD: energy, lives (backups), badges, SELECT, deadline, hi score,
+## score, budget, data %; banners (COMMIT, ROLLBACK...), the dialogue box,
+## the end-of-level tally, the pause menu (with options), the CONTINUE screen,
+## and the player's state in debug builds.
+
+## CONTINUE screen outcome.
+signal continue_chosen
+signal continue_expired
+## Pause menu: back to the title requested.
+signal quit_to_title_requested
 
 const PIP_SIZE := Vector2(6, 6)
 const PIP_FULL := Color(1, 1, 1, 1)
@@ -12,10 +19,19 @@ const WARNING_COLOR := Color("#FF9A3C")
 const BANNER_SECONDS := 1.2
 const DIALOGUE_SECONDS := 4.5
 const TYPEWRITER_CPS := 40.0
+const CONTINUE_SECONDS := 9
 
 var _player: Player
 var _banner_tween: Tween
 var _dialogue_tween: Tween
+var _pause_menu: PanelContainer
+var _pause_list: MenuList
+var _options: OptionsPanel
+var _continue_panel: PanelContainer
+var _continue_count: Label
+var _continue_prompt: Label
+var _continue_left: int = 0
+var _continue_timer: Timer
 
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
@@ -33,6 +49,8 @@ var _dialogue_tween: Tween
 @onready var _tally_text: Label = %TallyText
 @onready var _pause_label: Label = %PauseLabel
 @onready var _debug: Label = %Debug
+@onready var _hi: Label = %Hi
+@onready var _select: Label = %Select
 
 
 func _ready() -> void:
@@ -45,6 +63,11 @@ func _ready() -> void:
 	_tally.visible = false
 	_deadline.visible = false
 	_debug.visible = OS.is_debug_build()
+	_hi.text = tr("HUD_HI") % SaveManager.top_score()
+	_select.text = tr("HUD_SELECT")
+	_select.visible = false
+	_build_pause_menu()
+	_build_continue_screen()
 	EventBus.score_changed.connect(_on_score_changed)
 	EventBus.budget_changed.connect(_on_budget_changed)
 	EventBus.records_changed.connect(_on_records_changed.unbind(2))
@@ -71,15 +94,189 @@ func set_deadline_visible(shown: bool) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _debug.visible and _player:
+	if _player == null:
+		return
+	if _debug.visible:
 		_debug.text = String(_player.state_machine.current_state_name())
+	_select.visible = _player.has_select()
+	_select.modulate = Color("#38C8E0") if _player.can_select() else Color(1, 1, 1, 0.35)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause") and not _tally.visible:
-		get_tree().paused = not get_tree().paused
-		_pause_label.visible = get_tree().paused
+	if _continue_panel.visible:
+		_handle_continue_input(event)
+		return
+	if event.is_action_pressed(&"pause") and _pause_menu.visible:
+		close_pause_menu()
 		get_viewport().set_input_as_handled()
+	# Open the pause menu only if nobody else paused the game (store, continue...).
+	elif event.is_action_pressed(&"pause") and not get_tree().paused and not _tally.visible:
+		open_pause_menu()
+		get_viewport().set_input_as_handled()
+
+
+# --- Pause menu ---
+
+func open_pause_menu() -> void:
+	get_tree().paused = true
+	_pause_menu.visible = true
+	_pause_list.active = true
+	_pause_list.index = 0
+	_pause_list.refresh()
+
+
+func close_pause_menu() -> void:
+	_pause_menu.visible = false
+	_pause_list.active = false
+	_pause_label.visible = false
+	get_tree().paused = false
+
+
+func is_pause_menu_open() -> bool:
+	return _pause_menu.visible
+
+
+func pause_menu() -> MenuList:
+	return _pause_list
+
+
+func _build_pause_menu() -> void:
+	_pause_menu = _panel(Vector2(112, 80), Vector2(160, 64))
+	_pause_list = MenuList.new()
+	_pause_list.active = false
+	_pause_menu.add_child(_pause_list)
+	_pause_list.set_rows([
+		func() -> String: return tr("MENU_RESUME"),
+		func() -> String: return tr("MENU_OPTIONS"),
+		func() -> String: return tr("MENU_TO_TITLE"),
+	] as Array[Callable])
+	_pause_list.chosen.connect(_on_pause_chosen)
+	_pause_list.cancelled.connect(close_pause_menu)
+	_options = OptionsPanel.new()
+	_options.visible = false
+	_options.position = Vector2(56, 48)
+	add_child(_options)
+	_options.closed.connect(func() -> void:
+		_pause_menu.visible = true
+		_pause_list.active = true)
+
+
+func _on_pause_chosen(row: int) -> void:
+	match row:
+		0:
+			close_pause_menu()
+		1:
+			_pause_list.active = false
+			_pause_menu.visible = false
+			_options.open()
+		2:
+			close_pause_menu()
+			quit_to_title_requested.emit()
+
+
+# --- CONTINUE ---
+
+## Coin-op "CONTINUE? 9..0". Pauses the game until chosen or expired.
+func show_continue() -> void:
+	get_tree().paused = true
+	_continue_left = CONTINUE_SECONDS
+	_continue_panel.visible = true
+	_refresh_continue()
+	_continue_timer.start(1.0)
+
+
+func is_continue_visible() -> bool:
+	return _continue_panel.visible
+
+
+func continue_seconds_left() -> int:
+	return _continue_left
+
+
+## Accepts the continue if allowed (credit or free play). Exposed for tests.
+func try_continue() -> bool:
+	if not _continue_panel.visible or not GameManager.can_start():
+		AudioManager.sfx(&"denied")
+		return false
+	if not GameManager.config.free_play:
+		GameManager.credits -= 1
+		EventBus.credits_changed.emit(GameManager.credits)
+	_hide_continue()
+	AudioManager.sfx(&"menu_confirm")
+	continue_chosen.emit()
+	return true
+
+
+func _build_continue_screen() -> void:
+	_continue_panel = _panel(Vector2(112, 56), Vector2(160, 96))
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override(&"separation", 8)
+	_continue_panel.add_child(box)
+	var title := Label.new()
+	title.text = tr("CONTINUE_TITLE")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	_continue_count = Label.new()
+	_continue_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_continue_count.add_theme_font_size_override(&"font_size", 32)
+	_continue_count.add_theme_color_override(&"font_color", Color("#AF2318"))
+	box.add_child(_continue_count)
+	_continue_prompt = Label.new()
+	_continue_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(_continue_prompt)
+	_continue_timer = Timer.new()
+	_continue_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_continue_timer)
+	_continue_timer.timeout.connect(_on_continue_tick)
+
+
+func _refresh_continue() -> void:
+	_continue_count.text = str(_continue_left)
+	_continue_prompt.text = tr("TITLE_PRESS_START") if GameManager.can_start() else tr("TITLE_INSERT_COIN")
+
+
+func _on_continue_tick() -> void:
+	_continue_left -= 1
+	if _continue_left < 0:
+		_hide_continue()
+		continue_expired.emit()
+		return
+	AudioManager.sfx(&"deadline_tick")
+	_refresh_continue()
+
+
+func _handle_continue_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"insert_coin"):
+		GameManager.insert_coin()
+		AudioManager.sfx(&"coin_insert")
+		_refresh_continue()
+	elif event.is_action_pressed(&"start") or event.is_action_pressed(&"ui_accept"):
+		try_continue()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _hide_continue() -> void:
+	_continue_timer.stop()
+	_continue_panel.visible = false
+	get_tree().paused = false
+
+
+func _panel(at: Vector2, size: Vector2) -> PanelContainer:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.063, 0.078, 0.122, 0.95)
+	style.border_color = Color("#AF2318")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(8)
+	panel.add_theme_stylebox_override(&"panel", style)
+	panel.position = at
+	panel.custom_minimum_size = size
+	panel.visible = false
+	add_child(panel)
+	return panel
 
 
 # --- Messages ---
@@ -174,6 +371,8 @@ func _on_deadline_changed(seconds_left: int) -> void:
 
 func _on_score_changed(score: int) -> void:
 	_score.text = tr("HUD_SCORE") % score
+	if score > SaveManager.top_score():
+		_hi.text = tr("HUD_HI") % score
 
 
 func _on_budget_changed(budget: int) -> void:

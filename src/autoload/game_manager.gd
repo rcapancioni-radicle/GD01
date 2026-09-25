@@ -16,7 +16,20 @@ var records_total: int = 0
 var badges: int = 0
 ## Silicon Valley icons freed in this run.
 var icons_freed: int = 0
+## Store upgrades bought in this run: id -> count (kept on continue).
+var upgrades: Dictionary[StringName, int] = {}
+## Game flow between scenes: score waiting for initials, rank to highlight.
+var pending_score: int = 0
+var last_rank: int = -1
+## True while the title/leaderboard/demo loop is running unattended.
+var attract_mode: bool = false
 var defeated_bosses: Array[StringName] = []
+
+
+func _exit_tree() -> void:
+	# Static caches outlive scenes: release them so the engine exits cleanly.
+	SpriteSheets.clear_cache()
+	Lights.clear_cache()
 
 
 func _ready() -> void:
@@ -57,6 +70,7 @@ func reset_run() -> void:
 	records_total = 0
 	badges = 0
 	icons_freed = 0
+	upgrades.clear()
 	defeated_bosses.clear()
 	_emit_all()
 
@@ -136,6 +150,38 @@ func use_badge() -> bool:
 		return false
 	badges -= 1
 	EventBus.badges_changed.emit(badges)
+	return true
+
+
+# --- Store upgrades ---
+
+func upgrade_count(id: StringName) -> int:
+	return upgrades.get(id, 0)
+
+
+func has_upgrade(id: StringName) -> bool:
+	return upgrade_count(id) > 0
+
+
+func can_buy(item: StoreItem) -> bool:
+	return not is_sold_out(item) and budget >= item.price
+
+
+func is_sold_out(item: StoreItem) -> bool:
+	return item.max_purchases > 0 and upgrade_count(item.id) >= item.max_purchases
+
+
+## Spends the budget and records the purchase. Instant effects (backup) apply
+## here; effects on the client and the level are applied by whoever listens to
+## EventBus.upgrade_bought (Player, Level).
+func buy(item: StoreItem) -> bool:
+	if not can_buy(item):
+		return false
+	spend_budget(item.price)
+	upgrades[item.id] = upgrade_count(item.id) + 1
+	if item.id == &"backup":
+		add_life()
+	EventBus.upgrade_bought.emit(item.id)
 	return true
 
 

@@ -25,6 +25,8 @@ func physics_update(delta: float) -> void:
 		return
 	if p.input.attack_pressed:
 		finish(&"Attack", {"crouch": false})
+	elif p.input.special_pressed and p.can_select():
+		finish(&"Select")
 	elif p.input.wants_up() and p.ladder != null:
 		finish(&"Climb")
 	elif p.is_on_floor() and p.velocity.y >= 0.0:

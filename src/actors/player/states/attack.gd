@@ -13,6 +13,7 @@ func enter(data: Dictionary = {}) -> void:
 	_crouch = data.get("crouch", false)
 	player.set_crouching(_crouch)
 	player.play_animation(&"crouch_attack" if _crouch else &"attack")
+	AudioManager.sfx(&"swing", 0.08)
 
 
 func exit() -> void:

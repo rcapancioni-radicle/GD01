@@ -248,9 +248,8 @@ Foto di riferimento locali in `docs/reference/roberto.png` e `roberto_2.png` (es
 
 #### Scheda aspetto — Angelo
 Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escluse da git).
-- **Capelli:** corti, **castano molto scuro / quasi nero**, lati corti e un po' più volume sopra, stempiatura leggera, fronte alta.
-- **Barba:** corta e **scura, piena**, ben definita su guance e mento, con i baffi. È il tratto distintivo n.1: più scura e
-  "piena" di quella di Roberto, così i due si distinguono subito.
+- **Capelli:** corti, **castano molto scuro / quasi nero**, **un po' stempiato** (tempie scoperte, fronte alta). È il tratto distintivo n.1 insieme alla camicia azzurra.
+- **Barba:** **nessuna**, viso rasato.
 - **Occhiali:** nessuno, un contrasto netto con Roberto.
 - **Abbigliamento:** la **camicia azzurra** ricorre in entrambe le foto ed è il suo colore firma. Button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
   È il tecnico sul campo, sempre operativo.
@@ -258,7 +257,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
   - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già che il rilascio andrà liscio (idle, vittoria);
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
-- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba scura compatta, badge che
+- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), viso rasato con attaccatura alta, badge che
   oscilla durante i movimenti. Il lanyard è **rosso Radicle** con il logo.
   Quando incassa un colpo si arrotola ancora di più le maniche.
 - **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
@@ -268,7 +267,7 @@ Foto di riferimento locali in `docs/reference/angelo.png` e `angelo_2.png` (escl
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
 | Colore dominante | Azzurro camicia | Nero blazer + bianco |
-| Viso | Barba scura piena, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
+| Viso | Rasato, stempiato, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
 | Stile | Maniche arrotolate, badge | Giacca, camicia aperta |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 
@@ -286,6 +285,19 @@ Proposte di archetipo:
 - **Il Visionario dei razzi** (giacca di pelle).
 
 Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'immagine e di marchio.
+
+## 4bis. Flusso arcade, Store e audio (implementati in M4)
+- **Titolo:** menu GIOCA / CLASSIFICA / OPZIONI / ESCI; senza crediti (free play spento) lampeggia INSERT COIN.
+- **Attract mode:** 20 s di inattività → classifica → demo giocata da sola (22 s, con claim Radicle) → titolo.
+- **Pausa:** RIPRENDI / OPZIONI / TORNA AL TITOLO. **Opzioni:** volume musica ed effetti, lingua IT/EN, schermo intero.
+- **CONTINUE? 9…0:** all'ultima vita; continuando si riparte dal COMMIT con punteggio azzerato (arcade).
+  Allo scadere: GAME OVER → iniziali (se record) → classifica.
+- **Radicle Store** (atrio, SU davanti all'insegna): Radicle ERP 150 (+1 danno), Radicle CRM 120 (biglietti a
+  ricerca), Radicle DB 200 (sblocca SELECT, raggio su tutta la riga, tasto C), Firewall 100 (+1 Energia max, ×2),
+  Radicle Backup 250 (vita), Patch 40 (Energia piena), Proroga 60 (+60 s). Gli acquisti valgono per la partita.
+- **Audio:** 31 effetti e 3 temi chiptune generati. Il tema della zona A (La minore, 96 bpm, minore armonico,
+  intro soffusa → pausa a metà → climax) si ispira al brano di riferimento "Il Dorso del Mostro", senza usarlo.
+- Claim provvisorio della demo: "GESTIONALI RADICLE. I TUOI DATI IN ORDINE." (da validare).
 
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
@@ -365,7 +377,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 | **M1 – Player core** ✅ | Movimento, salto, scale, melee + biglietti, FSM del player, Hitbox/Hurtbox, invulnerabilità, camera | Core loop, FSM, collisioni |
 | **M2 – Nemici & juice** ✅ | 3 manager con FSM, drop, hitstop, screen shake, particelle, flash | FSM IA, game feel |
 | **M3 – Livello** ✅ | TileMapLayer, 2 zone, parallasse, spawner, armadi/badge, budget, NPC, deadline, checkpoint, luci | Level design, tilemap |
-| **M4 – Architettura di gioco** | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
+| **M4 – Architettura di gioco** ✅ | Attract mode, HUD coin-op, menu, pausa, game over/continue, high score, save, audio, negozio | Game manager, UI, save, audio |
 | **M5 – Boss & rifinitura** | Angelo e Roberto multi-fase, hub con scelta dell'avversario, finale congiunto promozionale, bilanciamento, preset export | Boss FSM, export |
 
 ## 10. Domande aperte

@@ -47,6 +47,7 @@ func free_icon() -> void:
 		return
 	is_frozen = false
 	_sprite.play(&"idle")
+	AudioManager.sfx(&"icon")
 	Fx.paper_burst(self, global_position + Vector2(0, -24), 10)
 	Juice.shake(0.2)
 	GameManager.icons_freed += 1
