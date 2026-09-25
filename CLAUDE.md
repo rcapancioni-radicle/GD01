@@ -13,6 +13,9 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
 - Export: `tools/export.sh [macOS|Windows|Linux|Web]` (preset in `export_presets.cfg`; esclude test, tool, docs e
   GUT; servono i template di export di Godot installati una volta).
+  I file letti con `FileAccess` (mappe `.txt`, `sprites.json`) non sono risorse: vanno in `include_filter`
+  (lo verifica `test_export_presets.gd`). Verifica una build giocando il pacchetto esportato con l'editor:
+  `godot --main-pack "<.pck della build>" res://src/level/level_1/level_1.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60 --quit-after 150`
 - Scontri di prova: `godot --path . res://tests/visual/boss_fight.tscn --write-movie /tmp/gd01/f.png --fixed-fps 60
   --quit-after 2000` (aggiungere `-- roberto` per il piano direzionale; stampa gli stati del boss).
 - Rigenera la mappa dei controlli in `project.godot`: `godot --headless --path . -s tools/setup_input_map.gd`
