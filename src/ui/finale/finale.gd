@@ -61,7 +61,7 @@ func _ready() -> void:
 	add_child(_brand)
 	UiKit.veil(_brand, 0.85)
 	var logo := TextureRect.new()
-	logo.texture = load("res://assets/brand/radicle_logo_title.png")
+	logo.texture = load("res://assets/brand/radicle_logo_pixel.png")
 	logo.position = Vector2(96, 60)
 	_brand.add_child(logo)
 	var claim := UiKit.label(self, GameManager.brand_line(), Vector2(0, 126), Color.WHITE, 8)

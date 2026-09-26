@@ -15,7 +15,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	UiKit.background(self, "res://assets/backgrounds/skyline_far.png", Color(0.5, 0.5, 0.6))
 	var logo := TextureRect.new()
-	logo.texture = load("res://assets/brand/radicle_logo_title.png")
+	logo.texture = load("res://assets/brand/radicle_logo_pixel.png")
 	logo.position = Vector2(144, 8)
 	logo.scale = Vector2(0.5, 0.5)
 	add_child(logo)

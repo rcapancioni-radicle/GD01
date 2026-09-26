@@ -93,9 +93,6 @@ python3 tools/pixelart/backdrops.py >/dev/null
 # --- Brand: pixel logo + app icon -------------------------------------------
 magick assets/brand/radicle_logo.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel.png"
 magick assets/brand/radicle_logo_white.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel_white.png"
-# Title logo for dark backgrounds: white lettering, roots kept in Radicle red (letters end at y=152).
-magick assets/brand/radicle_logo_white.png \( assets/brand/radicle_logo.png -crop 1170x212+0+152 +repage \) \
-  -geometry +0+152 -composite -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_title.png"
 magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.ttf -pointsize 72 \
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
 
@@ -119,7 +116,7 @@ LIST
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
 OUTPUTS=(assets/sprites/*/*.png assets/ui/touch/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
-         assets/brand/radicle_logo_title.png icon.png)
+         icon.png)
 for f in "${OUTPUTS[@]}"; do
   magick "$f" -strip -define png:exclude-chunk=date,time "PNG32:$f"
 done
