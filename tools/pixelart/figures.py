@@ -29,7 +29,7 @@ BASE = {
     "paper": ["#1E6A3A", "#E8F2EA", "#7CC090"],
     "ink": ["#0A0C12"],
 }
-SKIN = ["#B87A66", "#ECBCA2", "#F8D6C2", "#FFEADE"]
+SKIN = ["#C28474", "#EEC0AC", "#F9D6C8", "#FFECE4"]
 SKIN_ROBERTO = ["#8A5036", "#BE7A56", "#E2A47C", "#F2C8A0"]
 SKIN_ANGELO = ["#84492E", "#BA7450", "#DE9E76", "#F0C29A"]
 WHITE_SHIRT = ["#A8B4C4", "#E6ECF2", "#FFFFFF"]

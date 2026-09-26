@@ -263,11 +263,11 @@ Battute (tono: il commerciale B2B di una software house, niente cliché da vendi
 Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `roberto_3.png` (escluse da git).
 - **Capelli:** grigi, testa tonda, **stempiato** (fronte alta, tempie a M): corti sopra e **rasati ai lati**.
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
-- **Barba:** solo il **pizzo** curato sul mento, niente baffi, guance e mascella rasate.
+- **Barba:** **sottile lungo la mascella**, una linea unita dalle basette al **pizzo** sul mento; guance rasate, niente baffi.
 - **Abbigliamento:** **spezzato**: blazer **blu navy** con pochette rosso Radicle, camicia **azzurra** aperta al collo,
   **senza cravatta**, pantaloni **tortora** e scarpe marroni. Il look da commerciale sicuro di sé, elegante ma informale.
 - **Espressione:** sorriso sicuro e un po' sornione, **denti in vista e occhi socchiusi dal sorriso**; pelle abbronzata.
-- **In pixel art:** blazer navy con il triangolo azzurro della camicia e la pochette rossa, pantaloni chiari, occhiali neri, lati rasati e pizzo.
+- **In pixel art:** blazer navy con il triangolo azzurro della camicia e la pochette rossa, pantaloni chiari, occhiali neri, lati rasati, barba sottile sulla mascella e pizzo.
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 - **Tic degli occhiali** (dalla seconda foto, con gli occhiali agganciati alla camicia): li **toglie e li rimette**.
   In gioco diventa una meccanica leggibile:
@@ -303,7 +303,7 @@ Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `ang
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
 | Colore dominante | Grigio felpa + t-shirt bianca | Navy blazer + azzurro + tortora |
-| Viso | Pizzo leggero, molto stempiato con ciuffo, niente occhiali | Occhiali neri (che toglie e rimette), lati rasati, pizzo |
+| Viso | Pizzo leggero, molto stempiato con ciuffo, niente occhiali | Occhiali neri (che toglie e rimette), lati rasati, barba sottile sulla mascella e pizzo |
 | Stile | Felpa aperta, maniche tirate su, badge, jeans | Spezzato, camicia aperta, pochette |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 

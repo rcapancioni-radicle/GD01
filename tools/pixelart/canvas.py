@@ -25,6 +25,7 @@ LETTERS = {
     "y": ("gold", 0), "Y": ("gold", 1),
     "d": ("paper", 0), "D": ("paper", 1), "f": ("paper", 2),
     "z": ("ink", 0),
+    "a": ("beard", 0), "A": ("beard", 1), "Z": ("beard", 2),
 }
 
 INK = "#0A0C12"

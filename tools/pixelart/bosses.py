@@ -7,7 +7,7 @@ Angelo: a light goatee, dark receding hair with a tuft in the middle, a thin
 nose; an open grey hoodie with the sleeves pushed up, a white t-shirt with the
 Radicle roots, the red lanyard with the badge, jeans and sneakers.
 Roberto: round head, receding temples, grey hair short on top and shaved on the
-sides, only a trimmed goatee, a confident grin, thin black glasses (worn in
+sides, a thin beard along the jaw joined to a small goatee, a confident grin, thin black glasses (worn in
 the tell and the swing, hooked on the shirt otherwise); a "spezzato": navy blazer
 with a Radicle-red pocket square, light-blue shirt, taupe trousers, brown shoes.
 """
@@ -95,10 +95,10 @@ FEATURES_ANGELO = """
 ..........................
 ..........................
 ..............hhhhh...hh..
-..............sssss...s...
-.............sooeeo..oe...
-..............ssss........
-......ssS............l....
+..............seeees..ee..
+.............soeeooo.oe...
+..............oeeo...e....
+......ssS.....ssss...l....
 .....sSlSs...........l....
 .....slsSs...........l....
 ......sSs...........ss....
@@ -124,10 +124,10 @@ FEATURES_ROBERTO = """
 ..........................
 ..........................
 ..............hhhhh...hh..
-..............sssss...s...
-.............sooeeo..oe...
-..............ssss........
-......ssS...........l.....
+..............seeees..ee..
+.............soeeooo.oe...
+..............oeeo...e....
+......ssS.....ssss..l.....
 .....sSlSs..........lL....
 .....slsSs..........Sl....
 ......sSs..........ssl....
@@ -192,24 +192,37 @@ def hair_receding(x, y):
     return crown or tuft or side or sideburn or back
 
 
-def goatee_angelo(x, y):
-    """A light goatee on the chin, thinner than Roberto's (the rest shaved)."""
-    px, py = x + 0.5, y + 0.5
-    if not head_mask(x, y):
-        return None
-    if 18.0 <= px <= 22.0 and 21.5 <= py <= 25.5 and abs(px - 20.0) <= 2.0 - (py - 21.5) * 0.3:
-        return "light" if noise(x, y, 4) else None
-    return None
+# Goatees, hand-drawn (26 wide, drawn from row 20 of the head box, under the lips).
+GOATEE_ROBERTO = """
+...................aa.....
+..................aAAa....
+..................aZAa....
+..................aAAa....
+...................aa.....
+"""
+GOATEE_ANGELO = """
+...................aa.....
+..................aAAa....
+..................aZAa....
+..................aAAa....
+...................aa.....
+"""
 
 
-def beard_roberto(x, y):
-    """Only a trimmed goatee on the chin (no moustache, cheeks and jaw shaved)."""
+def chinstrap(x, y):
+    """Roberto: a thin beard along the jaw, one line from the sideburns to the chin
+    (the cheeks shaved)."""
     px, py = x + 0.5, y + 0.5
-    if not head_mask(x, y):
-        return None
-    if 17.5 <= px <= 22.5 and 21.0 <= py <= 25.5 and abs(px - 20.0) <= 2.5 - (py - 21.0) * 0.25:
-        return "dark"
-    return None
+    if not head_mask(x, y) or py < 12.0:
+        return False
+    if 9.5 <= px < 11.0 and py < 15.5:
+        return True                                          # down from the sideburn
+    if px < 9.5:
+        return False                                         # the ear and the neck stay clear
+    if px > 20.5 and py < 23.0:
+        return False                                         # the front of the face stays shaved
+    edge = not head_mask(x, y + 1) or not head_mask(x - 1, y + 1) or not head_mask(x, y + 2)
+    return edge and py > 14.0
 
 
 def draw_head(cv, x0, y0, spec, glasses):
@@ -223,32 +236,13 @@ def draw_head(cv, x0, y0, spec, glasses):
         cv.put(x0 + x, y0 + y, v)
     features = spec.get("features", FEATURES)
     cv.stamp(features, x0, y0)
-    beard = spec.get("beard")
-    if beard:
+    if spec.get("chinstrap"):
         for y in range(26):
             for x in range(26):
-                tone = beard(x, y)
-                if not tone:
-                    continue
-                nx, ny = head_normal(x, y)
-                lvl = shade(nx, ny, top=2)
-                r = noise(x, y, 7)
-                if tone == "dark":
-                    lvl = 0 if r < 4 else 1
-                elif tone == "light":
-                    lvl = 1
-                elif tone == "sparse":
-                    lvl = 3
-                elif tone == "grey":
-                    lvl = min(3, lvl + 1) if r != 1 else lvl
-                elif r == 0:                     # salt and pepper
-                    lvl = min(3, lvl + 1)
-                elif r == 1:
-                    lvl = max(0, lvl - 1)
-                cv.put(x0 + x, y0 + y, ("beard", lvl))
-        # The mouth is drawn over the beard.
-        cv.stamp("\n".join(row if 16 <= i <= 21 else "." * 26
-                           for i, row in enumerate(features.strip("\n").split("\n"))), x0, y0)
+                if chinstrap(x, y):
+                    cv.put(x0 + x, y0 + y, ("beard", 0 if noise(x, y, 3) == 0 else 1))
+    if spec.get("goatee"):
+        cv.stamp(spec["goatee"], x0, y0 + 20)
     hair = spec["hair"]
     for y in range(-2, 26):
         for x in range(-1, 27):
@@ -454,10 +448,10 @@ def ramp(*c):
 
 BOSSES = {
     "angelo": dict(
-        out="assets/sprites/bosses/angelo.png", hair=hair_receding, beard=goatee_angelo,
+        out="assets/sprites/bosses/angelo.png", hair=hair_receding, goatee=GOATEE_ANGELO,
         features=FEATURES_ANGELO, nose=NOSE_THIN, hair_strands=False, torso=ANGELO_TORSO, torso_rows=25,
         forearm="skin",
-        palette=dict(skin=ramp("#B87C62", "#E6B294", "#F4CCB2", "#FCE2D0"), feature=["#241410"],
+        palette=dict(skin=ramp("#C48676", "#F0C2B0", "#FAD8CA", "#FFEEE8"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8E4A40"], hair=ramp("#120C08", "#241A14", "#382A20", "#4A382C"),
                      beard=ramp("#2A1E18", "#4A382C"),
                      coat=ramp("#3A404C", "#5A616E", "#7A8290", "#9CA4B2"), shirt=ramp("#B8C0CC", "#EEF2F6", "#FFFFFF"),
@@ -465,10 +459,10 @@ BOSSES = {
                      accent=ramp("#7E170F", "#AF2318"), paper=ramp("#AF2318", "#F2F4F6", "#3A4250"),
                      gold=ramp("#8A8A90", "#C8C8D0"), glass=ramp("#0C0C10", "#C4DCEE"))),
     "roberto": dict(
-        out="assets/sprites/bosses/roberto.png", hair=hair_roberto, beard=beard_roberto,
+        out="assets/sprites/bosses/roberto.png", hair=hair_roberto, goatee=GOATEE_ROBERTO, chinstrap=True,
         features=FEATURES_ROBERTO, torso=ROBERTO_TORSO,
         torso_rows=32, glasses="hooked",
-        palette=dict(skin=ramp("#B4785C", "#E2AC8C", "#F2C8AC", "#FCDECA"), feature=["#241410"],
+        palette=dict(skin=ramp("#C4847A", "#EFC0B0", "#F9D6CA", "#FFEDE6"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8A4034"], hair=ramp("#2C2A2A", "#4C4A4A", "#727070", "#9C9A98"),
                      beard=ramp("#2A2622", "#46403A", "#6E6C6A", "#9A9896"),
                      coat=ramp("#121A2E", "#1E2C4C", "#30446E", "#4A6090"), shirt=ramp("#7E9CC0", "#BCD2EC", "#E6F0FA"),
