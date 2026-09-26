@@ -108,6 +108,8 @@ assets/sprites/pickups/extension.png 10 10
 assets/sprites/pickups/backup.png 10 10
 assets/sprites/projectiles/business_card.png 8 8
 assets/sprites/projectiles/excel_sheet.png 8 8
+assets/sprites/projectiles/charged_shot.png 32 16
+assets/sprites/projectiles/charged_shot_big.png 48 24
 assets/sprites/boss_fx/quote.png 12 10
 assets/sprites/boss_fx/invoice.png 12 10
 assets/sprites/boss_fx/package.png 12 12

@@ -1007,5 +1007,39 @@
         "loop": true
       }
     }
+  },
+  "charged_shot": {
+    "path": "res://assets/sprites/projectiles/charged_shot.png",
+    "frame_size": [
+      32,
+      16
+    ],
+    "animations": {
+      "fly": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    }
+  },
+  "charged_shot_big": {
+    "path": "res://assets/sprites/projectiles/charged_shot_big.png",
+    "frame_size": [
+      48,
+      24
+    ],
+    "animations": {
+      "fly": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    }
   }
 }

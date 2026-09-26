@@ -679,6 +679,58 @@ SHEETS = [
 ]
 
 
+def charged_shot(w, h, phase, big):
+    """"Proposta irrinunciabile": a giant glowing business card flying right, with a
+    dithered energy trail (the charged swing's shot). Returns a grid of letters."""
+    grid = [["."] * w for _ in range(h)]
+    cw, ch = (w * 11 // 24, h * 5 // 8)
+    cx0, cy0 = w - cw - 2, (h - ch) // 2
+    cy = h / 2.0
+    # Trail: a tapering, flickering glow behind the card.
+    for x in range(0, cx0 + 2):
+        t = x / max(1, cx0)
+        half = (ch / 2.0 + 1) * t + 0.5
+        for y in range(h):
+            d = abs(y + 0.5 - cy)
+            if d <= half:
+                inner = d <= half * 0.45
+                on = (x + y + phase) % 2 == 0 or inner
+                if on:
+                    grid[y][x] = ("W" if big else "b") if inner and t > 0.5 else ("b" if inner else "c")
+    # Halo around the card.
+    for y in range(cy0 - 1, cy0 + ch + 1):
+        for x in range(cx0 - 1, cx0 + cw + 1):
+            if 0 <= y < h and 0 <= x < w:
+                grid[y][x] = "a"
+    # The card: white, the Radicle-red stripe, text lines.
+    for y in range(cy0, cy0 + ch):
+        for x in range(cx0, cx0 + cw):
+            grid[y][x] = "w"
+    for y in range(cy0, cy0 + ch):
+        for x in range(cx0, cx0 + max(2, cw // 5)):
+            grid[y][x] = "r"
+    tx0 = cx0 + max(2, cw // 5) + 2
+    for i, y in enumerate(range(cy0 + 2, cy0 + ch - 1, 2)):
+        length = cw - (tx0 - cx0) - 2 - (i % 2) * 3
+        for x in range(tx0, tx0 + max(2, length)):
+            grid[y][x] = "k"
+    # Sparks (big shot): around the halo, alternating per frame.
+    if big:
+        for sx, sy in ((cx0 - 4, cy0 - 3), (cx0 + cw // 2, cy0 - 3), (cx0 + 3, cy0 + ch + 2), (w - 2, cy0 - 2)):
+            x, y = sx + (phase * 2), sy
+            if 0 <= y < h and 0 <= x < w:
+                grid[y][x] = "W"
+    return "\n".join("".join(r) for r in grid)
+
+
+CHARGED = [
+    ("assets/sprites/projectiles/charged_shot.png", 32, 16, False,
+     dict(a="#E8C040", b="#FFE27A", c="#FFE27A90", w="#FFFFFF", r="#AF2318", k="#8A96A8", W="#FFFFFF")),
+    ("assets/sprites/projectiles/charged_shot_big.png", 48, 24, True,
+     dict(a="#9FF0FF", b="#FFE27A", c="#9FF0FF90", w="#FFFFFF", r="#AF2318", k="#8A96A8", W="#FFFFFF")),
+]
+
+
 CALLS = [
     ("assets/sprites/enemies/manager_in_call.png", CALL, CALL_BASE),
     ("assets/sprites/enemies/manager_in_call_f.png", CALL_F, CALL_F_BASE),
@@ -714,6 +766,11 @@ def main(argv):
         data = [frame_bytes(f, PALETTES[pal_name], w, h, "%s[%d]" % (path, i)) for i, f in enumerate(frames)]
         out = os.path.join(preview, os.path.basename(path)) if preview else os.path.join(ROOT, path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
+        write_png(data, w, h, out, scale=8 if preview else 1)
+        print(out)
+    for path, w, h, big, pal in CHARGED:
+        data = [frame_bytes(charged_shot(w, h, ph, big), pal, w, h, path) for ph in (0, 1)]
+        out = os.path.join(preview, os.path.basename(path)) if preview else os.path.join(ROOT, path)
         write_png(data, w, h, out, scale=8 if preview else 1)
         print(out)
     for path, art, base in CALLS:

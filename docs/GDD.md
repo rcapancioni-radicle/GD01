@@ -101,9 +101,11 @@ Tre mosse in più, senza aggiungere tasti obbligatori (vanno bene anche sul touc
 - **Scatto:** tasto dedicato (Shift/L, gamepad B) oppure **doppio tocco** su una direzione. 0,16 s veloce con
   invulnerabilità (si passa attraverso una presa o un proiettile), uno per salto in aria, cooldown 0,45 s.
   Finisce con un colpo se si attacca a metà scatto.
-- **Colpo caricato:** tenendo premuto l'attacco dopo il colpo la ventiquattrore si carica (si illumina d'oro
-  quando è pronta, 0,35 s); al rilascio parte un colpo più lento con danno 5, più portata e contraccolpo, senza
-  biglietto. Rilasciato prima non succede niente.
+- **Colpo caricato (alla R-Type):** tenendo premuto l'attacco dopo il colpo la ventiquattrore si carica mentre si
+  cammina (più piano) e si salta. Livello 1 dopo 0,35 s (luce dorata), livello 2 dopo 0,9 s (luce bianco-azzurra e
+  scintille). Al rilascio: colpo di ventiquattrore potenziato e la **"proposta irrinunciabile"**, un biglietto
+  gigante che attraversa lo schermo e **trapassa tutti i manager** (danno 4 / 8), fermandosi solo sui muri.
+  Rilasciato prima del livello 1 non succede niente.
 - **Parata, "Obiezione gestita!":** un colpo nemico che arriva nei primi 0,12 s di un attacco viene annullato:
   il manager barcolla, i proiettili spariscono, combo e 100 punti. Non si parano i pericoli fissi (cavi, onde
   di DEPLOY, crateri); i boss non barcollano ma il colpo è comunque annullato.

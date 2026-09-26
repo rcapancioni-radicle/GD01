@@ -116,17 +116,42 @@ func test_holding_attack_charges_a_stronger_swing() -> void:
 	await wait_physics_frames(_frames(stats.attack_duration) + 2)
 	assert_eq(_state(), &"Charge", "held after the swing: charging")
 	await wait_physics_frames(_frames(stats.charge_time) + 2)
-	var cards := world.get_children().filter(func(n: Node) -> bool: return n is BusinessCard).size()
 	player.input.attack_held = false
 	await wait_physics_frames(2)
 	assert_eq(_state(), &"Attack")
 	assert_eq(player.melee_hitbox.kind, &"charged")
 	assert_eq(player.melee_hitbox.damage, stats.charged_damage)
-	await wait_physics_frames(6)
-	assert_eq(world.get_children().filter(func(n: Node) -> bool: return n is BusinessCard).size(), cards,
-			"a charged swing throws no card")
+	var shots := world.get_children().filter(func(n: Node) -> bool: return n is ChargedShot)
+	assert_eq(shots.size(), 1, "a charged swing fires the proposta irrinunciabile")
+	assert_eq((shots[0] as ChargedShot).level, 1)
+	assert_eq((shots[0] as ChargedShot).damage, stats.shot_damage[0])
 	await wait_physics_frames(_frames(stats.charged_duration))
 	assert_eq(player.melee_hitbox.kind, &"melee", "back to the normal swing")
+
+
+func test_full_charge_fires_the_big_shot_through_managers() -> void:
+	var stats := player.stats
+	var first := _micromanager(Vector2(90, -1))
+	var second := _micromanager(Vector2(140, -1))
+	player.input.attack_pressed = true
+	player.input.attack_held = true
+	await wait_physics_frames(_frames(stats.attack_duration + stats.charge_full_time) + 4)
+	player.input.attack_held = false
+	await wait_physics_frames(40)
+	for enemy in [first, second]:
+		assert_true(not is_instance_valid(enemy) or enemy.health.is_dead(),
+				"level 2 (8 x2 on the weak spot) goes through both Micromanagers")
+
+
+func test_the_client_walks_while_charging() -> void:
+	player.input.attack_pressed = true
+	player.input.attack_held = true
+	await wait_physics_frames(_frames(player.stats.attack_duration) + 2)
+	var x := player.global_position.x
+	player.input.move = Vector2.RIGHT
+	await wait_physics_frames(20)
+	assert_eq(_state(), &"Charge")
+	assert_gt(player.global_position.x - x, 10.0, "charging does not root the client")
 
 
 func test_early_release_is_not_charged() -> void:

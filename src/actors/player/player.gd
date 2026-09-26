@@ -103,8 +103,9 @@ func apply_gravity(delta: float) -> void:
 
 
 ## Accelerates toward input direction, or brakes with `friction` when idle.
-func move_horizontal(delta: float, accel: float, friction: float) -> void:
-	var target := input.move.x * stats.run_speed * _slow_factor
+## `speed_scale` slows the walk (e.g. while charging).
+func move_horizontal(delta: float, accel: float, friction: float, speed_scale: float = 1.0) -> void:
+	var target := input.move.x * stats.run_speed * _slow_factor * speed_scale
 	if absf(input.move.x) > 0.1:
 		velocity.x = move_toward(velocity.x, target, accel * delta)
 	else:
@@ -277,6 +278,17 @@ func configure_swing(charged: bool) -> void:
 	melee_hitbox.knockback = stats.charged_knockback if charged else 1.0
 	melee_hitbox.hit_stop = stats.charged_hit_stop if charged else stats.melee_hit_stop
 	melee_hitbox.scale = stats.charged_reach if charged else Vector2.ONE
+
+
+## The "proposta irrinunciabile" of a charged swing (level 1 or 2).
+func fire_charged_shot(level: int) -> ChargedShot:
+	var shot := ChargedShot.make(level, facing, stats)
+	var parent := projectile_parent if projectile_parent else get_parent()
+	parent.add_child(shot)
+	shot.global_position = card_spawn.global_position + Vector2(facing * 10, 0)
+	AudioManager.sfx(&"charged_shot", 0.05)
+	Juice.shake(0.12 * level)
+	return shot
 
 
 ## Opened by every normal swing: a hit landing now is parried.

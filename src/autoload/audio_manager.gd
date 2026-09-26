@@ -13,7 +13,7 @@ const MUSIC_DIR := "res://assets/audio/music/"
 ## Every sfx id used by the game (checked by tests against the files).
 const SFX_IDS: Array[StringName] = [
 	&"jump", &"swing", &"card", &"land", &"hurt", &"death", &"select_beam",
-	&"dash", &"charge_ready", &"heavy_swing", &"parry",
+	&"dash", &"charge_ready", &"charge_full", &"charged_shot", &"heavy_swing", &"parry",
 	&"hit", &"enemy_out", &"grab", &"throw", &"swoop",
 	&"coin", &"record", &"patch", &"badge", &"backup", &"extension",
 	&"commit", &"rollback", &"cabinet", &"icon", &"deadline_tick",

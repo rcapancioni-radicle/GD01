@@ -2,7 +2,12 @@ extends Control
 ## HOW TO PLAY: controls, pickups and the goal. Part of the attract loop
 ## (leaderboard -> how to play -> demo) and reachable from the title menu.
 
-const SHOW_SECONDS := 9.0
+## In the attract loop it moves on by itself; opened from the menu it waits for a key
+## (with a long kiosk timeout, in case the booth is left alone).
+const ATTRACT_SECONDS := 15.0
+const MENU_TIMEOUT := 90.0
+## Ignore the press that opened the screen.
+const INPUT_DELAY := 0.4
 const CONTROLS: Array[String] = ["HOWTO_MOVE", "HOWTO_JUMP", "HOWTO_ATTACK", "HOWTO_CHARGE", "HOWTO_PARRY",
 		"HOWTO_DASH", "HOWTO_SELECT", "HOWTO_DOWN", "HOWTO_UP", "HOWTO_PAUSE"]
 const ROW_STEP := 9
@@ -40,20 +45,22 @@ func _ready() -> void:
 	goal.custom_minimum_size = Vector2(352, 0)
 	goal.size = Vector2(352, 24)
 	add_child(goal)
-	var client := SpriteSheets.make(GameManager.client_skin, &"walk", Vector2(192, 196))
+	var client := SpriteSheets.make(GameManager.client_skin, &"walk", Vector2(356, 196))
 	add_child(client)
 	UiKit.label(self, GameManager.brand_line(), Vector2(0, 212), Palette.STEEL)
+	if not GameManager.attract_mode:
+		UiKit.label(self, tr("HOWTO_BACK"), Vector2(0, 198), Palette.GOLD)
 	AudioManager.music(&"title")
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	if _time >= SHOW_SECONDS:
+	if _time >= (ATTRACT_SECONDS if GameManager.attract_mode else MENU_TIMEOUT):
 		_leave(Scenes.DEMO if GameManager.attract_mode else Scenes.TITLE)
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
+	if _time >= INPUT_DELAY and event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
 		GameManager.attract_mode = false
 		_leave(Scenes.TITLE)
 

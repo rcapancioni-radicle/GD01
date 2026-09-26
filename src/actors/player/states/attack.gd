@@ -2,7 +2,8 @@ extends PlayerState
 ## Briefcase swing + business card throw (Black Tiger style: both at once).
 ## Grounded attacks commit (the client stops); airborne ones keep momentum.
 ## The first moments of a normal swing parry incoming hits; keeping attack held at
-## the end goes to Charge. A charged swing is slower and throws no card.
+## the end goes to Charge. A charged swing is slower, throws no card but fires the
+## "proposta irrinunciabile" (see ChargedShot).
 
 var _crouch: bool = false
 var _thrown: bool = false
@@ -20,7 +21,7 @@ func enter(data: Dictionary = {}) -> void:
 	if _charged:
 		p.sprite.frame = 1
 		AudioManager.sfx(&"heavy_swing", 0.05)
-		Juice.shake(0.15)
+		p.fire_charged_shot(data.get("level", 1))
 	else:
 		p.open_parry_window()
 		AudioManager.sfx(&"swing", 0.08)

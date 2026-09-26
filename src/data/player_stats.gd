@@ -64,8 +64,18 @@ extends Resource
 @export var double_tap_window: float = 0.22
 
 @export_group("Charged swing")
-## Keep attack held after a swing: after `charge_time` the release is a charged swing.
+## Keep attack held after a swing to charge (you can walk and jump meanwhile).
+## Released after `charge_time` (level 1) or `charge_full_time` (level 2): a charged
+## swing plus the "proposta irrinunciabile", a big card that flies through managers.
 @export var charge_time: float = 0.35
+@export var charge_full_time: float = 0.9
+## Walking speed while charging (fraction of run_speed).
+@export var charge_move_factor: float = 0.55
+## Level 1 and level 2 shot.
+@export var shot_damage: Array[int] = [4, 8]
+@export var shot_knockback: Array[float] = [1.6, 2.6]
+@export var shot_speed: float = 300.0
+@export var shot_lifetime: float = 1.4
 @export var charged_damage: int = 5
 @export var charged_knockback: float = 2.4
 @export var charged_hit_stop: float = 0.12
