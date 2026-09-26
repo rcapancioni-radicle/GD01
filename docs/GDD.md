@@ -262,10 +262,10 @@ Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `r
 - **Capelli:** **corti ma pieni**, grigi, testa tonda; fronte alta e **tempie stempiate** (attaccatura a M).
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
 - **Barba:** **corta**, sale e pepe: grigia su mascella e mento, **baffi e pizzetto più scuri**.
-- **Abbigliamento:** **blazer nero** con camicia **bianca** aperta al collo, **senza cravatta**. Il look da commerciale
-  sicuro di sé, elegante ma informale.
+- **Abbigliamento:** **spezzato**: blazer **blu navy** con pochette rosso Radicle, camicia **azzurra** aperta al collo,
+  **senza cravatta**, pantaloni **tortora** e scarpe marroni. Il look da commerciale sicuro di sé, elegante ma informale.
 - **Espressione:** sorriso sicuro e un po' sornione, **denti in vista e occhi socchiusi dal sorriso**; pelle abbronzata.
-- **In pixel art:** silhouette nera del blazer con triangolo bianco della camicia, occhiali neri su pelle calda, barba grigia.
+- **In pixel art:** blazer navy con il triangolo azzurro della camicia e la pochette rossa, pantaloni chiari, occhiali neri, barba brizzolata.
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 - **Tic degli occhiali** (dalla seconda foto, con gli occhiali agganciati alla camicia): li **toglie e li rimette**.
   In gioco diventa una meccanica leggibile:
@@ -277,19 +277,20 @@ Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `r
 
 #### Scheda aspetto — Angelo
 Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `angelo_3.png` (escluse da git).
-- **Capelli:** corti, **castano molto scuro / quasi nero**, **stempiato** (tempie scoperte, fronte alta, un ciuffo al centro), sopracciglia scure e marcate. È il tratto distintivo n.1 insieme alla camicia azzurra.
+- **Capelli:** corti, **castano molto scuro / quasi nero**, **stempiato** (tempie scoperte, fronte alta, un ciuffo al centro), sopracciglia scure e marcate. È il tratto distintivo n.1.
 - **Barba:** niente barba vera: **barba di qualche giorno** su baffi e mento (dalla terza foto).
 - **Occhiali:** nessuno, un contrasto netto con Roberto.
-- **Abbigliamento:** la **camicia azzurra** ricorre in entrambe le foto ed è il suo colore firma. Button-down con le maniche arrotolate, niente giacca, **badge al collo con lanyard**.
+- **Abbigliamento:** da sviluppatore: **felpa grigio melange aperta** con le maniche tirate su, **t-shirt bianca con le radici
+  Radicle**, jeans e sneakers, **badge al collo con lanyard**.
   È il tecnico sul campo, sempre operativo.
 - **Espressione:** due registri, utili per il boss:
   - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già che il rilascio andrà liscio (idle, vittoria);
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
-- **In pixel art:** camicia azzurra chiara (legge bene sui fondali scuri del data center), barba di qualche giorno e attaccatura alta, badge che
+- **In pixel art:** felpa grigia e t-shirt bianca (leggono bene sui fondali scuri del data center), naso sottile, barba di qualche giorno e attaccatura alta, badge che
   oscilla durante i movimenti. Il lanyard è **rosso Radicle** con il logo.
-  Quando incassa un colpo si arrotola ancora di più le maniche.
-- **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
+  Quando incassa un colpo si tira su ancora di più le maniche.
+- **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la felpa, per
   un'apparizione nelle cutscene o come cameo in un livello futuro.
 
 - **Bilanciamento alla pari con Angelo:** fase 1 con 3 attacchi (preventivi, stretta di mano, pranzo), fase 2 con 6;
@@ -299,9 +300,9 @@ Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `ang
 #### Contrasto visivo tra i due boss
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
-| Colore dominante | Azzurro camicia | Nero blazer + bianco |
+| Colore dominante | Grigio felpa + t-shirt bianca | Navy blazer + azzurro + tortora |
 | Viso | Barba di qualche giorno, stempiato, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
-| Stile | Maniche arrotolate, badge | Giacca, camicia aperta |
+| Stile | Felpa aperta, maniche tirate su, badge, jeans | Spezzato, camicia aperta, pochette |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 
 ### 4.3 Icone della Silicon Valley (NPC da liberare)
