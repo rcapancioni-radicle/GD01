@@ -15,15 +15,15 @@ FACE = """
 ..SSSSSSSSS..
 .SSSSSSSSSSl.
 .SSSSSSSSSSl.
-sSSSSSSSSSSSl
-sSSSSSSeeSSe.
-sSSSsSSoeSSe.
-sSSslsSSSSSSl
-sSSSssSSSSlsl
-.sSsSSSSSSSS.
+.SSSSSSShhSh.
+sSSSSSSoeSSe.
+sSSlsSSSSSSSl
+sSSlsSSSSSSsl
+.SSSlSSSSSSS.
 .sSSSSSSSmmS.
+..SSSSSSSSSS.
 ..sSSSSSSSS..
-...ssSSSSS...
+....sSSSSs...
 """
 
 # Hair: (grid, dx, dy) relative to the face origin, drawn over the face.
@@ -33,15 +33,14 @@ HAIR = {
 ....hhhhhh....
 ..hhHHHHHHhh..
 .hHHHiiiiHHHh.
-hHHHiiIIiHHHHh
-hHHHHHiiHHHHh.
-hHHHHHHHHhhh..
+hHHHiiIIiHHHh.
+hHHHHHiHHHhh..
 hHHHHHhh......
-hHHHh.h.......
 hHHh..........
 hHh...........
 hh............
 """, 0, -2),
+
     # Full short hair following the round skull (Roberto).
     "round": ("""
 ....hhhhhh....
@@ -141,15 +140,14 @@ JJjj..........
 ..h.hhhhh.h...
 .hhHHHHHHHhh..
 .hHHiiHiiHHHh.
-hHHHiIIiHHHHHh
-hHHHHHiHHHhHh.
-hHHHHHHhhh.h..
-hHHHHhh.......
-hHHHh.........
+hHHHiIIiHHHHh.
+hHHHHHiHHhhh..
+hHHHHhh.h.....
 hHHh..........
 hHh...........
 hh............
 """, 0, -2),
+
 }
 
 HAIR_EXTRA = {

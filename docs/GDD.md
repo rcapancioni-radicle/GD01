@@ -261,13 +261,13 @@ Battute (tono: il commerciale B2B di una software house, niente cliché da vendi
 
 #### Scheda aspetto — Roberto
 Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `roberto_3.png` (escluse da git).
-- **Capelli:** **corti ma pieni**, grigi, testa tonda; fronte alta e **tempie stempiate** (attaccatura a M).
+- **Capelli:** grigi, testa tonda, **stempiato** (fronte alta, tempie a M): corti sopra e **rasati ai lati**.
 - **Occhiali:** montatura rettangolare nera spessa. È il **tratto distintivo n.1**, da tenere leggibile anche a 32 px.
-- **Barba:** **corta**, sale e pepe: grigia su mascella e mento, **baffi e pizzetto più scuri**.
+- **Barba:** solo il **pizzo** curato sul mento, niente baffi, guance e mascella rasate.
 - **Abbigliamento:** **spezzato**: blazer **blu navy** con pochette rosso Radicle, camicia **azzurra** aperta al collo,
   **senza cravatta**, pantaloni **tortora** e scarpe marroni. Il look da commerciale sicuro di sé, elegante ma informale.
 - **Espressione:** sorriso sicuro e un po' sornione, **denti in vista e occhi socchiusi dal sorriso**; pelle abbronzata.
-- **In pixel art:** blazer navy con il triangolo azzurro della camicia e la pochette rossa, pantaloni chiari, occhiali neri, barba brizzolata.
+- **In pixel art:** blazer navy con il triangolo azzurro della camicia e la pochette rossa, pantaloni chiari, occhiali neri, lati rasati e pizzo.
   In battaglia sorride sempre; quando incassa un colpo si aggiusta gli occhiali.
 - **Tic degli occhiali** (dalla seconda foto, con gli occhiali agganciati alla camicia): li **toglie e li rimette**.
   In gioco diventa una meccanica leggibile:
@@ -280,7 +280,7 @@ Foto di riferimento locali in `docs/reference/roberto.png`, `roberto_2.png` e `r
 #### Scheda aspetto — Angelo
 Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `angelo_3.png` (escluse da git).
 - **Capelli:** corti, **castano molto scuro / quasi nero**, **stempiato** (tempie scoperte, fronte alta, un ciuffo al centro), sopracciglia scure e marcate. È il tratto distintivo n.1.
-- **Barba:** niente barba vera: **barba di qualche giorno** su baffi e mento (dalla terza foto).
+- **Barba:** solo un **pizzo leggero** sul mento, il resto rasato.
 - **Occhiali:** nessuno, un contrasto netto con Roberto.
 - **Abbigliamento:** da sviluppatore: **felpa grigio melange aperta** con le maniche tirate su, **t-shirt bianca con le radici
   Radicle**, jeans e sneakers, **badge al collo con lanyard**.
@@ -289,7 +289,7 @@ Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `ang
   - **calmo:** sorriso tranquillo con gli occhi socchiusi, da chi sa già che il rilascio andrà liscio (idle, vittoria);
   - **scettico:** sguardo di sbieco con un sopracciglio alzato e un mezzo sorriso, da "sei sicuro della tua query?"
     (battuta prima dello scontro, taunt tra un attacco e l'altro).
-- **In pixel art:** felpa grigia e t-shirt bianca (leggono bene sui fondali scuri del data center), naso sottile, barba di qualche giorno e attaccatura alta, badge che
+- **In pixel art:** felpa grigia e t-shirt bianca (leggono bene sui fondali scuri del data center), naso sottile, pizzo leggero e attaccatura molto alta con il ciuffo, badge che
   oscilla durante i movimenti. Il lanyard è **rosso Radicle** con il logo.
   Quando incassa un colpo si tira su ancora di più le maniche.
 - **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la felpa, per
@@ -303,7 +303,7 @@ Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `ang
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
 | Colore dominante | Grigio felpa + t-shirt bianca | Navy blazer + azzurro + tortora |
-| Viso | Barba di qualche giorno, stempiato, niente occhiali | Occhiali neri (che toglie e rimette), barba sale e pepe |
+| Viso | Pizzo leggero, molto stempiato con ciuffo, niente occhiali | Occhiali neri (che toglie e rimette), lati rasati, pizzo |
 | Stile | Felpa aperta, maniche tirate su, badge, jeans | Spezzato, camicia aperta, pochette |
 | Arena | Davanti al Database (luce ciano) | Sala riunioni (luce calda) |
 

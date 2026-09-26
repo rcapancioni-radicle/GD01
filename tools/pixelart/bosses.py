@@ -3,11 +3,11 @@
 The head and torso volumes are shaded shapes; the features that make them
 recognizable (eyes, brows, nose, ear, mouth, glasses, collar, lanyard, badge) are
 hand-drawn grids on top.
-Angelo: a few days' stubble, dark receding hair with a tuft in the middle, a thin
+Angelo: a light goatee, dark receding hair with a tuft in the middle, a thin
 nose; an open grey hoodie with the sleeves pushed up, a white t-shirt with the
 Radicle roots, the red lanyard with the badge, jeans and sneakers.
-Roberto: round head, short full salt-and-pepper hair with receding temples, a
-short beard with a darker goatee, a confident grin, thin black glasses (worn in
+Roberto: round head, receding temples, grey hair short on top and shaved on the
+sides, only a trimmed goatee, a confident grin, thin black glasses (worn in
 the tell and the swing, hooked on the shirt otherwise); a "spezzato": navy blazer
 with a Radicle-red pocket square, light-blue shirt, taupe trousers, brown shoes.
 """
@@ -94,10 +94,10 @@ FEATURES_ANGELO = """
 ..........................
 ..........................
 ..........................
-..............eeeee...eee.
-..............e.......e...
-.............eooee...ee...
-..............sss.........
+..............hhhhh...hh..
+..............sssss...s...
+.............sooeeo..oe...
+..............ssss........
 ......ssS............l....
 .....sSlSs...........l....
 .....slsSs...........l....
@@ -123,10 +123,10 @@ FEATURES_ROBERTO = """
 ..........................
 ..........................
 ..........................
-...............eeee...ee..
-..............e.......e...
-.............eooee...ee...
-..............sss.........
+..............hhhhh...hh..
+..............sssss...s...
+.............sooeeo..oe...
+..............ssss........
 ......ssS...........l.....
 .....sSlSs..........lL....
 .....slsSs..........Sl....
@@ -157,67 +157,58 @@ GLASSES = """
 
 
 def hair_roberto(x, y):
-    """Short full grey hair on a round skull, the temples receding (M-shaped hairline)."""
+    """Grey hair on a round skull, receding at the temples: short on top, shaved on
+    the sides and the back (returns "shaved" there: the skin shows through)."""
     px, py = x + 0.5, y + 0.5
     inside = ((px - 12.5) / 12.3) ** 2 + ((py - 11.0) / 11.8) ** 2 <= 1.0
     if not inside:
         return False
-    if px < 12.0:
-        line = 5.5
-    elif px < 16.0:
+    if px < 11.0:
         line = 4.0
+    elif px < 15.5:
+        line = 3.6
     else:
-        line = 4.0 - (px - 16.0) * 0.9       # the temple recedes toward the front
-    front = py < line
-    back = (px < 8.5 and py < 13.0) or (px < 5.0 and py < 17.0)
-    temple = 8.5 <= px < 10.5 and py < 11.5
-    return front or back or temple
+        line = 3.6 - (px - 15.5) * 1.0       # the temple recedes toward the front
+    if py < line and py < 4.5:
+        return "top"
+    side = 8.5 <= px < 13.0 and py < 5.0 + (13.0 - px) * 1.4
+    sideburn = 9.5 <= px < 11.0 and py < 12.5
+    back = (px < 8.5 and py < 13.0) or (px < 5.0 and py < 16.0)
+    return "shaved" if side or sideburn or back else False
 
 
 def hair_receding(x, y):
-    """Dark hair, receding at the temples: bare forehead corners, thin on top."""
+    """Dark straight hair, very receding: a wide forehead, bare temples, hair on the
+    crown and the sides, and the tuft left in the middle, forward on the forehead."""
     px, py = x + 0.5, y + 0.5
     inside = ((px - 12.5) / 12.0) ** 2 + ((py - 11.0) / 11.6) ** 2 <= 1.0
     if not inside:
         return False
-    top = py < 2.8 + max(0.0, (16.0 - px)) * 0.25 and px < 18.5
-    tuft = 13.0 <= px < 16.5 and py < 5.0 - abs(px - 14.8) * 0.6    # the tuft left in the middle
-    back = (px < 8.0 and py < 13.0) or (px < 5.0 and py < 16.0)
-    temple = 8.0 <= px < 10.0 and py < 12.0
-    return top or tuft or back or temple
+    crown = px < 13.5 and py < 2.5 + (13.5 - px) * 0.3
+    tuft = 12.5 <= px < 18.5 and py < 5.6 - abs(px - 15.2) * 0.8
+    side = 8.0 <= px < 12.5 and py < 3.0 + (12.5 - px) * 1.9      # down to the sideburn
+    sideburn = 9.5 <= px < 11.0 and py < 12.5
+    back = (px < 8.0 and py < 13.0) or (px < 5.0 and py < 15.5)
+    return crown or tuft or side or sideburn or back
 
 
-def stubble_angelo(x, y):
-    """A few days' stubble: moustache and chin, thinning out on the jaw."""
+def goatee_angelo(x, y):
+    """A light goatee on the chin, thinner than Roberto's (the rest shaved)."""
     px, py = x + 0.5, y + 0.5
-    if not head_mask(x, y) or py < 16.0 or (px < 11.0 and py < 21.0):
+    if not head_mask(x, y):
         return None
-    if 17.0 <= px <= 22.5 and 18.0 <= py <= 20.0:       # the mouth stays clear
-        return None
-    dense = (16.5 <= px <= 23.5 and py < 18.0) or (16.0 <= px <= 22.5 and py > 20.0)
-    if dense:
-        return "stubble" if noise(x, y, 4) else None
-    return "stubble" if noise(x, y, 3) == 0 and py > 19.0 else None
+    if 18.0 <= px <= 22.0 and 21.5 <= py <= 25.5 and abs(px - 20.0) <= 2.0 - (py - 21.5) * 0.3:
+        return "light" if noise(x, y, 4) else None
+    return None
 
 
 def beard_roberto(x, y):
-    """Short salt-and-pepper beard: darker moustache and goatee, grey jaw and chin,
-    sparse on the cheeks. Returns the tone ("dark", "grey", "sparse") or None."""
+    """Only a trimmed goatee on the chin (no moustache, cheeks and jaw shaved)."""
     px, py = x + 0.5, y + 0.5
-    if not head_mask(x, y) or py < 14.5:
+    if not head_mask(x, y):
         return None
-    if px < 9.5 and py < 20.0:
-        return None
-    if 17.0 <= px <= 23.0 and 18.0 <= py <= 20.0:       # the smile stays clear
-        return None
-    if 16.0 <= px <= 23.5 and 16.5 <= py < 18.0:
-        return "dark"                                   # moustache
-    if 17.0 <= px <= 22.5 and 20.0 < py <= 25.0:
-        return "dark"                                   # goatee
-    if py > 19.5:
-        return "grey"
-    if py > 17.5 and px < 16.5:
-        return "sparse" if noise(x, y, 2) == 0 else "grey"
+    if 17.5 <= px <= 22.5 and 21.0 <= py <= 25.5 and abs(px - 20.0) <= 2.5 - (py - 21.0) * 0.25:
+        return "dark"
     return None
 
 
@@ -226,7 +217,8 @@ def draw_head(cv, x0, y0, spec, glasses):
         for x in range(26):
             if head_mask(x, y):
                 nx, ny = head_normal(x, y)
-                cv.put(x0 + x, y0 + y, ("skin", shade(nx, ny)))
+                # Soft modelling on the face: only the back edge goes into shadow.
+                cv.put(x0 + x, y0 + y, ("skin", shade(nx * 0.9, ny * 0.35)))
     for x, y, v in spec.get("nose", NOSE):
         cv.put(x0 + x, y0 + y, v)
     features = spec.get("features", FEATURES)
@@ -243,8 +235,8 @@ def draw_head(cv, x0, y0, spec, glasses):
                 r = noise(x, y, 7)
                 if tone == "dark":
                     lvl = 0 if r < 4 else 1
-                elif tone == "stubble":
-                    lvl = 0 if r < 3 else 1
+                elif tone == "light":
+                    lvl = 1
                 elif tone == "sparse":
                     lvl = 3
                 elif tone == "grey":
@@ -260,12 +252,19 @@ def draw_head(cv, x0, y0, spec, glasses):
     hair = spec["hair"]
     for y in range(-2, 26):
         for x in range(-1, 27):
-            if hair(x, y):
-                nx, ny = head_normal(x, y)
-                lvl = shade(nx, ny)
-                if lvl == 1 and noise(x, y, 5) == 0:
-                    lvl = 2                      # strands
-                cv.put(x0 + x, y0 + y, ("hair", lvl))
+            tone = hair(x, y)
+            if not tone:
+                continue
+            nx, ny = head_normal(x, y)
+            lvl = shade(nx, ny)
+            if tone == "shaved":
+                # Buzzed: a fine, even texture of short hairs (lighter than the top).
+                buzz = 2 if (x + y) % 2 == 0 else 1
+                cv.put(x0 + x, y0 + y, ("hair", buzz if lvl > 0 else 1))
+                continue
+            if spec.get("hair_strands", True) and lvl == 1 and noise(x, y, 5) == 0:
+                lvl = 2                      # strands (short cut); straight hair has none
+            cv.put(x0 + x, y0 + y, ("hair", lvl))
     if glasses:
         cv.stamp(GLASSES, x0, y0 + 9)
 
@@ -455,12 +454,12 @@ def ramp(*c):
 
 BOSSES = {
     "angelo": dict(
-        out="assets/sprites/bosses/angelo.png", hair=hair_receding, beard=stubble_angelo,
-        features=FEATURES_ANGELO, nose=NOSE_THIN, torso=ANGELO_TORSO, torso_rows=25,
+        out="assets/sprites/bosses/angelo.png", hair=hair_receding, beard=goatee_angelo,
+        features=FEATURES_ANGELO, nose=NOSE_THIN, hair_strands=False, torso=ANGELO_TORSO, torso_rows=25,
         forearm="skin",
         palette=dict(skin=ramp("#B87C62", "#E6B294", "#F4CCB2", "#FCE2D0"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8E4A40"], hair=ramp("#120C08", "#241A14", "#382A20", "#4A382C"),
-                     beard=ramp("#5A4234", "#7E604C"),
+                     beard=ramp("#2A1E18", "#4A382C"),
                      coat=ramp("#3A404C", "#5A616E", "#7A8290", "#9CA4B2"), shirt=ramp("#B8C0CC", "#EEF2F6", "#FFFFFF"),
                      pants=ramp("#1E2E48", "#30486E", "#46628E"), shoes=ramp("#1A1A1E", "#3A3A44", "#E4E4E8"),
                      accent=ramp("#7E170F", "#AF2318"), paper=ramp("#AF2318", "#F2F4F6", "#3A4250"),
