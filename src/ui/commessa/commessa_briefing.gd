@@ -22,7 +22,7 @@ func _ready() -> void:
 	UiKit.label(self, tr("COMMESSA_CLIENT") % tr(run.sector.name_key), Vector2(0, 30), Palette.GOLD)
 	UiKit.label(self, tr(run.sector.brief_key), Vector2(0, 42))
 	UiKit.label(self, tr("COMMESSA_PHASES"), Vector2(0, 56), Palette.STEEL)
-	UiKit.label(self, tr("COMMESSA_GOLIVE") % String(run.boss_id).to_upper(), Vector2(0, 68), Palette.STEEL)
+	UiKit.label(self, tr("COMMESSA_GOLIVE") % tr("SELECT_%s_ROLE" % String(run.boss_id).to_upper()), Vector2(0, 68), Palette.STEEL)
 	UiKit.sprite(self, run.boss_id, Vector2(34, 150)).flip_h = true
 	UiKit.sprite(self, GameManager.client_skin, Vector2(350, 174), &"idle")
 	choice = CardChoice.new()

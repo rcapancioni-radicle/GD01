@@ -45,7 +45,8 @@ func test_theme_follows_the_player() -> void:
 	assert_eq(level.theme_name, &"archive")
 	await wait_seconds(0.8)
 	var expected: Color = Level.THEME_LOOK[&"archive"]["ambient"]
-	assert_almost_eq(level.ambient.color.r, expected.r, 0.02)
+	assert_almost_eq(level.room_tint.r, expected.r, 0.02)
+	assert_eq(level.player.modulate, Color.WHITE, "the characters keep their own colours")
 
 
 func test_commit_then_rollback() -> void:

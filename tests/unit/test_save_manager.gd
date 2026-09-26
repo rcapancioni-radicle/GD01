@@ -31,8 +31,8 @@ func after_each() -> void:
 func test_default_table_has_partners_tied_on_top() -> void:
 	var table: Array = sm.get_high_scores()
 	assert_eq(table.size(), sm.MAX_HIGH_SCORES)
-	assert_eq(table[0]["initials"], "ANG")
-	assert_eq(table[1]["initials"], "ROB")
+	assert_eq(table[0]["initials"], "DEV")
+	assert_eq(table[1]["initials"], "COM")
 	assert_eq(table[0]["score"], table[1]["score"])
 
 

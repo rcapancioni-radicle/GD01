@@ -333,7 +333,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   Radicle Backup 250 (vita), Patch 40 (Energia piena), Proroga 60 (+60 s). Gli acquisti valgono per la partita.
 - **Audio:** 31 effetti e 3 temi chiptune generati. Il tema della zona A (La minore, 96 bpm, minore armonico,
   intro soffusa → pausa a metà → climax) si ispira al brano di riferimento "Il Dorso del Mostro", senza usarlo.
-- Brand a schermo: claim **CREATORI DI SOFTWARE** e sito **radicle.it** (`game_config.tres`), nella demo, nel titolo, in classifica e nel finale.
+- Brand a schermo: claim **SOFTWARE GESTIONALI** e sito **radicle.it** (`game_config.tres`), nella demo, nel titolo, in classifica e nel finale.
 
 ## 4ter. I soci e il finale (implementati in M5)
 - **Flusso:** livello 1 → ascensore → tally → **SCEGLI IL TUO AVVERSARIO** (Angelo / Roberto, stessa dimensione,
@@ -476,7 +476,7 @@ Dettagli in [../CLAUDE.md](../CLAUDE.md).
 
 ## 10. Domande aperte
 1. **Angelo e Roberto:** personalità e mosse definite; **validare le battute** (§4.2) con entrambi.
-2. **Brand:** completo (logo, colore `#AF2318`, claim CREATORI DI SOFTWARE, sito radicle.it).
+2. **Brand:** completo (logo, colore `#AF2318`, claim SOFTWARE GESTIONALI, sito radicle.it).
 3. **Icone della Silicon Valley:** ✅ confermato l'approccio "omaggio non nominato" (§4.3): nessun nome reale,
    nessun ritratto fedele, nessun logo di altre aziende, nessun endorsement.
 4. **Premessa narrativa** (§1): va bene?

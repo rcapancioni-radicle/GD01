@@ -36,7 +36,7 @@ var defeated_bosses: Array[StringName] = []
 var commessa: CommessaRun = null
 
 
-## "CREATORI DI SOFTWARE - RADICLE.IT": claim and website for on-screen credits.
+## "SOFTWARE GESTIONALI - RADICLE.IT": claim and website for on-screen credits.
 func brand_line() -> String:
 	return "%s - %s" % [config.brand_claim.to_upper(), config.brand_site.to_upper()]
 

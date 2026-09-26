@@ -5,6 +5,8 @@ extends Node
 const SAVE_VERSION := 1
 const MAX_HIGH_SCORES := 10
 const INITIALS_LENGTH := 3
+const RENAMED_INITIALS := {"ANG": "DEV", "ROB": "COM"}
+const DEFAULT_TOP_SCORE := 50000
 
 var save_path: String = "user://save.json"
 var data: Dictionary = {}
@@ -17,7 +19,7 @@ func _ready() -> void:
 
 func default_data() -> Dictionary:
 	# Default table: the two partners tie at the top, as peers.
-	var names: Array[String] = ["ANG", "ROB", "RAD", "CRM", "ERP", "SQL", "API", "DB ", "APP", "BKP"]
+	var names: Array[String] = ["DEV", "COM", "RAD", "CRM", "ERP", "SQL", "API", "DB ", "APP", "BKP"]
 	var scores: Array[int] = [50000, 50000, 40000, 30000, 25000, 20000, 15000, 10000, 7500, 5000]
 	var table: Array = []
 	for i in names.size():
@@ -54,6 +56,10 @@ func load_game() -> void:
 		return
 	_merge(data, json.data as Dictionary)
 	data["high_scores"] = _sanitize_scores(data["high_scores"])
+	# Older saves carried the partners' initials in the default rows: roles only now.
+	for entry: Dictionary in data["high_scores"]:
+		if int(entry["score"]) == DEFAULT_TOP_SCORE and RENAMED_INITIALS.has(entry["initials"]):
+			entry["initials"] = RENAMED_INITIALS[entry["initials"]]
 
 
 func save_game() -> bool:

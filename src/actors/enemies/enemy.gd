@@ -45,6 +45,7 @@ func _ready() -> void:
 	spawn_position = global_position
 	rng.seed = hash(global_position)
 	sprite.sprite_frames = SpriteSheets.get_frames(data.sprite_id)
+	sprite.light_mask = 0   # the room lights (additive) would wash out the skin
 	health.max_health = data.max_health + GameManager.enemy_health_bonus()
 	health.reset()
 	contact_hitbox.damage = data.contact_damage

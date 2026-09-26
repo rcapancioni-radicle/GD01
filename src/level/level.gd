@@ -11,7 +11,8 @@ const TALLY_SECONDS := 7.0
 const GAME_OVER_SECONDS := 3.0
 const STORE_EXTENSION := 60.0
 const DEADLINE_TICK_FROM := 10
-## Look of each theme: ambient light (CanvasModulate), backdrop layer, music.
+## Look of each theme: ambient light of the room, backdrop layer, music. The light tints
+## the environment only (tiles, backdrops, props): the characters keep their own colours.
 const THEME_LOOK := {
 	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &"", "music": &"zone_a"},
 	&"lobby": {"ambient": Color(0.92, 0.94, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
@@ -62,6 +63,8 @@ var boss_select: BossSelect
 
 var _gate_cells: Array[Vector2i] = []
 
+## Current ambient light of the room (see _set_room_tint).
+var room_tint: Color = Color.WHITE
 var _last_shown_second: int = -1
 var _theme_tween: Tween
 
@@ -286,14 +289,25 @@ func _apply_theme(new_theme: StringName, instant: bool) -> void:
 		_theme_tween.kill()
 	var duration := 0.0 if instant else THEME_FADE
 	_theme_tween = create_tween().set_parallel(true)
-	if ambient:
-		_theme_tween.tween_property(ambient, "color", look["ambient"], maxf(duration, 0.01))
+	_theme_tween.tween_method(_set_room_tint, room_tint, look["ambient"], maxf(duration, 0.01))
 	if backdrops:
 		for layer in backdrops.get_children():
 			var shown: bool = layer.name == look["backdrop"]
 			if shown:
 				layer.visible = true
 			_theme_tween.tween_property(layer, "modulate:a", 1.0 if shown else 0.0, maxf(duration, 0.01))
+
+
+## Tints the room: tiles, ladders, sky, backdrops and the props, not the characters
+## (a CanvasModulate would grey out their skin in the cold rooms).
+func _set_room_tint(color: Color) -> void:
+	room_tint = color
+	for node: CanvasItem in [tiles, ladders, get_node_or_null(^"Sky"), get_node_or_null(^"CityMid"), backdrops]:
+		if node:
+			node.modulate = color
+	for node in entities.get_children():
+		if node is CanvasItem and not node is Enemy:
+			(node as CanvasItem).modulate = color
 
 
 # --- Deadline ---

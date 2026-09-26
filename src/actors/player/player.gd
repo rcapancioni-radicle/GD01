@@ -68,6 +68,7 @@ var _parry_left: float = 0.0
 func _ready() -> void:
 	add_to_group(&"player")
 	sprite.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
+	sprite.light_mask = 0   # the room lights (additive) would wash out the skin
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
 	health.reset()

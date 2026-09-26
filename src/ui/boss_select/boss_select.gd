@@ -101,13 +101,14 @@ func _card(id: StringName, at: Vector2) -> PanelContainer:
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	portrait.custom_minimum_size = Vector2(128, 96)
 	box.add_child(portrait)
-	for line: String in [String(id).to_upper(), tr(INFO[id]["role"]), tr(INFO[id]["floor"])]:
+	# Roles only, no names on screen.
+	for line: String in [tr(INFO[id]["role"]), tr(INFO[id]["floor"])]:
 		var label := Label.new()
 		label.text = line
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(label)
 	(box.get_child(1) as Label).add_theme_color_override(&"font_color", Palette.GOLD)
-	(box.get_child(3) as Label).add_theme_color_override(&"font_color", Palette.STEEL)
+	(box.get_child(2) as Label).add_theme_color_override(&"font_color", Palette.STEEL)
 	if GameManager.is_boss_defeated(id):
 		portrait.modulate = Color(0.45, 0.45, 0.5)
 		var stamp := Label.new()

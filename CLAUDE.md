@@ -11,6 +11,9 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
 - Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
 - Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
+- Trailer promozionale di 30 s (LinkedIn/YouTube): `tools/make_trailer.sh` → `build/trailer/radicle_trailer_16x9.mp4` e
+  `_1x1.mp4` (regia in `tools/trailer/trailer.gd`, serve `ffmpeg`; musica = tema zona A, SFX registrati dal gioco).
+  A schermo i boss sono solo ruoli (**IL DEVELOPER**, **IL COMMERCIALE**), mai i nomi.
 - Export: `tools/export.sh [macOS|Windows|Linux|Web]` (preset in `export_presets.cfg`; esclude test, tool, docs e
   GUT; servono i template di export di Godot installati una volta).
   I file letti con `FileAccess` (mappe `.txt`, `sprites.json`) non sono risorse: vanno in `include_filter`
@@ -128,9 +131,10 @@ docs/          GDD e note di design
   `S` insegna dello Store, `E` ascensore (fine livello). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
-  (`CanvasModulate` %Ambient + strato in %Backdrops), deadline (scaduta = vita persa, riparte a ogni respawn),
+  (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; strato in %Backdrops), deadline (scaduta = vita persa, riparte a ogni respawn),
   COMMIT/ROLLBACK, spawner, tally a fine livello (`end_of_level_side_effects = false` nei test).
 - Le entità che possono esporre `configure_from_map(map, cell)` e `guaranteed_records()` (conteggio dei dati %).
+- I personaggi hanno `light_mask = 0`: le luci additive dei props (monitor, Store, terminali) non sbiancano la pelle.
 - Ordine di disegno: sfondi (Parallax2D) a `z_index = -10`, decorazioni ed entità statiche a `-1`, attori a `0`.
 - **Mai lambda su timer della SceneTree o su segnali degli autoload** (`get_tree().create_timer(...).timeout.connect(func...)`,
   `EventBus.x.connect(func...)`): sopravvivono al nodo che le ha create e, dopo un cambio scena, chiamano oggetti
