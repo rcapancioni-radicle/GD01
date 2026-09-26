@@ -1,10 +1,10 @@
 extends BossState
 ## Stretta di mano: a dash with the hand out. On contact it hurts and takes budget.
 
-const TELL := 0.45
+const TELL := 0.6
 const DASH := 0.6
-const RECOVER := 0.5
-const SPEED := 230.0
+const RECOVER := 0.9
+const SPEED := 200.0
 
 var _grab: Hitbox
 

@@ -242,7 +242,7 @@ Moveset:
 - **Clausole contrattuali**: barriere di pergamena da rompere per raggiungerlo; il tell è che **si infila gli occhiali**
   per "leggere bene il contratto".
 - **Canone annuale**: un'ondata che si ripete a ritmo fisso, prevedibile, da imparare a schivare.
-- **Pranzo di lavoro**: si siede al tavolo ed è invulnerabile per qualche secondo; è il momento di raccogliere cure e budget.
+- **Pranzo di lavoro**: si siede a mangiare per poco meno di 2 s: non attacca e si può colpire, e compare una patch (la pausa del boss da coin-op).
 - **"Ti chiamo io"**: sparisce e ricompare in un altro punto dell'arena.
 - **Ultima offerta** (fase 2): occhiali sempre indossati, attacchi più rapidi, pioggia di **fatture**.
 - **Sconfitto:** firma il contratto, stringe la mano al cliente e… **emette subito la fattura**.
@@ -292,6 +292,10 @@ Foto di riferimento locali in `docs/reference/angelo.png`, `angelo_2.png` e `ang
 - **Variante "trasferta"** (opzionale, per ora fuori scope): giacca scura e zaino sopra la camicia azzurra, per
   un'apparizione nelle cutscene o come cameo in un livello futuro.
 
+- **Bilanciamento alla pari con Angelo:** fase 1 con 3 attacchi (preventivi, stretta di mano, pranzo), fase 2 con 6;
+  raffica di preventivi 2/3 colpi ogni 0,4 s come le API di Angelo; stretta di mano con 0,6 s di preavviso e 0,9 s di
+  recupero (si può parare).
+
 #### Contrasto visivo tra i due boss
 | | Angelo (tecnico) | Roberto (commerciale) |
 |---|---|---|
@@ -339,7 +343,7 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   onda d'urto da saltare, pioggia di `node_modules`, Hotfix sotto il 30% (interrompibile colpendolo).
 - **Roberto (ufficio commerciale, sala riunioni):** preventivi a raffica, stretta di mano (danno + ruba 30 di budget),
   "ti chiamo io" (sparisce e ricompare dall'altro lato), clausole (si infila gli occhiali: due pergamene da rompere,
-  intoccabile finché stanno in piedi), pranzo di lavoro (intoccabile, ma lascia una patch); fase 2: fatture dal cielo.
+  intoccabile finché stanno in piedi), pranzo di lavoro (non attacca, si può colpire, lascia una patch); fase 2: fatture dal cielo.
 - **Ricompense incrociate:** battere Angelo dà Radicle DB (SELECT); battere Roberto dà il **Contratto firmato**
   (scudo che para un colpo, si ricarica in 8 s).
 - **Finale:** i record risalgono le radici nel Database, Angelo consegna il software, Roberto la fattura:

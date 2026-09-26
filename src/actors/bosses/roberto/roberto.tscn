@@ -42,7 +42,7 @@ intro_key = "BOSS_ROBERTO_INTRO"
 defeat_key = "BOSS_ROBERTO_DEFEAT"
 stamp_key = "BOSS_ROBERTO_STAMP"
 taunt_keys = Array[String](["BOSS_ROBERTO_TAUNT_1", "BOSS_ROBERTO_TAUNT_2", "BOSS_ROBERTO_TAUNT_3"])
-phase1_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Lunch", &"Upselling"])
+phase1_attacks = Array[StringName]([&"Quotes", &"Handshake", &"Lunch"])
 phase2_attacks = Array[StringName]([&"Quotes", &"Handshake", &"CallBack", &"Clauses", &"Invoices", &"Upselling"])
 
 [node name="Body" parent="." index="0"]
@@ -91,9 +91,9 @@ script = ExtResource("13_defeated")
 [node name="Quotes" type="Node" parent="StateMachine"]
 script = ExtResource("95_volley")
 shots = Array[ExtResource("96_shotscript")]([ExtResource("97_quote_high"), ExtResource("98_quote_low")])
-count_phase1 = 3
-count_phase2 = 5
-interval = 0.22
+count_phase1 = 2
+count_phase2 = 3
+interval = 0.4
 start_delay = 0.4
 bubble_key = "BOSS_ROBERTO_QUOTE"
 tell_animation = &"attack"

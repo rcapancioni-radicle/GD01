@@ -1,13 +1,13 @@
 extends BossState
-## Pranzo di lavoro: he sits down, untouchable, and a patch appears for the client.
+## Pranzo di lavoro: he sits down to eat and a patch appears for the client. A
+## breather, like the rest pause of a coin-op boss: he doesn't attack and can be hit.
 
-const DURATION := 2.6
+const DURATION := 1.8
 
 
 func enter(data: Dictionary = {}) -> void:
 	super(data)
 	var b := boss
-	b.health.invulnerable = true
 	b.contact_hitbox.deactivate()
 	b.play_animation(&"idle")
 	b.sprite.pause()
@@ -16,7 +16,6 @@ func enter(data: Dictionary = {}) -> void:
 
 
 func exit() -> void:
-	boss.health.invulnerable = false
 	boss.contact_hitbox.activate()
 
 

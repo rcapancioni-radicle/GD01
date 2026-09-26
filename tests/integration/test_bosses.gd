@@ -227,7 +227,7 @@ func test_roberto_quotes_and_invoices_fire() -> void:
 	await _enter_arena()
 	level.boss.state_machine.transition_to(&"Quotes")
 	await wait_seconds(1.1)
-	assert_gte(_projectiles().size(), 3, "a burst of quotes")
+	assert_gte(_projectiles().size(), 2, "a burst of quotes")
 	for p in _projectiles():
 		p.queue_free()
 	level.boss.state_machine.transition_to(&"Invoices")
