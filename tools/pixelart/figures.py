@@ -158,12 +158,14 @@ BODIES = {
                     face=parts.FACE, face_xy=(parts.FACE_X, parts.FACE_Y), hair=parts.HAIR,
                     torso=parts.TORSO, torso_xy=(parts.TORSO_X, parts.TORSO_Y),
                     torso_back=parts.TORSO_BACK, head_back=parts.HEAD_BACK,
-                    arm_r=(2.1, 1.9), leg_r=(2.7, 2.3), hand_r=1.6, back_shoulder_y=18.0, back_hip_y=31.0, back_shoulders_x=(10.5, 21.0)),
+                    arm_r=(2.1, 1.9), leg_r=(2.7, 2.3), hand_r=1.6, back_shoulder_y=18.0, back_hip_y=31.0, back_shoulders_x=(10.5, 21.0),
+                    skirt=parts.SKIRT, skirt_xy=(parts.TORSO_X - 1, 29), hair_extra=parts.HAIR_EXTRA),
     "heroic": dict(poses=HERO_POSES, shoulders=(HERO_SHOULDER_B, HERO_SHOULDER_F), hips=(HERO_HIP_B, HERO_HIP_F),
                    face=parts.HERO_FACE, face_xy=(parts.HERO_FACE_X, parts.HERO_FACE_Y), hair=parts.HERO_HAIR,
                    torso=parts.HERO_TORSO, torso_xy=(parts.HERO_TORSO_X, parts.HERO_TORSO_Y),
                    torso_back=parts.HERO_TORSO_BACK, head_back=parts.HERO_HEAD_BACK,
-                   arm_r=(2.4, 2.1), leg_r=(3.0, 2.5), hand_r=1.9, back_shoulder_y=16.5, back_hip_y=27.5, back_shoulders_x=(9.5, 22.0)),
+                   arm_r=(2.4, 2.1), leg_r=(3.0, 2.5), hand_r=1.9, back_shoulder_y=16.5, back_hip_y=27.5, back_shoulders_x=(9.5, 22.0),
+                   skirt=parts.HERO_SKIRT, skirt_xy=(parts.HERO_TORSO_X, 26), hair_extra=parts.HERO_HAIR_EXTRA),
 }
 
 
@@ -232,7 +234,7 @@ def draw_head(cv, spec, x, y, wear_glasses):
     body = body_of(spec)
     cv.stamp(body["face"], x, y)
     hair, hdx, hdy = body["hair"][spec["hair"]]
-    extra = parts.HAIR_EXTRA.get(spec.get("hair_extra"))
+    extra = body["hair_extra"].get(spec.get("hair_extra"))
     if extra:
         cv.stamp(extra[0], x + extra[1], y + extra[2])
     cv.stamp(hair, x + hdx, y + hdy)
@@ -281,8 +283,9 @@ def compose(spec, pose_name):
     draw_leg(cv, spec, hb, bk, ba, bs, 1)
     draw_leg(cv, spec, hf, fk, fa, fs, 0)
     if spec.get("skirt"):
-        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else parts.SKIRT,
-                 parts.TORSO_X - 1, 29 + dy, remap=skirt_remap(spec))
+        skx, sky = body["skirt_xy"]
+        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
+                 remap=skirt_remap(spec))
     tx, ty = body["torso_xy"]
     cv.stamp(body["torso"][spec["torso"]], tx, ty + dy,
              remap={"pants": skirt_remap(spec)["pants"]} if spec.get("skirt") else None)
@@ -316,8 +319,9 @@ def compose_back(cv, spec, alt):
         fx, fy = int(round(foot[0])), int(round(foot[1]))
         cv.stamp("bbbbb\nbBBbb\nbbbbb", fx - 2, fy + 1)
     if spec.get("skirt"):
-        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else parts.SKIRT,
-                 parts.TORSO_X - 1, 29 + dy, remap=skirt_remap(spec))
+        skx, sky = body["skirt_xy"]
+        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
+                 remap=skirt_remap(spec))
     tx, ty = body["torso_xy"]
     fx, fy = body["face_xy"]
     cv.stamp(body["torso_back"], tx, ty + dy)
@@ -416,12 +420,14 @@ CAST = {
                         coat=ramp("#0C1222", "#1C2A4C", "#344E88", "#6A8CD0"), shirt=WHITE_SHIRT,
                         tie=ramp("#7E170F", "#C8301E"), pants=ramp("#0C1222", "#1C2A4C", "#3A5490"))),
     # The client (woman): teal suit with a skirt, ponytail.
+    # Heroic body plan, like the client: Radicle-red lapel pin, wider teal ramp.
     "client_f": person(
-        "assets/sprites/player/client_f.png", PLAYER_POSES, torso="blazer_f", hair="tied", hair_extra="ponytail",
-        skirt="short", prop="briefcase",
+        "assets/sprites/player/client_f.png", HERO_PLAYER_POSES, body="heroic", torso="blazer_f", hair="tied",
+        hair_extra="ponytail", skirt="short", prop="briefcase",
         palette=palette(skin=SKIN, hair=ramp("#2E160C", "#5A3018", "#7E4826", "#A06638"), lips=["#B8404A"],
-                        coat=ramp("#142830", "#224650", "#306270", "#4A8494"), shirt=WHITE_SHIRT,
-                        skirt=ramp("#10222A", "#1C3A46", "#2A5262"), pants=TIGHTS)),
+                        coat=ramp("#0E2026", "#1E4450", "#326E80", "#5AA4B8"), shirt=WHITE_SHIRT,
+                        skirt=ramp("#0E2026", "#1C3A46", "#2E5A6C"), pants=TIGHTS,
+                        accent=["#7E170F", "#C8301E"])),
     # Managers.
     "micromanager": person(
         "assets/sprites/enemies/micromanager.png", ENEMY_POSES, torso="suit", hair="short",

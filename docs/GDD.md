@@ -477,7 +477,9 @@ Confronto con Black Tiger: tecnica corretta (contorno, luce da destra, 3-4 toni)
 - colpito con il corpo sbalzato all'indietro e le braccia aperte, salto raccolto;
 - **cravatta rosso Radicle**: il segno che distingue sempre il cliente dai manager; blu del completo con una scala
   più ampia, per ombre più nette.
-- Da fare se il pilota convince: la cliente, poi i manager con sagome proprie (Micromanager chino col dito puntato,
+- **La cliente** usa lo stesso schema (blazer sciancrato, gonna sopra il ginocchio, coda, **spilla rosso Radicle**
+  sul bavero al posto della cravatta): i due protagonisti restano alla pari.
+- Da fare: i manager con sagome proprie (Micromanager chino col dito puntato,
   Custode con il foglio gigante), poi i boss (più fotogrammi per mossa).
 
 ## 7bis. Brand Radicle

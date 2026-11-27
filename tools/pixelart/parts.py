@@ -615,6 +615,53 @@ HERO_TORSO = {
 """,
 }
 
+HERO_TORSO["blazer_f"] = """
+......sSSs......
+...jjjwxxwjjj...
+..JjjjjwxwWjjju.
+.JjjjjjjwWjRrjuv
+.JjjjjjjJwJrjjuv
+.JjjjjjjjJjjjjuv
+..JjjjjjjjjjjuJ.
+..JjjjjjjjyjjuJ.
+...JjjjjjjjjjJ..
+...JjjjjjjyjjJ..
+...JjjjjjjjjjJ..
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjjJ.
+..JJJJJJJJJJJJJ.
+"""
+
+# Pencil skirt above the knee, from the heroic hip line, at (HERO_TORSO_X, 26).
+HERO_SKIRT = """
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjjjjuJ.
+...JJJJJJJJJJJ..
+"""
+
+HERO_HAIR["tied"] = ("""
+...hhhhhh..
+.hhHHHHHHh.
+hHHHiiIiHHh
+hHHHHHHHhhh
+hHHHHhh..h.
+hHHHh......
+hHHh.......
+hHh........
+hh.........
+""", 0, -2)
+
+# Ponytail and bun over the heroic head: same art, offsets for the smaller face.
+HERO_HAIR_EXTRA = {
+    "ponytail": (HAIR_EXTRA["ponytail"][0], -4, 0),
+    "bun": (HAIR_EXTRA["bun"][0], 0, -4),
+}
+
 HERO_TORSO_BACK = """
 ......sSSs......
 ...jjjjjjjjjjj..

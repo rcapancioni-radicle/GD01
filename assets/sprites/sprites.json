@@ -815,44 +815,46 @@
       "attack": {
         "frames": [
           6,
-          7
+          7,
+          8,
+          9
         ],
-        "fps": 12,
+        "fps": 14,
         "loop": false
       },
       "jump": {
-        "frames": [
-          8
-        ],
-        "fps": 1,
-        "loop": false
-      },
-      "hurt": {
-        "frames": [
-          9
-        ],
-        "fps": 1,
-        "loop": false
-      },
-      "crouch": {
         "frames": [
           10
         ],
         "fps": 1,
         "loop": false
       },
+      "hurt": {
+        "frames": [
+          11
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "crouch": {
+        "frames": [
+          12
+        ],
+        "fps": 1,
+        "loop": false
+      },
       "crouch_attack": {
         "frames": [
-          10,
-          11
+          12,
+          13
         ],
         "fps": 12,
         "loop": false
       },
       "climb": {
         "frames": [
-          12,
-          13
+          14,
+          15
         ],
         "fps": 6,
         "loop": true
