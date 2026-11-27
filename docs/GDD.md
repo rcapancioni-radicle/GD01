@@ -443,6 +443,25 @@ Le due zone hanno palette diverse: zona A grigia e caotica, zona B pulita e nei 
 - **Contratto di sostituzione:** dimensioni dei frame, numero di frame e nomi delle animazioni fissati in un file dati;
   l'arte definitiva sostituisce solo i PNG.
 
+### 7.1 Guida di stile degli ambienti (stanza pilota: l'archivio)
+Confronto con Black Tiger: i personaggi erano già in linea, gli ambienti no (pochi tile, metà alta dello schermo
+vuota, personaggi della stessa luminosità del fondale). Regole ricavate dalla stanza pilota, da estendere agli altri ambienti:
+- **Piani di valore:** soffitto scuro in alto (travi, condotti; fa anche da fondo all'HUD), parete a **luminosità
+  diversa da quella dei completi** dove stanno i personaggi, zoccolo scuro. I completi scuri e il loro contorno devono
+  staccare: nell'archivio la parete è un cemento caldo e chiaro, a **basso contrasto interno**.
+- **Primo piano saturo, fondo spento:** le piattaforme (scaffali con i raccoglitori colorati) restano sature; gli
+  scaffali dipinti sul fondale usano gli stessi oggetti ma spenti e più scuri.
+- **Densità:** ogni schermata ha struttura anche in alto e almeno un punto d'interesse (porta, lampada, quadro
+  elettrico, segnaletica); i fondali alternano campate diverse separate da pilastri.
+- **Luce:** un accento caldo per ambiente (lampade), dipinto come un tono più chiaro della parete con il retino solo
+  sul bordo, mai a puntini traslucidi. La luce ambiente del tema segue il colore delle lampade.
+- **Varianti di tile:** pavimenti e piattaforme lunghi alternano 2-3 varianti (`LevelMap.VARIANTS`), mai due varianti
+  rare uguali affiancate.
+- **Oggetti da rompere:** come i vasi dei coin-op, le **cassette d'archivio** (`b`) si rompono con un colpo (anche il
+  biglietto) e lasciano 2 budget, a volte una patch. Color crema con contorno: non si confondono con gli scatoloni solidi.
+- Da fare negli altri ambienti: stesse regole su lobby e open space (oggi hanno lo stesso fondale), un elemento di
+  confine (porta o pilastro) dove cambia il tema, al posto della dissolvenza a metà schermo.
+
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).
 - **Colore:** rosso Radicle **`#AF2318`**, unico colore del brand.

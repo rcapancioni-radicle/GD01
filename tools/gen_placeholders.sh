@@ -114,6 +114,7 @@ assets/sprites/boss_fx/quote.png 12 10
 assets/sprites/boss_fx/invoice.png 12 10
 assets/sprites/boss_fx/package.png 12 12
 assets/sprites/boss_fx/clause.png 16 32
+assets/sprites/props/archive_bin.png 16 16
 LIST
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).

@@ -45,7 +45,20 @@ const TILE_GLASS := Vector2i(7, 1)
 const TILE_FLOOR_WAREHOUSE := Vector2i(0, 2)
 const TILE_WALL_WAREHOUSE := Vector2i(1, 2)
 const TILE_RACK := Vector2i(2, 2)
+const TILE_SHELF_BOXES := Vector2i(3, 2)
+const TILE_SHELF_GAP := Vector2i(4, 2)
+const TILE_FLOOR_ARCHIVE_DRAIN := Vector2i(5, 2)
+const TILE_FLOOR_ARCHIVE_STAIN := Vector2i(6, 2)
 const NO_TILE := Vector2i(-1, -1)
+
+## Look-alike variants of a tile (same collision), picked per cell so long runs of
+## floor and shelving don't repeat one module. The base tile is listed again to keep
+## it the most common.
+const VARIANTS := {
+	TILE_SHELF: [TILE_SHELF, TILE_SHELF, TILE_SHELF_BOXES, TILE_SHELF_GAP],
+	TILE_FLOOR_ARCHIVE: [TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE,
+		TILE_FLOOR_ARCHIVE_DRAIN, TILE_FLOOR_ARCHIVE_STAIN],
+}
 
 ## Theme without @theme directives (the sandbox): the original zone A tiles.
 const DEFAULT_THEME := &"classic"
@@ -142,9 +155,33 @@ func is_ladder(cell: Vector2i) -> bool:
 	return LADDER_CHARS.contains(char_at(cell))
 
 
-## Tile to draw at `cell` (NO_TILE if none). Solid cells use the floor
-## variant when exposed on top, the wall variant otherwise.
+## Tile to draw at `cell` (NO_TILE if none), with its look-alike variant (see VARIANTS).
 func tile_for(cell: Vector2i) -> Vector2i:
+	var base := base_tile_for(cell)
+	if not VARIANTS.has(base):
+		return base
+	return variant_at(base, cell)
+
+
+## Variant of `base` at `cell`. A rare variant (not the first of the family) never
+## sits next to the same one on its left, so the details don't line up.
+static func variant_at(base: Vector2i, cell: Vector2i) -> Vector2i:
+	var family: Array = VARIANTS[base]
+	var pick: Vector2i = family[cell_hash(cell) % family.size()]
+	var left: Vector2i = family[cell_hash(cell + Vector2i.LEFT) % family.size()]
+	return family[0] if pick != family[0] and pick == left else pick
+
+
+## Stable pseudo-random number for a cell (same map, same look).
+static func cell_hash(cell: Vector2i) -> int:
+	var h := cell.x * 374761393 + cell.y * 668265263
+	h = (h ^ (h >> 13)) * 1274126177
+	return absi(h ^ (h >> 16))
+
+
+## Tile family of `cell` before variants. Solid cells use the floor tile when
+## exposed on top, the wall tile otherwise.
+func base_tile_for(cell: Vector2i) -> Vector2i:
 	var above := cell + Vector2i.UP
 	var tiles: Dictionary = THEME_TILES.get(theme_at(cell.x), THEME_TILES[DEFAULT_THEME])
 	match char_at(cell):

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Hand-drawn 16x16 tiles (late-80s style) -> assets/tiles/office_tiles.png (8x3).
+(Tiles 19-22 are variants of the archive shelf and floor.)
 
 Each tile is a grid with its own small palette ('.' = transparent). Floors tile
 horizontally, walls in both directions (edges are drawn to match). The atlas
@@ -385,7 +386,92 @@ gggggggggggggggg
 ................
 """, dict(a="#D8B478", b="#B08850", c="#8A6838", d="#6A4E2A", f="#F08A2A", g="#A85A1A", h="#00000055")),
 ]
-TILES += [("\n".join(["." * 16] * 16), {})] * 5
+# Row 2, continued: archive variants (picked per cell by LevelMap.VARIANTS).
+TILES += [
+    # 19 shelf_boxes: archive shelving holding two cardboard boxes.
+    ("""
+aaaaaaaaaaaaaaaa
+bbbbbbbbbbbbbbbb
+cccccccccccccccc
+d..............d
+d.xxxxxx.xxxxx.d
+d.yyyyyz.yyyyzzd
+d.yttyyz.yyyyz.d
+d.yttyyz.yttyz.d
+d.yyyyyz.yttyz.d
+d.yyyyyz.yyyyz.d
+d.yyhhyz.yyhhz.d
+d.yyyyyz.yyyyz.d
+d.zzzzzz.zzzzz.d
+dccccccccccccccd
+d..............d
+d..............d
+""", dict(a="#B4BAC2", b="#8A8F96", c="#5E636E", d="#4A4E56",
+         l="#4A7CC0", L="#2A5290", m="#C8A040", M="#9A7A28", n="#A84A3A", N="#7A3024",
+         o="#3E8A5A", O="#286040", p="#8A8F96", P="#5E636E", w="#E8E8E0", x="#D8B888", y="#B8955E", z="#8A6A3E", t="#F0E8D8", h="#6E5232")),
+    # 20 shelf_gap: binders with a gap and one leaning on its neighbour.
+    ("""
+aaaaaaaaaaaaaaaa
+bbbbbbbbbbbbbbbb
+cccccccccccccccc
+d..............d
+dllmm.....nnoo.d
+dLlMm....nNnOo.d
+dLlMm...nNnNOo.d
+dLlMw..nNnNnOw.d
+dLlMm.nNnN.nOo.d
+dLlMmnNnN..nOo.d
+dLlMmNnN...nOo.d
+dLlMmnN....nOo.d
+dLlMmN.....nOo.d
+dccccccccccccccd
+d..............d
+d..............d
+""", dict(a="#B4BAC2", b="#8A8F96", c="#5E636E", d="#4A4E56",
+         l="#4A7CC0", L="#2A5290", m="#C8A040", M="#9A7A28", n="#A84A3A", N="#7A3024",
+         o="#3E8A5A", O="#286040", p="#8A8F96", P="#5E636E", w="#E8E8E0", x="#000000")),
+    # 21 floor_archive_drain: worn concrete with a drain grate.
+    ("""
+aaaaaaaaaaaaaaaa
+yyyyzzzzyyyyzzzz
+cccccccccccccccc
+ccccccccccccbccc
+ccceeeeeeeeeeccc
+cccefgfgfgfgfbcc
+cccegegegegegbcc
+cccefgfgfgfgfbcc
+cccegegegegegbcc
+cccebbbbbbbbbbcc
+ccccccccccccccdc
+ccdccccccccccccc
+cccccccccccccccc
+ccccccccbccccccc
+cccccccccccccccc
+eeeeeeeeeeeeeeee
+""", dict(a="#7E7E7A", b="#6E6E6A", c="#5A5A58", d="#484846", e="#3A3A38", f="#2A2A28", g="#1A1A18",
+         y="#C8A030", z="#2A2A28")),
+    # 22 floor_archive_stain: worn concrete with an old oil stain and a patch.
+    ("""
+aaaaaaaaaaaaaaaa
+yyyyzzzzyyyyzzzz
+cccccccccccccccc
+cccccccccccccccc
+ccccsssscccccccc
+cccsSSSSsscccccc
+ccsSSSSSSSsccccc
+cccsSSSSSsscccbc
+ccccssssscccccbc
+cccccccccccccccc
+ccccccccchhhhhcc
+ccbccccccbhhhhcc
+cccccccccbbbbbcc
+cccccccccccccccc
+ccccdccccccccccc
+eeeeeeeeeeeeeeee
+""", dict(a="#7E7E7A", b="#6E6E6A", c="#5A5A58", d="#484846", e="#3A3A38", s="#4E4E4C", S="#424240",
+         h="#646460", y="#C8A030", z="#2A2A28")),
+]
+TILES += [("\n".join(["." * 16] * 16), {})] * 1
 
 # Glass panes get a translucent fill where the grid is '.' inside the frame.
 GLASS_FILL = {15: "#9FB4C866"}

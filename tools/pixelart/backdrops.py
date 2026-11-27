@@ -6,7 +6,7 @@ Outputs (paths fixed by src/level/level_base.tscn):
   skyline_far.png    opaque dusk sky, moon, far skyline
   city_mid.png       closer buildings (transparent sky)
   windows_office.png office windows: frames, blinds, reflections (glass is translucent)
-  wall_archive.png   basement: concrete blocks, pipes, valves, caged lamps
+  wall_archive.png   basement archive: ceiling beams and duct, warm concrete, shelving bay, lamp
   wall_radicle.png   Radicle floor: glass panels, racks behind, the red roots
 Usage: tools/pixelart/backdrops.py [--preview DIR]
 """
@@ -56,6 +56,13 @@ class Img:
             for x in range(x0, x1 + 1):
                 c = colors[i + 1] if f * 16 > BAYER[y % 4][x % 4] + 0.5 else colors[i]
                 self.put(x, y, c)
+
+    def lighten(self, x, y, add):
+        """Warm light on an opaque pixel: adds `add` to its RGB (clamped)."""
+        if 0 <= y < H:
+            x %= W
+            c = self.px[y][x]
+            self.px[y][x] = tuple(min(255, c[k] + add[k]) for k in range(3)) + (c[3],)
 
     def bytes(self):
         out = bytearray()
@@ -226,63 +233,180 @@ def windows_office():
 
 # --- Archive basement -------------------------------------------------------------
 def wall_archive():
-    img = Img("#46494B")
+    """Basement archive. Value plan (Black Tiger style): a dark ceiling band with beams
+    and ducts on top, then a warm, light, low-contrast concrete wall where the actors
+    stand, so dark suits and their outline read clearly. Two bays split by pillars:
+    one with the back rows of archive shelving, one with lamp, fuse box and markings."""
+    img = Img("#625A4E")
     rnd = random.Random(5)
-    # Staggered concrete blocks, each with its own tone and speckles.
-    tones = ["#424547", "#46494B", "#4A4D50", "#4E5154"]
-    for row, by in enumerate(range(0, H, 16)):
+    # Concrete blocks: four close tones (low internal contrast), soft mortar.
+    tones = ["#6A6255", "#6E6659", "#72695C", "#766D60"]
+    for row, by in enumerate(range(32, 200, 16)):
         off = 16 if row % 2 else 0
         for bx in range(-off, W, 32):
-            tone = tones[rnd.randrange(len(tones))]
-            img.rect(bx, by, bx + 30, by + 14, tone)
-            img.rect(bx, by, bx + 30, by, "#56595C")
-            img.rect(bx + 30, by, bx + 30, by + 14, "#3A3D3F")
-            for _ in range(6):
-                img.put(bx + rnd.randrange(30), by + rnd.randrange(1, 14), "#3C3F41")
-        img.rect(0, by + 15, W - 1, by + 15, "#343638")
-    # Water stain streaks under the pipes.
-    for sx in (40, 170, 290):
-        for y in range(50, 120):
-            if BAYER[y % 4][sx % 4] < 8:
-                img.put(sx + (y // 20) % 2, y, "#3A3C3E")
-    # Two horizontal pipes with flanges and bolts, a valve wheel, a vertical pipe.
-    for py, h, c, cl, cd in ((28, 8, "#5E6266", "#7E8288", "#44474B"), (44, 5, "#6A5A48", "#8A7860", "#4A3E32")):
-        img.rect(0, py, W - 1, py + h - 1, c)
-        img.rect(0, py, W - 1, py, cl)
-        img.rect(0, py + h - 1, W - 1, py + h - 1, cd)
-        for fx in range(20, W, 48):
-            img.rect(fx, py - 1, fx + 3, py + h, cl)
-            img.rect(fx + 3, py - 1, fx + 3, py + h, cd)
-            img.put(fx + 1, py, "#A0A4AA")
-            img.put(fx + 1, py + h - 2, "#A0A4AA")
-    vx = 330
-    img.rect(vx, 36, vx + 5, 223, "#5E6266")
-    img.rect(vx, 36, vx, 223, "#7E8288")
-    img.rect(vx + 5, 36, vx + 5, 223, "#44474B")
-    cx, cy = 118, 40                                     # valve wheel (red handle)
-    for y in range(cy - 6, cy + 7):
-        for x in range(cx - 6, cx + 7):
-            d2 = (x - cx) ** 2 + (y - cy) ** 2
-            if 20 <= d2 <= 36 or (d2 < 20 and (x == cx or y == cy)):
-                img.put(x, y, "#A8342A" if (x + y) % 3 else "#D05040")
-    # Caged wall lamps with an orange glow.
-    for lx in (60, 250):
-        for y in range(52, 90):
-            for x in range(lx - 20, lx + 24):
-                d2 = (x - lx - 2) ** 2 + ((y - 60) * 1.4) ** 2
-                if d2 < 400 and BAYER[y % 4][x % 4] < (6 if d2 < 150 else 3):
-                    img.put(x, y, "#FF9A3C30")
-        img.rect(lx - 1, 54, lx + 5, 61, "#2A2C2E")
-        img.rect(lx, 55, lx + 4, 60, "#FFC070")
-        img.rect(lx + 1, 56, lx + 3, 59, "#FFE8B0")
-        for gx in (lx, lx + 2, lx + 4):
-            img.rect(gx, 55, gx, 60, "#3A3C3E")
-    # Hazard stripes band near the floor.
+            img.rect(bx, by, bx + 31, by + 15, tones[rnd.randrange(len(tones))])
+            img.rect(bx, by, bx + 30, by, "#7C7466")                 # lit top edge
+            img.rect(bx + 31, by, bx + 31, by + 15, "#5C5448")       # mortar
+            for _ in range(5):
+                img.put(bx + rnd.randrange(31), by + rnd.randrange(1, 15), "#625A4E")
+        img.rect(0, by + 15, W - 1, by + 15, "#5A5246")
+    # Damp patch and a long stain down the wall (bay B).
+    for cx, cy, r in ((350, 112, 10),):
+        for y in range(cy - r, cy + r):
+            for x in range(cx - r * 2, cx + r * 2):
+                d = ((x - cx) / 2.0) ** 2 + (y - cy) ** 2
+                if d < r * r and BAYER[y % 4][x % 4] < (6 if d < r * r * 0.4 else 2):
+                    img.put(x, y, "#625A4E")
+    for y in range(46, 150):
+        if BAYER[y % 4][1] < 9:
+            img.put(356 + (y // 24) % 2, y, "#625A4E")
+
+    # Ceiling: dark slab and beams (also the backing of the HUD).
+    img.vgradient(0, 21, ["#1E1C19", "#26231F", "#2C2924"])
+    for bx in range(0, W, 64):                                       # beam ends
+        img.rect(bx, 0, bx + 9, 25, "#34302A")
+        img.rect(bx, 0, bx, 25, "#2A2622")
+        img.rect(bx + 9, 0, bx + 9, 25, "#433E36")
+        img.rect(bx, 25, bx + 9, 25, "#4A443B")
+    img.rect(0, 22, W - 1, 23, "#3A362F")
+    # Big galvanised duct with seams and rivets, a copper pipe under it.
+    img.rect(0, 26, W - 1, 37, "#5E6262")
+    img.rect(0, 26, W - 1, 26, "#7A7E7E")
+    img.rect(0, 37, W - 1, 37, "#44484A")
+    img.rect(0, 38, W - 1, 39, "#4A443B")                            # shadow on the wall
+    for sx in range(12, W, 40):
+        img.rect(sx, 26, sx + 1, 37, "#6E7272")
+        img.put(sx + 3, 28, "#8A8E8E")
+        img.put(sx + 3, 35, "#8A8E8E")
     for x in range(W):
-        for y in range(206, 214):
-            img.put(x, y, "#C8A030" if (x + y) // 4 % 2 else "#2A2A28")
-    img.rect(0, 205, W - 1, 205, "#56595C")
-    img.rect(0, 214, W - 1, 214, "#343638")
+        img.put(x, 42, "#8A6A48")
+        img.put(x, 43, "#6A5038")
+        img.put(x, 44, "#5E584C")
+    for fx in range(30, W, 96):                                      # pipe clamps
+        img.rect(fx, 40, fx + 2, 45, "#4A4640")
+
+    # Pillars (light from the right): x = 0 (wraps) and x = 192.
+    for px in (0, 192):
+        x0 = px - 10
+        img.rect(x0, 40, x0 + 19, 199, "#787063")
+        img.rect(x0, 40, x0 + 3, 199, "#564F44")                     # shaded left side
+        img.rect(x0 + 16, 40, x0 + 19, 199, "#8A8272")               # lit right side
+        img.rect(x0 - 2, 40, x0 + 21, 44, "#6E6658")                 # capital
+        img.rect(x0 - 2, 40, x0 + 21, 40, "#9A9282")
+        img.rect(x0 - 2, 190, x0 + 21, 199, "#6A6254")               # base
+        img.rect(x0 - 2, 190, x0 + 21, 190, "#8E8676")
+        for y in range(60, 186, 30):                                 # chips
+            img.put(x0 + 8 + (y // 30) % 3, y, "#6E6658")
+
+    # Bay A: back rows of archive shelving (low contrast, recessed).
+    def shelving(x0, x1):
+        img.rect(x0, 58, x1, 197, "#4A443B")                         # gap behind
+        for sy in (58, 92, 126, 160):
+            img.rect(x0, sy + 30, x1, sy + 31, "#6E675B")            # shelf plank
+            img.rect(x0, sy + 32, x1, sy + 32, "#4E483F")
+            x = x0 + 3
+            while x < x1 - 8:
+                kind = rnd.randrange(5)
+                if kind < 2:                                         # archive box
+                    w = 14
+                    img.rect(x, sy + 14, x + w - 1, sy + 29, "#74684F")
+                    img.rect(x, sy + 14, x + w - 1, sy + 14, "#82755A")
+                    img.rect(x + w - 1, sy + 14, x + w - 1, sy + 29, "#5C5140")
+                    img.rect(x + 3, sy + 19, x + 9, sy + 22, "#8E866F")  # label
+                    img.put(x + 6, sy + 25, "#5C5140")                  # hand hole
+                    img.put(x + 7, sy + 25, "#5C5140")
+                elif kind < 4:                                       # run of binders
+                    n = 3 + rnd.randrange(3)
+                    w = n * 3
+                    for b in range(n):
+                        c = ("#4E5860", "#62503F", "#545C4C", "#666048")[rnd.randrange(4)]
+                        top = sy + 8 + rnd.randrange(3)
+                        img.rect(x + b * 3, top, x + b * 3 + 2, sy + 29, c)
+                        img.put(x + b * 3 + 1, top + 4, "#867E6C")
+                        img.rect(x + b * 3 + 2, top, x + b * 3 + 2, sy + 29, "#4E4A42")
+                else:                                                # loose papers
+                    w = 10
+                    for k in range(4):
+                        img.rect(x, sy + 26 - k * 2, x + 8, sy + 26 - k * 2, "#8A8270" if k % 2 else "#7A7262")
+                x += w + 1 + rnd.randrange(3)
+        for ux in range(x0, x1 + 1, 40):                             # uprights
+            img.rect(ux, 54, ux + 2, 197, "#4E4A42")
+            img.rect(ux + 2, 54, ux + 2, 197, "#6A645A")
+            for hy in range(60, 196, 6):
+                img.put(ux + 1, hy, "#3E3A34")
+        img.rect(x1 - 2, 54, x1, 197, "#4E4A42")
+
+    shelving(22, 170)
+
+    # Bay B: a doorway to the deeper archive under a caged lamp, a fuse box.
+    dx0, dx1, dy = 246, 283, 112
+    img.vgradient(dy, 197, ["#14120F", "#1C1A16", "#26231E"], dx0, dx1)  # dark corridor
+    for k in range(3):                                               # shelves far inside
+        sx = dx0 + 6 + k * 11
+        img.rect(sx, dy + 30 + k * 4, sx + 6, 197, "#2A2721")
+        for sy in range(dy + 36 + k * 4, 196, 12):
+            img.rect(sx, sy, sx + 6, sy, "#3A362E")
+    img.rect(dx0 - 4, dy - 6, dx1 + 4, dy - 1, "#5A6064")            # metal frame
+    img.rect(dx0 - 4, dy - 6, dx1 + 4, dy - 6, "#7A8084")
+    img.rect(dx0 - 4, dy - 6, dx0 - 1, 197, "#5A6064")
+    img.rect(dx0 - 4, dy - 6, dx0 - 4, 197, "#44484C")
+    img.rect(dx1 + 1, dy - 6, dx1 + 4, 197, "#6E7478")
+    img.rect(dx1 + 4, dy - 6, dx1 + 4, 197, "#8A9094")
+    for x in range(dx0, dx1 + 1):                                    # hazard header
+        for y in range(dy - 4, dy - 2):
+            img.put(x, y, "#C8A030" if (x + y) // 3 % 2 else "#2A2A28")
+    lx = (dx0 + dx1) // 2 - 2
+    ly = dy - 22
+    for y in range(ly - 6, 198):                                     # warm light cone
+        spread = 8 + (y - ly) * 0.5
+        for x in range(int(lx + 2 - spread), int(lx + 3 + spread)):
+            if dx0 - 4 <= x <= dx1 + 4 and y >= dy - 6:
+                continue                                             # not on the doorway
+            edge = abs(x - lx - 2) / spread
+            if edge < 0.7 or BAYER[y % 4][x % 4] < (1.0 - edge) * 40:
+                img.lighten(x, y, (22, 14, 2) if edge < 0.7 else (12, 8, 1))
+    img.rect(lx + 1, ly - 6, lx + 3, ly, "#3A3630")                  # bracket
+    img.rect(lx - 2, ly, lx + 6, ly + 9, "#2E2B26")
+    img.rect(lx - 1, ly + 1, lx + 5, ly + 8, "#FFC070")
+    img.rect(lx, ly + 2, lx + 4, ly + 7, "#FFE8B0")
+    for gx in (lx - 1, lx + 2, lx + 5):
+        img.rect(gx, ly + 1, gx, ly + 8, "#3A3630")
+    fx, fy = 210, 100                                                # fuse box
+    img.rect(fx, fy, fx + 21, fy + 29, "#5A6064")
+    img.rect(fx, fy, fx + 21, fy, "#7A8084")
+    img.rect(fx + 21, fy, fx + 21, fy + 29, "#44484C")
+    img.rect(fx, fy + 29, fx + 21, fy + 29, "#3A3E42")
+    img.rect(fx + 3, fy + 4, fx + 17, fy + 22, "#4E5458")
+    img.rect(fx + 7, fy + 9, fx + 13, fy + 15, "#C8A030")            # warning plate
+    img.put(fx + 10, fy + 11, "#2A2A28")
+    img.put(fx + 10, fy + 12, "#2A2A28")
+    img.put(fx + 10, fy + 14, "#2A2A28")
+    img.rect(fx + 18, fy + 12, fx + 19, fy + 16, "#8A9094")          # handle
+    img.rect(fx + 10, 45, fx + 11, fy - 1, "#5A5E60")                # conduit up to the duct
+    img.rect(fx + 11, 45, fx + 11, fy - 1, "#44484A")
+    # Stencilled floor marker: "-2" and an arrow pointing right.
+    STENCIL = [
+        "..........###.......#......",
+        ".........#...#......##.....",
+        ".............#..#######....",
+        "..#####.....#...########...",
+        "...........#....#######....",
+        "..........#.........##.....",
+        ".........#####......#......",
+    ]
+    for y, row in enumerate(STENCIL):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                img.put(322 + x, 150 + y, "#C8B890")
+    img.rect(318, 146, 352, 146, "#C8B89060")
+    img.rect(318, 160, 352, 160, "#C8B89060")
+
+    # Skirting: a darker plinth and a worn yellow line on top of it.
+    img.rect(0, 198, W - 1, 223, "#4A443B")
+    img.rect(0, 198, W - 1, 198, "#C8A030")
+    img.rect(0, 199, W - 1, 199, "#8A7028")
+    for x in range(0, W, 7):
+        img.put(x + (x // 7) % 3, 198, "#7A6630")                    # worn paint
     return img
 
 

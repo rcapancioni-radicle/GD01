@@ -652,8 +652,42 @@ PALETTES = {
     "quote": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", d="#2FA35A"),
     "invoice": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", r="#FF9A3C", w="#FFFFFF"),
     "package": dict(a="#E0C088", b="#C8A070", c="#E8DCC0", d="#A07A4A", e="#6E5030", g="#5CE08A"),
+    "archive_bin": dict(a="#E8C890", b="#D0A060", c="#C08A4A", d="#7A5428", w="#FFFFFF", k="#8A7A68",
+                        s="#4A6A9A", h="#5A3E1E", p="#F4F0E4", q="#C8C2B0", y="#E8B830"),
     "clause": dict(a="#A89870", b="#C8B890", c="#E8D8B0", d="#E8D8B0", e="#8A7A5A", r="#6E140C", R="#AF2318"),
 }
+
+# Breakable archive bin (map 'b'): cardboard bin overflowing with paper. Frame 1: hit,
+# the papers jump. Cream and blue strap, unlike the solid brown boxes (tile 'B').
+_BIN_BODY = [
+    ".aaaaaaaaaaaaaa.",
+    ".bccccccccccccd.",
+    ".bcccwwwwwwcccd.",
+    ".bcccwkkkkwcccd.",
+    ".bcccwwwwwwcccd.",
+    ".bssssssssssssd.",
+    ".bccccccccccccd.",
+    ".bcccccchhccccd.",
+    ".bccccccccccccd.",
+    ".dddddddddddddd.",
+    "................",
+]
+ARCHIVE_BIN = [
+    "\n".join([
+        "................",
+        "....pp....qp....",
+        "...ppqp..ppp.y..",
+        "..qpppqppqppyy..",
+        "..ppppppppppyy..",
+    ] + _BIN_BODY),
+    "\n".join([
+        "..p......qp..y..",
+        "...pq...pp..yy..",
+        "....pp.q........",
+        "..q....ppq..y...",
+        "...pppppp.pp....",
+    ] + _BIN_BODY),
+]
 
 SHEETS = [
     ("assets/sprites/deco/plant.png", "plant", [PLANT]),
@@ -663,6 +697,7 @@ SHEETS = [
     ("assets/sprites/deco/commit_terminal.png", "terminal", TERMINAL),
     ("assets/sprites/deco/cabinet.png", "cabinet", CABINET),
     ("assets/sprites/deco/elevator.png", "elevator", [ELEVATOR]),
+    ("assets/sprites/props/archive_bin.png", "archive_bin", ARCHIVE_BIN),
     ("assets/sprites/pickups/budget.png", "coin", COIN),
     ("assets/sprites/pickups/record.png", "record", RECORD),
     ("assets/sprites/pickups/patch.png", "patch", PATCH),

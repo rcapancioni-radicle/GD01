@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/level/props/archive_bin.gd" id="1_bin"]
+[ext_resource type="Script" path="res://src/core/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://src/core/components/hurtbox.gd" id="3_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(16, 32)
+
+[node name="ArchiveBin" type="Node2D"]
+script = ExtResource("1_bin")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 1
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_hurtbox")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -16)
+shape = SubResource("Shape_hurt")

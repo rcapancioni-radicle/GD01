@@ -17,7 +17,7 @@ const THEME_LOOK := {
 	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &"", "music": &"zone_a"},
 	&"lobby": {"ambient": Color(0.92, 0.94, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
 	&"office": {"ambient": Color(0.86, 0.9, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
-	&"archive": {"ambient": Color(0.74, 0.74, 0.8), "backdrop": &"WallArchive", "music": &"zone_a"},
+	&"archive": {"ambient": Color(0.9, 0.84, 0.76), "backdrop": &"WallArchive", "music": &"zone_a"},
 	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
 	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
 	&"sales": {"ambient": Color(1.0, 0.94, 0.86), "backdrop": &"WindowsOffice", "music": &"radicle"},

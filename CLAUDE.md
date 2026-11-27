@@ -126,7 +126,8 @@ docs/          GDD e note di design
   `m` Micromanager, `c` Manager in Call, `x` Custode dell'Excel, `$` budget, `*` record, `+` patch.
 - Direttive in testa alla mappa: `@name <chiave>`, `@deadline <s>`, `@theme <lobby|office|archive|radicle> <colonna>`
   (tile, luce ambiente e sfondo per tema), `@spawner <col> <riga> <carattere> <intervallo> <max>`.
-- Caratteri del livello 1 in più: `B` scatoloni (solido), `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
+- Caratteri del livello 1 in più: `B` scatoloni (solido), `b` cassetta d'archivio (si rompe con un colpo e lascia budget),
+  `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
   `K` terminale COMMIT, `1`-`5` icone della Silicon Valley, `o` neon, `w` monitor, `p` pianta, `f` schedario,
   `S` insegna dello Store, `E` ascensore (fine livello). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
@@ -143,6 +144,8 @@ docs/          GDD e note di design
 - Mai creare/aggiungere corpi fisici dentro un callback fisico (`body_entered`, ecc.): usare `call_deferred`
   (vedi `Pickup.spawn`, `LockedCabinet`, `LevelExit`).
 - Una scala che arriva a una piattaforma deve includere la cella della piattaforma (`L`/`l`).
+- Varianti di tile: `LevelMap.VARIANTS` sceglie per cella (hash stabile) tra tile con la stessa collisione, per
+  spezzare le ripetizioni; una variante nuova va anche nel tileset con la collisione della sua base (lo verifica il test).
 
 ## Flusso di gioco e UI
 - **Modalità COMMESSA:** `GameManager.commessa` (`CommessaRun`: seme, settore, socio, triangolo, fase, moduli; null

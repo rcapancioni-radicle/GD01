@@ -88,9 +88,39 @@ func test_themes_pick_tiles_by_column() -> void:
 	assert_eq(themed.theme_at(0), &"lobby")
 	assert_eq(themed.theme_at(3), &"archive")
 	assert_eq(themed.tile_for(Vector2i(0, 0)), LevelMap.TILE_FLOOR_LOBBY)
-	assert_eq(themed.tile_for(Vector2i(4, 2)), LevelMap.TILE_FLOOR_ARCHIVE)
+	assert_eq(themed.base_tile_for(Vector2i(4, 2)), LevelMap.TILE_FLOOR_ARCHIVE)
 	assert_eq(themed.tile_for(Vector2i(2, 1)), LevelMap.TILE_PLATFORM_A, "lobby desk")
-	assert_eq(themed.tile_for(Vector2i(4, 1)), LevelMap.TILE_SHELF, "archive shelf")
+	assert_eq(themed.base_tile_for(Vector2i(4, 1)), LevelMap.TILE_SHELF, "archive shelf")
+	assert_has(LevelMap.VARIANTS[LevelMap.TILE_SHELF], themed.tile_for(Vector2i(4, 1)))
+
+
+func test_variants_are_stable_and_used() -> void:
+	var seen := {}
+	var previous := LevelMap.NO_TILE
+	for x in 64:
+		var cell := Vector2i(x, 7)
+		var pick := LevelMap.variant_at(LevelMap.TILE_SHELF, cell)
+		assert_eq(pick, LevelMap.variant_at(LevelMap.TILE_SHELF, cell), "same cell, same tile")
+		if pick != LevelMap.TILE_SHELF:
+			assert_ne(pick, previous, "no twin rare variants side by side (x=%d)" % x)
+		seen[pick] = true
+		previous = pick
+	assert_eq(seen.size(), 3, "every shelf variant shows up on a long run")
+
+
+func test_variant_tiles_share_the_collision_of_their_base() -> void:
+	var tileset: TileSet = load("res://assets/tiles/office_tileset.tres")
+	var source: TileSetAtlasSource = tileset.get_source(0)
+	for base: Vector2i in LevelMap.VARIANTS:
+		var base_data := source.get_tile_data(base, 0)
+		for variant: Vector2i in LevelMap.VARIANTS[base]:
+			var data := source.get_tile_data(variant, 0)
+			assert_not_null(data, "variant %s is in the tileset" % variant)
+			for layer in 2:
+				assert_eq(data.get_collision_polygons_count(layer), base_data.get_collision_polygons_count(layer))
+				if base_data.get_collision_polygons_count(layer) > 0:
+					assert_eq(data.get_collision_polygon_points(layer, 0), base_data.get_collision_polygon_points(layer, 0))
+					assert_eq(data.is_collision_polygon_one_way(layer, 0), base_data.is_collision_polygon_one_way(layer, 0))
 
 
 func test_no_theme_means_classic_tiles() -> void:

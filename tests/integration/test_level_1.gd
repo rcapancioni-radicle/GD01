@@ -134,3 +134,20 @@ func test_reaching_the_elevator_completes_the_level() -> void:
 	assert_true(level.hud.is_tally_visible())
 	assert_gte(GameManager.score, 1000 + 99 * Level.TIME_BONUS, "time bonus added")
 	assert_eq(level.entities.process_mode, Node.PROCESS_MODE_DISABLED, "managers frozen during the tally")
+
+
+func test_archive_bins_break_with_a_swing_and_drop_budget() -> void:
+	var bins := _entities_of(ArchiveBin)
+	assert_eq(bins.size(), 5, "the archive's breakable bins")
+	var bin: ArchiveBin = bins.filter(func(b: ArchiveBin) -> bool: return b.contents.size() > 0)[0]
+	var player := level.player
+	player.use_device_input = false
+	await _move_player_to(bin.global_position + Vector2(-18, 0))
+	player.set_facing(1)
+	player.input.attack_pressed = true
+	await wait_physics_frames(20)
+	assert_false(is_instance_valid(bin), "one swing breaks it")
+	assert_eq(GameManager.combo_hits, 1, "breaking a bin keeps the combo going")
+	var dropped := get_tree().get_nodes_in_group(&"pickups").filter(
+		func(p: Pickup) -> bool: return p.lifetime > 0.0)
+	assert_gte(dropped.size() + GameManager.budget / 10, 2, "at least the two budget coins")
