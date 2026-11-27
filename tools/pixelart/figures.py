@@ -148,6 +148,55 @@ HERO_POSES = {
                               prop="forward"), arms_absolute=True, smear=((19.5, 30.0), 11.5, -62, 32)),
 }
 
+# Managers on the heroic body, each with its own silhouette.
+_HURT = dict(dy=1, head_dx=-2, back_arm=((7.5, 20.5), (5.0, 16.0)), front_arm=((23.5, 19.5), (26.0, 15.0)),
+             back_leg=((11.0, 36.5), (8.0, 44.0), "flat"), front_leg=((19.5, 36.0), (21.0, 43.0), "toe"),
+             prop="none", tint=DANGER)
+_MM_BACK = ((9.0, 22.5), (7.5, 27.5))           # clipboard held low behind
+_XK_SHIELD = dict(back_arm=((19.5, 23.0), (22.5, 23.5)), front_arm=((22.5, 22.5), (24.5, 22.0)), prop="front")
+HERO_POSES.update({
+    # Micromanager: leaning in, finger pointed, clipboard in the other hand.
+    "mm_walk0": dict(pose(dy=1, head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
+                          back_leg=((12.0, 36.0), (9.5, 43.5), "toe"), front_leg=((20.5, 35.5), (22.5, 44.0), "flat")),
+                     point=True, prop_hand="back"),
+    "mm_walk1": dict(pose(head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
+                          back_leg=((16.0, 35.0), (13.5, 40.5), "toe"), front_leg=((18.5, 36.0), (18.0, 44.0), "flat")),
+                     point=True, prop_hand="back"),
+    "mm_walk2": dict(pose(dy=1, head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
+                          back_leg=((17.5, 35.5), (20.5, 44.0), "flat"), front_leg=((14.0, 36.0), (11.0, 43.5), "toe")),
+                     point=True, prop_hand="back"),
+    "mm_walk3": dict(pose(head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
+                          back_leg=((14.0, 36.0), (14.0, 44.0), "flat"), front_leg=((20.0, 35.0), (17.5, 40.5), "toe")),
+                     point=True, prop_hand="back"),
+    # "Hai un minuto?": the finger goes up.
+    "mm_windup": dict(pose(head_dx=1, back_arm=_MM_BACK, front_arm=((24.5, 18.0), (25.5, 11.5)),
+                           back_leg=((12.0, 36.0), (10.5, 44.0), "flat"), front_leg=((20.5, 36.0), (22.0, 44.0), "flat")),
+                      point=True, prop_hand="back"),
+    # The grab: a lunge with the hand open, at shoulder height.
+    "mm_swing": dict(pose(dy=1, head_dx=2, back_arm=_MM_BACK, front_arm=((26.5, 18.5), (30.0, 19.0)),
+                          back_leg=((9.5, 36.5), (6.5, 44.0), "flat"), front_leg=((23.0, 35.0), (25.5, 44.0), "flat")),
+                     prop_hand="back"),
+    "mm_hurt": dict(pose(**_HURT)),
+    # Excel keeper: hides behind a giant spreadsheet, raises it, hurls the sheets.
+    "xk_walk0": dict(pose(dy=1, back_leg=((12.5, 36.0), (10.5, 44.0), "flat"), front_leg=((19.5, 35.5), (21.0, 43.5), "toe"),
+                          **_XK_SHIELD)),
+    "xk_walk1": dict(pose(back_leg=((14.5, 35.5), (13.0, 41.0), "toe"), front_leg=((18.0, 36.0), (18.0, 44.0), "flat"),
+                          **_XK_SHIELD)),
+    "xk_walk2": dict(pose(dy=1, back_leg=((16.5, 35.5), (18.5, 44.0), "flat"), front_leg=((14.5, 36.0), (12.5, 43.5), "toe"),
+                          **_XK_SHIELD)),
+    "xk_walk3": dict(pose(back_leg=((14.0, 36.0), (14.0, 44.0), "flat"), front_leg=((19.0, 35.5), (17.0, 41.0), "toe"),
+                          **_XK_SHIELD)),
+    "xk_windup": dict(pose(head_dx=-1, back_arm=((14.0, 12.5), (17.0, 6.0)), front_arm=((22.0, 12.5), (20.5, 5.0)),
+                           back_leg=((11.5, 36.0), (9.5, 44.0), "flat"), front_leg=((20.0, 36.0), (21.5, 44.0), "flat"),
+                           prop="front")),
+    "xk_swing": dict(pose(dy=1, head_dx=2, back_arm=((8.5, 21.0), (6.5, 25.0)), front_arm=((25.5, 20.5), (29.0, 23.0)),
+                          back_leg=((9.5, 36.5), (6.5, 44.0), "flat"), front_leg=((23.0, 35.0), (25.5, 44.0), "flat"),
+                          prop="none")),
+    "xk_hurt": dict(pose(**_HURT)),
+})
+MICRO_POSES = ["mm_walk0", "mm_walk1", "mm_walk2", "mm_walk3", "mm_windup", "mm_swing", "mm_hurt"]
+KEEPER_POSES = ["xk_walk0", "xk_walk1", "xk_walk2", "xk_walk3", "xk_windup", "xk_swing", "xk_hurt"]
+
 HERO_PLAYER_POSES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "windup", "swing", "follow", "recover",
                      "jump", "hurt", "crouch", "crouch_swing", "climb0", "climb1"]
 
@@ -159,13 +208,15 @@ BODIES = {
                     torso=parts.TORSO, torso_xy=(parts.TORSO_X, parts.TORSO_Y),
                     torso_back=parts.TORSO_BACK, head_back=parts.HEAD_BACK,
                     arm_r=(2.1, 1.9), leg_r=(2.7, 2.3), hand_r=1.6, back_shoulder_y=18.0, back_hip_y=31.0, back_shoulders_x=(10.5, 21.0),
-                    skirt=parts.SKIRT, skirt_xy=(parts.TORSO_X - 1, 29), hair_extra=parts.HAIR_EXTRA),
+                    skirt=parts.SKIRT, skirt_xy=(parts.TORSO_X - 1, 29), hair_extra=parts.HAIR_EXTRA,
+                    glasses=parts.GLASSES),
     "heroic": dict(poses=HERO_POSES, shoulders=(HERO_SHOULDER_B, HERO_SHOULDER_F), hips=(HERO_HIP_B, HERO_HIP_F),
                    face=parts.HERO_FACE, face_xy=(parts.HERO_FACE_X, parts.HERO_FACE_Y), hair=parts.HERO_HAIR,
                    torso=parts.HERO_TORSO, torso_xy=(parts.HERO_TORSO_X, parts.HERO_TORSO_Y),
                    torso_back=parts.HERO_TORSO_BACK, head_back=parts.HERO_HEAD_BACK,
                    arm_r=(2.4, 2.1), leg_r=(3.0, 2.5), hand_r=1.9, back_shoulder_y=16.5, back_hip_y=27.5, back_shoulders_x=(9.5, 22.0),
-                   skirt=parts.HERO_SKIRT, skirt_xy=(parts.HERO_TORSO_X, 26), hair_extra=parts.HERO_HAIR_EXTRA),
+                   skirt=parts.HERO_SKIRT, skirt_xy=(parts.HERO_TORSO_X, 26), hair_extra=parts.HERO_HAIR_EXTRA,
+                   glasses=parts.HERO_GLASSES),
 }
 
 
@@ -207,6 +258,14 @@ def draw_leg(cv, spec, hip, knee, ankle, shoe, shift):
         cv.stamp(parts.SHOE["toe"], ax - 2, ay, shift=shift)
 
 
+def draw_finger(cv, elbow, hand):
+    """Index finger pointing on from the hand, along the forearm (2 px)."""
+    dx, dy = hand[0] - elbow[0], hand[1] - elbow[1]
+    d = max((dx * dx + dy * dy) ** 0.5, 1e-6)
+    for k in (2.0, 3.0):
+        cv.put(int(round(hand[0] + dx / d * k)), int(round(hand[1] + dy / d * k)), ("skin", 2))
+
+
 def draw_prop(cv, spec, fr, hand):
     name = spec.get("prop")
     if not name or fr["prop"] == "none":
@@ -219,6 +278,8 @@ def draw_prop(cv, spec, fr, hand):
         cv.stamp(rows, hx - ax, hy + 1 - ay)
     elif where in ("up", "up_front"):
         cv.stamp(rows[::-1], hx - ax, hy - len(rows))
+    elif where == "front":
+        cv.stamp(rows, hx - ax, hy - ay)
     elif where == "forward":
         # Rotated a quarter turn: the case swings flat in front of the hand.
         rot = ["".join(r[i] if i < len(r) else "." for r in reversed(rows)) for i in range(len(rows[0]))]
@@ -242,7 +303,7 @@ def draw_head(cv, spec, x, y, wear_glasses):
         art, bdx, bdy = parts.BEARD[spec["beard"]]
         cv.stamp(art, x + bdx, y + bdy)
     if wear_glasses:
-        art, gdx, gdy = parts.GLASSES[spec["glasses"]]
+        art, gdx, gdy = body["glasses"][spec["glasses"]]
         cv.stamp(art, x + gdx, y + gdy)
 
 
@@ -278,6 +339,8 @@ def compose(spec, pose_name):
         draw_smear(cv, fr["smear"])
     # Back arm and back leg are one shade darker.
     draw_arm(cv, spec, sb, be, bh, 1)
+    if fr.get("prop_hand") == "back":
+        draw_prop(cv, spec, fr, bh)
     bk, ba, bs = fr["back_leg"]
     fk, fa, fs = fr["front_leg"]
     draw_leg(cv, spec, hb, bk, ba, bs, 1)
@@ -295,7 +358,10 @@ def compose(spec, pose_name):
     fx, fy = body["face_xy"]
     draw_head(cv, spec, fx + fr["head_dx"], fy + dy, glasses)
     draw_arm(cv, spec, sf, fe, fh, 0)
-    draw_prop(cv, spec, fr, fh)
+    if fr.get("point"):
+        draw_finger(cv, fe, fh)
+    if fr.get("prop_hand") != "back":
+        draw_prop(cv, spec, fr, fh)
     return cv, fr["tint"]
 
 
@@ -430,25 +496,29 @@ CAST = {
                         accent=["#7E170F", "#C8301E"])),
     # Managers.
     "micromanager": person(
-        "assets/sprites/enemies/micromanager.png", ENEMY_POSES, torso="suit", hair="short",
+        "assets/sprites/enemies/micromanager.png", MICRO_POSES, body="heroic", torso="suit", hair="short",
+        prop="clipboard",
         palette=palette(skin=SKIN, hair=ramp("#1C1410", "#3B2F2A", "#56463E", "#6E5A50"), coat=SUIT_GREY,
                         shirt=WHITE_SHIRT, tie=ramp("#8A6A1E", "#D2A840"), pants=DARK_PANTS)),
     "excel_keeper": person(
-        "assets/sprites/enemies/excel_keeper.png", ENEMY_POSES, torso="suit", hair="short", glasses="square",
-        prop="sheet",
+        "assets/sprites/enemies/excel_keeper.png", KEEPER_POSES, body="heroic", torso="suit", hair="short",
+        glasses="square", prop="sheet_big",
         palette=palette(skin=SKIN, hair=ramp("#3A2E24", "#6B5A4A", "#8A7862", "#A8967E"), coat=SUIT_GREEN,
                         shirt=WHITE_SHIRT, tie=ramp("#12502C", "#1E7A45"), pants=DARK_PANTS)),
     "micromanager_f": person(
-        "assets/sprites/enemies/micromanager_f.png", ENEMY_POSES, torso="blazer_f", hair="bob", skirt="short",
+        "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", torso="blazer_f", hair="bob",
+        skirt="short", prop="clipboard",
         palette=palette(skin=SKIN, hair=ramp("#0C0A0A", "#1E1A18", "#342E2A", "#4A4240"), lips=["#B8404A"],
                         coat=SUIT_GREY, shirt=WHITE_SHIRT, skirt=ramp("#22252A", "#383C42", "#50555C"),
                         pants=TIGHTS)),
     "excel_keeper_f": person(
-        "assets/sprites/enemies/excel_keeper_f.png", ENEMY_POSES, torso="blazer_f", hair="long", prop="sheet",
+        "assets/sprites/enemies/excel_keeper_f.png", KEEPER_POSES, body="heroic", torso="blazer_f", hair="long",
+        prop="sheet_big",
         palette=palette(skin=SKIN, hair=ramp("#7A5A2A", "#B08A48", "#D2AE66", "#EED08A"), lips=["#B8404A"],
                         coat=SUIT_GREEN, shirt=WHITE_SHIRT, pants=DARK_PANTS)),
     "micromanager_senior": person(
-        "assets/sprites/enemies/micromanager_senior.png", ENEMY_POSES, torso="suit", hair="tied",
+        "assets/sprites/enemies/micromanager_senior.png", MICRO_POSES, body="heroic", torso="suit", hair="tied",
+        prop="clipboard",
         hair_extra="bun", skirt="short", glasses="square",
         palette=palette(skin=SKIN, hair=ramp("#6E6E72", "#A2A2A8", "#C4C4CA", "#E2E2E6"), lips=["#A8384A"],
                         coat=ramp("#16171B", "#26282E", "#383B44", "#50545E"), shirt=WHITE_SHIRT,

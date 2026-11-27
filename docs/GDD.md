@@ -479,8 +479,13 @@ Confronto con Black Tiger: tecnica corretta (contorno, luce da destra, 3-4 toni)
   più ampia, per ombre più nette.
 - **La cliente** usa lo stesso schema (blazer sciancrato, gonna sopra il ginocchio, coda, **spilla rosso Radicle**
   sul bavero al posto della cravatta): i due protagonisti restano alla pari.
-- Da fare: i manager con sagome proprie (Micromanager chino col dito puntato,
-  Custode con il foglio gigante), poi i boss (più fotogrammi per mossa).
+- **Manager con sagome proprie** (stesso schema eroico, stessi 7 fotogrammi):
+  - **Micromanager** (e varianti): chino in avanti, **dito puntato**, cartellina nell'altra mano; il preavviso
+    "HAI UN MINUTO?" è il dito alzato, la presa un affondo a mano aperta (dentro la sua hitbox);
+  - **Custode dell'Excel** (e variante): avanza **riparandosi dietro un foglio Excel gigante**, lo alza sopra la
+    testa prima del lancio, poi lo scaglia in affondo.
+- Restano allo schema `classic`: Manager in Call (è una finestra video), icone della Silicon Valley, sagoma di prova.
+- Da fare: i boss (più fotogrammi per mossa, ogni attacco con la sua posa).
 
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).

@@ -659,7 +659,7 @@ hh.........
 # Ponytail and bun over the heroic head: same art, offsets for the smaller face.
 HERO_HAIR_EXTRA = {
     "ponytail": (HAIR_EXTRA["ponytail"][0], -4, 0),
-    "bun": (HAIR_EXTRA["bun"][0], 0, -4),
+    "bun": (HAIR_EXTRA["bun"][0], 1, -3),
 }
 
 HERO_TORSO_BACK = """
@@ -690,3 +690,70 @@ hHHHHHHHHHh
 .sSHHHHHSs.
 ..sSSSSSs..
 """
+
+HERO_HAIR["bob"] = ("""
+...hhhhhh..
+.hhHHHHHHh.
+hHHHiiIIHHh
+hHHHHiiHHHh
+hHHHHHHHhhh
+hHHHHh..h..
+hHHHh......
+hHHHh......
+hHHHh......
+hHHh.......
+.hh........
+""", 0, -2)
+
+HERO_HAIR["long"] = ("""
+...hhhhhh..
+.hhHHHHHHh.
+hHHHiiIIHHh
+hHHHHiiHHHh
+hHHHHHhhh..
+hHHHHh.....
+hHHHHh.....
+hHHHHh.....
+hHHHHh.....
+hHHHHh.....
+hHHHHh.....
+hHHHh......
+hHHHh......
+.hhh.......
+""", -1, -2)
+
+# Thin rectangular frames over the heroic face (top bar on the brow, rims at the eyes).
+HERO_GLASSES = {
+    "square": ("""
+......gGegG
+""", 0, 4),
+}
+
+# Clipboard (the Micromanager), held by its clip. Anchor (3, 0).
+PROPS["clipboard"] = ("""
+..cCCc.
+kkkkkkk
+kwwwwwk
+kwWWWwk
+kwwwwwk
+kwWWwwk
+kwwwwwk
+kwWWWwk
+kwwwwwk
+kkkkkkk
+""", 3, 0)
+
+# Giant spreadsheet printout (the Excel keeper's shield), held at its center.
+PROPS["sheet_big"] = ("""
+ddddddddd
+dDDDDDDDd
+dDfDfDfDd
+dDDDDDDDd
+dDfDfDfDd
+dDDDDDDDd
+dDfDfDfDd
+dDDDDDDDd
+dDfDfDfDd
+dDDDDDDDd
+ddddddddd
+""", 4, 5)
