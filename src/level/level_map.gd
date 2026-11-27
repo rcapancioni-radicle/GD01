@@ -133,6 +133,20 @@ func directive_value(key: String, fallback: String = "") -> String:
 	return found[0][1] if not found.is_empty() and found[0].size() > 1 else fallback
 
 
+## Column ranges of each theme, left to right: [{ "name", "from", "to" }] with `to`
+## exclusive. Columns before the first @theme belong to DEFAULT_THEME.
+func theme_spans() -> Array[Dictionary]:
+	var spans: Array[Dictionary] = []
+	var starts: Array[Dictionary] = themes.duplicate()
+	if starts.is_empty() or starts[0]["from"] > 0:
+		starts.push_front({"name": DEFAULT_THEME, "from": 0})
+	for i in starts.size():
+		var to: int = starts[i + 1]["from"] if i + 1 < starts.size() else width
+		if to > starts[i]["from"]:
+			spans.append({"name": starts[i]["name"], "from": starts[i]["from"], "to": to})
+	return spans
+
+
 func theme_at(column: int) -> StringName:
 	var current := DEFAULT_THEME
 	for t in themes:

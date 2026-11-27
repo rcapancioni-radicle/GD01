@@ -151,3 +151,20 @@ func test_archive_bins_break_with_a_swing_and_drop_budget() -> void:
 	var dropped := get_tree().get_nodes_in_group(&"pickups").filter(
 		func(p: Pickup) -> bool: return p.lifetime > 0.0)
 	assert_gte(dropped.size() + GameManager.budget / 10, 2, "at least the two budget coins")
+
+
+func test_backdrops_cover_their_theme_columns() -> void:
+	for theme: StringName in Level.THEME_LOOK:
+		var file: StringName = Level.THEME_LOOK[theme]["backdrop"]
+		if file != &"":
+			assert_true(ResourceLoader.exists(Level.BACKDROP_DIR + String(file) + ".png"), "%s backdrop" % theme)
+	var strips: Array = level.backdrops.get_children().filter(
+		func(n: Node) -> bool: return not String(n.name).begins_with("border_"))
+	var spans := level.map.theme_spans()
+	assert_eq(strips.size(), spans.size(), "one strip per theme span")
+	assert_eq(level.backdrops.get_children().size() - strips.size(), spans.size() - 1, "a pillar on each border")
+	for i in spans.size():
+		var strip: Sprite2D = strips[i]
+		assert_eq(strip.position.x, float(spans[i]["from"] * LevelMap.TILE_SIZE))
+		assert_eq(strip.region_rect.size.x, float((spans[i]["to"] - spans[i]["from"]) * LevelMap.TILE_SIZE))
+		assert_eq(strip.region_rect.position.x, strip.position.x, "texture aligned to the world: seamless")

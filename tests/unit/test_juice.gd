@@ -2,8 +2,13 @@ extends GutTest
 ## Hit stop and camera shake.
 
 
+func before_each() -> void:
+	Juice.enabled = true
+	Juice.reset()  # a hit stop left over by an earlier test would outlast the waits below
+
+
 func after_each() -> void:
-	Engine.time_scale = 1.0
+	Juice.reset()
 	Juice.enabled = true
 
 

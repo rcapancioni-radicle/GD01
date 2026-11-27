@@ -7,21 +7,24 @@ extends Node2D
 
 const ROOTS_GLOW := preload("res://src/level/entities/roots_glow.tscn")
 const THEME_FADE := 0.6
+const BACKDROP_DIR := "res://assets/backgrounds/"
+const BORDER_PILLAR := preload("res://assets/backgrounds/border_pillar.png")
 const TALLY_SECONDS := 7.0
 const GAME_OVER_SECONDS := 3.0
 const STORE_EXTENSION := 60.0
 const DEADLINE_TICK_FROM := 10
-## Look of each theme: ambient light of the room, backdrop layer, music. The light tints
+## Look of each theme: ambient light of the room, backdrop (a PNG in BACKDROP_DIR, laid
+## over the theme's own columns), music. The light tints
 ## the environment only (tiles, backdrops, props): the characters keep their own colours.
 const THEME_LOOK := {
 	&"classic": {"ambient": Color(1, 1, 1), "backdrop": &"", "music": &"zone_a"},
-	&"lobby": {"ambient": Color(0.92, 0.94, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
-	&"office": {"ambient": Color(0.86, 0.9, 1.0), "backdrop": &"WindowsOffice", "music": &"zone_a"},
-	&"archive": {"ambient": Color(0.9, 0.84, 0.76), "backdrop": &"WallArchive", "music": &"zone_a"},
-	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
-	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"WallRadicle", "music": &"radicle"},
-	&"sales": {"ambient": Color(1.0, 0.94, 0.86), "backdrop": &"WindowsOffice", "music": &"radicle"},
-	&"warehouse": {"ambient": Color(0.9, 0.9, 0.86), "backdrop": &"WallWarehouse", "music": &"zone_a"},
+	&"lobby": {"ambient": Color(0.88, 0.86, 0.84), "backdrop": &"wall_lobby", "music": &"zone_a"},
+	&"office": {"ambient": Color(0.86, 0.9, 1.0), "backdrop": &"windows_office", "music": &"zone_a"},
+	&"archive": {"ambient": Color(0.9, 0.84, 0.76), "backdrop": &"wall_archive", "music": &"zone_a"},
+	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"wall_radicle", "music": &"radicle"},
+	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"wall_radicle", "music": &"radicle"},
+	&"sales": {"ambient": Color(0.88, 0.8, 0.7), "backdrop": &"windows_office", "music": &"radicle"},
+	&"warehouse": {"ambient": Color(0.9, 0.9, 0.86), "backdrop": &"wall_warehouse", "music": &"zone_a"},
 }
 ## What the elevator does: level 1 shows the tally then the boss choice, the
 ## hub goes straight to the choice, a partner's floor returns (hub or finale).
@@ -88,6 +91,7 @@ func _ready() -> void:
 		push_error("Level %s: map '%s' is missing or empty (check export include_filter)" % [level_id, map_path])
 		return
 	_build_tiles()
+	_build_backdrops()
 	_build_ladders()
 	_spawn_entities()
 	_build_spawners()
@@ -127,6 +131,41 @@ func _physics_process(delta: float) -> void:
 
 
 # --- Building ---
+
+## Lays each theme's backdrop over the theme's own columns, like the tiles: the look
+## changes exactly where the map says (a hard cut, as in the coin-ops), not across
+## the whole screen when the client walks past the border. The texture repeats in
+## world coordinates, so a backdrop split in two spans stays seamless.
+func _build_backdrops() -> void:
+	if not backdrops:
+		return
+	for child in backdrops.get_children():
+		child.queue_free()
+	for span in map.theme_spans():
+		var look: Dictionary = THEME_LOOK.get(span["name"], THEME_LOOK[&"classic"])
+		if look["backdrop"] == &"":
+			continue
+		var texture: Texture2D = load(BACKDROP_DIR + String(look["backdrop"]) + ".png")
+		var x0: float = span["from"] * LevelMap.TILE_SIZE
+		var x1: float = span["to"] * LevelMap.TILE_SIZE
+		var strip := Sprite2D.new()
+		strip.name = "%s_%d" % [look["backdrop"], span["from"]]
+		strip.texture = texture
+		strip.centered = false
+		strip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		strip.region_enabled = true
+		strip.region_rect = Rect2(x0, 0.0, x1 - x0, texture.get_height())
+		strip.position = Vector2(x0, 0.0)
+		backdrops.add_child(strip)
+	# A pillar on every border between two rooms, so the cut reads as architecture.
+	for span in map.theme_spans().slice(1):
+		var pillar := Sprite2D.new()
+		pillar.name = "border_%d" % span["from"]
+		pillar.texture = BORDER_PILLAR
+		pillar.centered = false
+		pillar.position = Vector2(span["from"] * LevelMap.TILE_SIZE - BORDER_PILLAR.get_width() * 0.5, 0.0)
+		backdrops.add_child(pillar)
+
 
 func _build_tiles() -> void:
 	tiles.clear()
@@ -290,12 +329,6 @@ func _apply_theme(new_theme: StringName, instant: bool) -> void:
 	var duration := 0.0 if instant else THEME_FADE
 	_theme_tween = create_tween().set_parallel(true)
 	_theme_tween.tween_method(_set_room_tint, room_tint, look["ambient"], maxf(duration, 0.01))
-	if backdrops:
-		for layer in backdrops.get_children():
-			var shown: bool = layer.name == look["backdrop"]
-			if shown:
-				layer.visible = true
-			_theme_tween.tween_property(layer, "modulate:a", 1.0 if shown else 0.0, maxf(duration, 0.01))
 
 
 ## Tints the room: tiles, ladders, sky, backdrops and the props, not the characters

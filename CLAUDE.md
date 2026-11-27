@@ -132,7 +132,8 @@ docs/          GDD e note di design
   `S` insegna dello Store, `E` ascensore (fine livello). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
-  (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; strato in %Backdrops), deadline (scaduta = vita persa, riparte a ogni respawn),
+  (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; fondali **spaziali** in %Backdrops: `Level._build_backdrops` stende il PNG del tema
+  (`THEME_LOOK.backdrop`, in `assets/backgrounds/`) solo sulle sue colonne e mette un pilastro su ogni confine), deadline (scaduta = vita persa, riparte a ogni respawn),
   COMMIT/ROLLBACK, spawner, tally a fine livello (`end_of_level_side_effects = false` nei test).
 - Le entità che possono esporre `configure_from_map(map, cell)` e `guaranteed_records()` (conteggio dei dati %).
 - I personaggi hanno `light_mask = 0`: le luci additive dei props (monitor, Store, terminali) non sbiancano la pelle.

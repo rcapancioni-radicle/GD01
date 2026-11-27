@@ -459,8 +459,12 @@ vuota, personaggi della stessa luminosità del fondale). Regole ricavate dalla s
   rare uguali affiancate.
 - **Oggetti da rompere:** come i vasi dei coin-op, le **cassette d'archivio** (`b`) si rompono con un colpo (anche il
   biglietto) e lasciano 2 budget, a volte una patch. Color crema con contorno: non si confondono con gli scatoloni solidi.
-- Da fare negli altri ambienti: stesse regole su lobby e open space (oggi hanno lo stesso fondale), un elemento di
-  confine (porta o pilastro) dove cambia il tema, al posto della dissolvenza a metà schermo.
+- **Fondali spaziali e confini:** ogni fondale copre solo le colonne del suo tema (come le tile) e su ogni confine c'è
+  un pilastro: il cambio di ambiente è un taglio netto d'architettura, non una dissolvenza a schermo intero.
+- **Applicata a:** archivio (cemento caldo, scaffali, porta con lampada), **lobby** (finestre alte, cornice in bronzo,
+  marmo caldo, applique, opera d'arte, orologi), **open space** (vetrate in alto, parete chiara con lavagna, bacheca,
+  orologio e distributore illuminato come accento; lo stesso fondale, con luce calda, fa la sala di Roberto).
+- Da fare: atrio e Data Center di Radicle (oggi con un solo fondale), magazzino di COMMESSA.
 
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).

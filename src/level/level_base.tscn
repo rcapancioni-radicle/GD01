@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/level/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://assets/tiles/office_tileset.tres" id="2_tileset"]
@@ -6,10 +6,6 @@
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="4_hud"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/skyline_far.png" id="5_sky"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/city_mid.png" id="6_mid"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/windows_office.png" id="7_windows"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_archive.png" id="8_archive"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_radicle.png" id="9_radicle"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_warehouse.png" id="10_warehouse"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_level")
@@ -41,42 +37,6 @@ centered = false
 [node name="Backdrops" type="Node2D" parent="."]
 z_index = -10
 unique_name_in_owner = true
-
-[node name="WindowsOffice" type="Parallax2D" parent="Backdrops"]
-scroll_scale = Vector2(0.9, 1)
-repeat_size = Vector2(384, 0)
-repeat_times = 3
-
-[node name="Image" type="Sprite2D" parent="Backdrops/WindowsOffice"]
-texture = ExtResource("7_windows")
-centered = false
-
-[node name="WallArchive" type="Parallax2D" parent="Backdrops"]
-scroll_scale = Vector2(0.9, 1)
-repeat_size = Vector2(384, 0)
-repeat_times = 3
-modulate = Color(1, 1, 1, 0)
-[node name="Image" type="Sprite2D" parent="Backdrops/WallArchive"]
-texture = ExtResource("8_archive")
-centered = false
-
-[node name="WallRadicle" type="Parallax2D" parent="Backdrops"]
-scroll_scale = Vector2(0.9, 1)
-repeat_size = Vector2(384, 0)
-repeat_times = 3
-modulate = Color(1, 1, 1, 0)
-[node name="Image" type="Sprite2D" parent="Backdrops/WallRadicle"]
-texture = ExtResource("9_radicle")
-centered = false
-
-[node name="WallWarehouse" type="Parallax2D" parent="Backdrops"]
-scroll_scale = Vector2(0.9, 1)
-repeat_size = Vector2(384, 0)
-repeat_times = 3
-modulate = Color(1, 1, 1, 0)
-[node name="Image" type="Sprite2D" parent="Backdrops/WallWarehouse"]
-texture = ExtResource("10_warehouse")
-centered = false
 
 [node name="Tiles" type="TileMapLayer" parent="."]
 unique_name_in_owner = true

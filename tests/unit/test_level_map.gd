@@ -123,6 +123,15 @@ func test_variant_tiles_share_the_collision_of_their_base() -> void:
 					assert_eq(data.is_collision_polygon_one_way(layer, 0), base_data.is_collision_polygon_one_way(layer, 0))
 
 
+func test_theme_spans_cover_the_map() -> void:
+	var themed := LevelMap.parse(THEMED)
+	assert_eq(themed.theme_spans(), [
+		{"name": &"lobby", "from": 0, "to": 3},
+		{"name": &"archive", "from": 3, "to": 6},
+	])
+	assert_eq(map.theme_spans(), [{"name": LevelMap.DEFAULT_THEME, "from": 0, "to": map.width}])
+
+
 func test_no_theme_means_classic_tiles() -> void:
 	assert_eq(map.theme_at(0), LevelMap.DEFAULT_THEME)
 

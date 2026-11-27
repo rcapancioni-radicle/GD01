@@ -26,6 +26,12 @@ func hit_stop(seconds: float) -> void:
 	Engine.time_scale = 0.0
 
 
+## Clears any hit stop in progress (used by tests to start from a clean state).
+func reset() -> void:
+	_stop_frames_left = 0
+	Engine.time_scale = 1.0
+
+
 func is_stopped() -> bool:
 	return _stop_frames_left > 0
 

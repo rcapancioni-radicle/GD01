@@ -5,7 +5,9 @@ ordered-dither gradients, 3-4 tone volumes, small hand-placed details.
 Outputs (paths fixed by src/level/level_base.tscn):
   skyline_far.png    opaque dusk sky, moon, far skyline
   city_mid.png       closer buildings (transparent sky)
-  windows_office.png office windows: frames, blinds, reflections (glass is translucent)
+  windows_office.png open space: windows on top (translucent), light partition wall below
+  wall_lobby.png     lobby: high windows, bronze cornice, warm marble wall, sconces
+  border_pillar.png  24 px pillar that Level draws where the theme changes
   wall_archive.png   basement archive: ceiling beams and duct, warm concrete, shelving bay, lamp
   wall_radicle.png   Radicle floor: glass panels, racks behind, the red roots
 Usage: tools/pixelart/backdrops.py [--preview DIR]
@@ -63,6 +65,14 @@ class Img:
             x %= W
             c = self.px[y][x]
             self.px[y][x] = tuple(min(255, c[k] + add[k]) for k in range(3)) + (c[3],)
+
+    def crop(self, width):
+        """RGBA bytes of the leftmost `width` columns."""
+        out = bytearray()
+        for row in self.px:
+            for c in row[:width]:
+                out += bytes(c)
+        return out
 
     def bytes(self):
         out = bytearray()
@@ -182,52 +192,212 @@ def city_mid():
     return img
 
 
-# --- Office windows (foreground wall with glass) --------------------------------------
-def windows_office():
-    img = Img()
-    wall, wall_d, wall_l = "#3A4458", "#2E3648", "#4A5468"
-    # Ceiling band with recessed light panels.
-    img.rect(0, 0, W - 1, 23, wall)
-    img.rect(0, 0, W - 1, 3, wall_d)
-    for lx in range(12, W, 64):
-        img.rect(lx, 4, lx + 39, 7, "#DCE8F4")
-        img.rect(lx, 8, lx + 39, 8, "#9AAAC0")
-        img.rect(lx - 1, 3, lx + 40, 3, "#262C3A")
-    img.rect(0, 20, W - 1, 23, wall_l)
-    img.rect(0, 23, W - 1, 23, "#262C3A")
-    # Glass: translucent with diagonal reflection streaks.
-    img.rect(0, 24, W - 1, 175, "#CFE0F01A")
-    for i in range(0, W, 64):
+def _city_windows(img, y0, y1, pitch, mullion, mullion_l, mullion_d, blinds=()):
+    """Glass band from y0 to y1 (the parallax city shows through), mullions every `pitch`."""
+    img.rect(0, y0, W - 1, y1, "#CFE0F01A")
+    for i in range(0, W, pitch):
         for s in range(3):
-            x0 = i + 14 + s * 4
-            for y in range(28, 172):
-                xx = x0 + (172 - y) // 3
-                if i + 6 < xx < i + 62:
+            x0 = i + 12 + s * 4
+            for y in range(y0 + 4, y1 - 2):
+                xx = x0 + (y1 - y) // 3
+                if i + 6 < xx < i + pitch - 2:
                     img.put(xx, y, "#E8F2FA22" if s != 1 else "#E8F2FA14")
-    # Blinds half-lowered on some windows.
-    for i, drop in zip(range(0, W, 64), (40, 0, 64, 18, 0, 52)):
-        for y in range(24, 24 + drop, 3):
-            img.rect(i + 6, y, i + 63, y + 1, "#B8C4D2C8")
-            img.rect(i + 6, y + 1, i + 63, y + 1, "#8A96A8C8")
+    for i, drop in zip(range(0, W, pitch), blinds):
+        for y in range(y0, y0 + drop, 3):
+            img.rect(i + 6, y, i + pitch - 1, y + 1, "#B8C4D2C8")
+            img.rect(i + 6, y + 1, i + pitch - 1, y + 1, "#8A96A8C8")
         if drop:
-            img.rect(i + 6, 24 + drop, i + 63, 25 + drop, "#6E7A8C")
-            img.rect(i + 34, 26 + drop, i + 34, 30 + drop, "#C8D0DA")   # pull cord
-    # Mullions: shaded steel, with a transom rail.
-    for i in range(0, W, 64):
-        img.rect(i, 0 + 24, i + 5, 175, "#4A5468")
-        img.rect(i, 24, i + 1, 175, "#3A4458")
-        img.rect(i + 4, 24, i + 5, 175, "#5E6A80")
-    img.rect(0, 120, W - 1, 122, "#4A5468")
-    img.rect(0, 120, W - 1, 120, "#5E6A80")
-    # Sill and wainscot below the windows.
-    img.rect(0, 176, W - 1, 223, wall)
-    img.rect(0, 176, W - 1, 178, "#6E7A90")
-    img.rect(0, 179, W - 1, 180, "#262C3A")
-    for px in range(0, W, 32):
-        img.rect(px + 2, 186, px + 29, 216, wall_d)
-        img.rect(px + 2, 186, px + 29, 186, "#262C3A")
-        img.rect(px + 2, 216, px + 29, 216, wall_l)
-        img.rect(px + 29, 187, px + 29, 215, wall_l)
+            img.rect(i + 6, y0 + drop, i + pitch - 1, y0 + drop + 1, "#6E7A8C")
+    for i in range(0, W, pitch):
+        img.rect(i, y0, i + 5, y1, mullion)
+        img.rect(i, y0, i + 1, y1, mullion_d)
+        img.rect(i + 4, y0, i + 5, y1, mullion_l)
+
+
+def _light_cone(img, lx, ly, y_end, add, skip=None, up=False):
+    """A lamp's light painted as a lighter tone of the wall, dithered on the edge only."""
+    ys = range(ly - 1, y_end, -1) if up else range(ly, y_end)
+    for y in ys:
+        spread = 6 + abs(y - ly) * 0.5
+        for x in range(int(lx - spread), int(lx + spread) + 1):
+            if skip and skip(x, y):
+                continue
+            edge = abs(x - lx) / spread
+            if edge < 0.7 or BAYER[y % 4][x % 4] < (1.0 - edge) * 40:
+                img.lighten(x, y, add if edge < 0.7 else tuple(v // 2 for v in add))
+
+
+# --- Office: windows on top, a light interior wall where the actors stand --------------
+def windows_office():
+    """Open space. Value plan: dark ceiling with light panels, the night city through a
+    band of windows, then a light cool partition wall at the actors' height (whiteboard,
+    pinboard, clock, a lit vending machine as the accent), dark skirting."""
+    img = Img()
+    # Ceiling band with recessed light panels.
+    img.rect(0, 0, W - 1, 27, "#262C3A")
+    for lx in range(12, W, 64):
+        img.rect(lx, 18, lx + 39, 21, "#DCE8F4")
+        img.rect(lx, 22, lx + 39, 22, "#9AAAC0")
+        img.rect(lx - 1, 17, lx + 40, 17, "#1C2230")
+    img.rect(0, 25, W - 1, 27, "#3A4458")
+    _city_windows(img, 28, 99, 64, "#4A5468", "#5E6A80", "#3A4458", blinds=(30, 0, 48, 12, 0, 36))
+    img.rect(0, 100, W - 1, 105, "#5E6A80")                        # transom / sill
+    img.rect(0, 100, W - 1, 100, "#8A96AA")
+    img.rect(0, 105, W - 1, 105, "#3A4458")
+    # Partition wall: light cool panels with soft seams (low internal contrast).
+    img.rect(0, 106, W - 1, 197, "#A4ACB8")
+    for px in range(0, W, 48):
+        img.rect(px, 106, px, 197, "#949CA8")
+        img.rect(px + 1, 106, px + 1, 197, "#B0B8C4")
+    img.rect(0, 106, W - 1, 108, "#8C94A0")                        # shadow under the sill
+    # Whiteboard with a marker chart and a marker tray.
+    bx, by = 18, 118
+    img.rect(bx, by, bx + 79, by + 43, "#6E7680")
+    img.rect(bx + 2, by + 2, bx + 77, by + 41, "#EEF2F6")
+    img.rect(bx + 2, by + 2, bx + 77, by + 3, "#FFFFFF")
+    for k, h in enumerate((10, 16, 13, 24, 30)):                  # bar chart, rising
+        img.rect(bx + 10 + k * 12, by + 36 - h, bx + 16 + k * 12, by + 36, "#4A7CC0" if k < 4 else "#2FA35A")
+    for k in range(5):
+        img.put(bx + 13 + k * 12, by + 32 - (10, 16, 13, 24, 30)[k], "#E8823A")
+    img.rect(bx + 6, by + 37, bx + 72, by + 37, "#3A4250")
+    img.rect(bx + 20, by + 44, bx + 59, by + 46, "#8A929C")         # tray
+    img.rect(bx + 26, by + 43, bx + 31, by + 43, "#2A5290")
+    img.rect(bx + 34, by + 43, bx + 39, by + 43, "#2FA35A")
+    # Pinboard with post-its.
+    qx, qy = 120, 122
+    img.rect(qx, qy, qx + 39, qy + 29, "#7A5A3A")
+    img.rect(qx + 2, qy + 2, qx + 37, qy + 27, "#B08A5E")
+    for (ox, oy, c) in ((5, 4, "#F2DA6A"), (16, 6, "#8AD0F0"), (27, 3, "#F2DA6A"), (8, 16, "#F0A0B8"),
+                        (20, 17, "#9AE08A"), (30, 15, "#F2DA6A")):
+        img.rect(qx + ox, qy + oy, qx + ox + 6, qy + oy + 6, c)
+        img.rect(qx + ox + 1, qy + oy + 2, qx + ox + 5, qy + oy + 2, "#7A7A7A")
+        img.put(qx + ox + 3, qy + oy, "#E8823A")                    # pin
+    # Wall clock.
+    cx, cy = 190, 128
+    for y in range(cy - 8, cy + 9):
+        for x in range(cx - 8, cx + 9):
+            d2 = (x - cx) ** 2 + (y - cy) ** 2
+            if d2 <= 64:
+                img.put(x, y, "#2E3440" if d2 > 42 else "#F4F6F8")
+    img.rect(cx, cy - 5, cx, cy, "#2E3440")
+    img.rect(cx, cy, cx + 3, cy, "#2E3440")
+    # Vending machine: the warm accent of the room, with its glow on the wall.
+    vx = 296
+    _light_cone(img, vx + 18, 196, 140, (14, 10, 4), up=True)
+    img.rect(vx, 128, vx + 35, 197, "#3A4250")
+    img.rect(vx, 128, vx + 35, 128, "#5A6478")
+    img.rect(vx + 35, 128, vx + 35, 197, "#262C3A")
+    img.rect(vx + 3, 132, vx + 23, 180, "#FFE0A0")                 # lit front
+    for sy in range(136, 178, 9):
+        img.rect(vx + 4, sy + 6, vx + 22, sy + 6, "#C89A50")
+        for k in range(4):
+            img.rect(vx + 5 + k * 5, sy, vx + 7 + k * 5, sy + 5,
+                     ("#E8823A", "#2A5290", "#2FA35A", "#E8B830")[(k + sy // 9) % 4])
+    img.rect(vx + 26, 136, vx + 32, 150, "#262C3A")                 # keypad
+    for ky in range(138, 150, 3):
+        img.rect(vx + 27, ky, vx + 31, ky, "#8AD0F0")
+    img.rect(vx + 5, 184, vx + 21, 190, "#1C2230")                  # tray
+    # Skirting.
+    img.rect(0, 198, W - 1, 223, "#2E3648")
+    img.rect(0, 198, W - 1, 198, "#6E7A90")
+    return img
+
+
+# --- Lobby: clerestory windows over a warm marble wall ----------------------------
+def wall_lobby():
+    """Company lobby. Value plan: dark coffered ceiling with downlights, high windows
+    on the city, a bronze cornice, then a warm light marble wall at the actors' height
+    (pilasters, sconces, an abstract artwork, world clocks), dark wood skirting."""
+    img = Img()
+    rnd = random.Random(11)
+    img.rect(0, 0, W - 1, 27, "#221E1A")                            # coffered ceiling
+    for cx0 in range(0, W, 48):
+        img.rect(cx0 + 4, 4, cx0 + 43, 19, "#2E2924")
+        img.rect(cx0 + 4, 4, cx0 + 43, 4, "#3A342D")
+        img.rect(cx0 + 22, 20, cx0 + 25, 22, "#FFE8B0")             # downlight
+        img.rect(cx0 + 21, 23, cx0 + 26, 23, "#C8A060")
+    img.rect(0, 24, W - 1, 27, "#3A342D")
+    _city_windows(img, 28, 83, 48, "#6A5434", "#8A7048", "#4A3A24")
+    img.rect(0, 84, W - 1, 91, "#7A6040")                           # bronze cornice
+    img.rect(0, 84, W - 1, 84, "#B08A58")
+    img.rect(0, 88, W - 1, 88, "#5E4A30")
+    img.rect(0, 91, W - 1, 91, "#4A3A24")
+    # Marble: large slabs, warm and light, faint veins (low internal contrast).
+    tones = ["#B4A890", "#B8AC94", "#BCB098", "#B0A48C"]
+    for sx in range(0, W, 48):
+        for sy in (92, 144):
+            img.rect(sx, sy, sx + 47, sy + 51, tones[rnd.randrange(4)])
+            img.rect(sx, sy, sx + 46, sy, "#C8BEA8")
+            img.rect(sx + 47, sy, sx + 47, sy + 51, "#9C9078")
+            x, y = sx + rnd.randrange(4, 40), sy + 2
+            while y < sy + 50:                                       # a faint diagonal vein
+                if BAYER[y % 4][x % 4] < 10:
+                    img.put(x, y, "#ACA088")
+                x += rnd.choice((0, 1, 1))
+                y += 1
+                if not sx < x < sx + 47:
+                    break
+    # Pilasters (light from the right) at x = 0 (wraps) and x = 192.
+    for px in (0, 192):
+        x0 = px - 9
+        img.rect(x0, 92, x0 + 17, 197, "#C4B8A0")
+        img.rect(x0, 92, x0 + 2, 197, "#9C9078")
+        img.rect(x0 + 15, 92, x0 + 17, 197, "#D4CAB4")
+        img.rect(x0 - 2, 92, x0 + 19, 96, "#8A7048")               # bronze capital
+        img.rect(x0 - 2, 92, x0 + 19, 92, "#B08A58")
+    # Sconces with warm light up and down the wall.
+    for sx in (96, 288):
+        _light_cone(img, sx, 112, 94, (20, 14, 4), up=True)
+        _light_cone(img, sx, 120, 160, (16, 11, 3))
+        img.rect(sx - 4, 112, sx + 4, 119, "#8A7048")
+        img.rect(sx - 3, 112, sx + 3, 114, "#FFE8B0")
+        img.rect(sx - 4, 119, sx + 4, 119, "#5E4A30")
+    # Abstract artwork (left bay) and three world clocks (right bay).
+    ax, ay = 26, 128
+    img.rect(ax, ay, ax + 51, ay + 35, "#4A3A24")
+    img.rect(ax + 2, ay + 2, ax + 49, ay + 33, "#E8E0CC")
+    img.rect(ax + 6, ay + 6, ax + 23, ay + 21, "#3E6A8A")
+    img.rect(ax + 18, ay + 14, ax + 41, ay + 29, "#D8A040")
+    img.rect(ax + 30, ay + 6, ax + 45, ay + 12, "#2E2A26")
+    img.rect(ax + 8, ay + 25, ax + 15, ay + 29, "#6A8A5A")
+    for k, (hx, hy) in enumerate(((0, -4), (3, 0), (-3, -2))):
+        cx, cy = 222 + k * 24, 132
+        for y in range(cy - 7, cy + 8):
+            for x in range(cx - 7, cx + 8):
+                d2 = (x - cx) ** 2 + (y - cy) ** 2
+                if d2 <= 49:
+                    img.put(x, y, "#6A5434" if d2 > 32 else "#F4F0E6")
+        img.rect(min(cx, cx + hx), min(cy, cy + hy), max(cx, cx + hx), max(cy, cy + hy), "#2E2A26")
+        img.rect(cx - 6, cy + 10, cx + 6, cy + 11, "#8A7048")       # brass plate
+    # Dark wood skirting with a brass line.
+    img.rect(0, 198, W - 1, 223, "#3A2A1C")
+    img.rect(0, 198, W - 1, 198, "#B08A58")
+    img.rect(0, 199, W - 1, 199, "#5E4A30")
+    return img
+
+
+# --- Border pillar between two rooms (24 px wide, drawn by Level on theme borders) ----
+PILLAR_W = 24
+
+
+def border_pillar():
+    img = Img()
+    x0, x1 = 0, PILLAR_W - 1
+    img.rect(x0, 0, x1, 223, "#4A4D52")
+    img.rect(x0, 0, x0 + 3, 223, "#323438")                        # shaded left side
+    img.rect(x1 - 3, 0, x1, 223, "#666A70")                        # lit right side
+    img.rect(x1, 0, x1, 223, "#7A7E84")
+    for y in range(0, 224, 32):                                    # plate joints and bolts
+        img.rect(x0 + 4, y, x1 - 4, y, "#3A3C40")
+        img.put(x0 + 6, y + 3, "#7A7E84")
+        img.put(x1 - 6, y + 3, "#7A7E84")
+    img.rect(x0, 24, x1, 29, "#5A5E64")                            # capital
+    img.rect(x0, 24, x1, 24, "#8A8E94")
+    img.rect(x0, 190, x1, 197, "#3E4044")                          # base
+    img.rect(x0, 190, x1, 190, "#6A6E74")
+    for y in range(176, 190):                                      # hazard band
+        for x in range(x0 + 4, x1 - 3):
+            img.put(x, y, "#C8A030" if (x + y) // 4 % 2 else "#2A2A28")
     return img
 
 
@@ -532,6 +702,8 @@ OUTPUTS = {
     "skyline_far": skyline_far,
     "city_mid": city_mid,
     "windows_office": windows_office,
+    "wall_lobby": wall_lobby,
+    "border_pillar": border_pillar,
     "wall_archive": wall_archive,
     "wall_radicle": wall_radicle,
     "wall_warehouse": wall_warehouse,
@@ -542,7 +714,8 @@ def main(argv):
     preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
     for name, fn in OUTPUTS.items():
         out = os.path.join(preview, name + ".png") if preview else os.path.join(ROOT, "assets/backgrounds", name + ".png")
-        write_png([fn().bytes()], W, H, out, scale=2 if preview else 1)
+        w = PILLAR_W if name == "border_pillar" else W
+        write_png([fn().crop(w)], w, H, out, scale=2 if preview else 1)
         print(out)
 
 
