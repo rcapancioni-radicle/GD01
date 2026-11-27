@@ -561,3 +561,85 @@ dDfDfDd
 ddddddd
 """, 1, 1),
 }
+
+
+# --- Heroic body plan (late-80s coin-op proportions, ~4.5 heads) -----------------
+# A smaller head with a stronger jaw, a V-shaped torso with broad shoulders and longer
+# legs, in the same 32x48 frame. Used by figures.BODIES["heroic"].
+HERO_FACE_X, HERO_FACE_Y = 12, 3
+HERO_FACE = """
+...SSSSSS..
+..SSSSSSSl.
+.SSSSSSSSll
+.sSSSSSSShl
+sSSSSSSoeSe
+sSSlsSSSSSl
+sSSlsSSSSSL
+.sSSSSSSmm.
+..sSSSSSSS.
+...ssSSSs..
+"""
+
+HERO_HAIR = {
+    # Short, side-parted, swept back: a sharper silhouette than "short".
+    "short": ("""
+...hhhhhh..
+.hhHHHHHHh.
+hHHHiiIIHHh
+hHHHHiiHhhh
+hHHHhh...h.
+hHHh.......
+hHh........
+hh.........
+""", 0, -2),
+}
+
+# Suit with broad shoulders tapering to the waist (16 wide, rows 15-28).
+HERO_TORSO_X, HERO_TORSO_Y = 8, 14
+HERO_TORSO = {
+    "suit": """
+......sSSs......
+...jjjwxwtwjjj..
+..JjjjjwxtTjjjuv
+.JjjjjjjWttjjjuv
+.JjjjjjjjtTjjjuv
+.JjjjjjJjTtJjjuv
+..JjjjjjJjtJjjuv
+..JjjjjjjJjjjuv.
+..JjjjjjjjyjjuJ.
+..JjjjjjjjjjjuJ.
+..JjjjjjjjyjjuJ.
+..JJjjjjjjjjjuJ.
+..PJJjjjjjjjjJp.
+..PPPJJJJJJJJpp.
+""",
+}
+
+HERO_TORSO_BACK = """
+......sSSs......
+...jjjjjjjjjjj..
+..JjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+.JjjjjjjjjjjjjuJ
+..JjjjjjjjjjjjJ.
+.JjjjjjjJjjjjuJ.
+..JjjjjjJjjjjuJ.
+..JjjjjjJjjjjuJ.
+..JjjjjjJjjjjuJ.
+..JJjjjjJjjjjuJ.
+..PJJjjJ.JjjjJp.
+..PPPJJ...JJJpp.
+"""
+
+HERO_HEAD_BACK = """
+...hhhhhh..
+.hhHHHHHHh.
+hHHHHiiHHHh
+hHHHHHHHHHh
+hHHHHHHHHHh
+hHHHHHHHHHh
+.hHHHHHHHh.
+.sSHHHHHSs.
+..sSSSSSs..
+"""

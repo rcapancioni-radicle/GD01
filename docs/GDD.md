@@ -466,6 +466,20 @@ vuota, personaggi della stessa luminosità del fondale). Regole ricavate dalla s
   orologio e distributore illuminato come accento; lo stesso fondale, con luce calda, fa la sala di Roberto).
 - Da fare: atrio e Data Center di Radicle (oggi con un solo fondale), magazzino di COMMESSA.
 
+### 7.2 Sprite dei personaggi: proporzioni eroiche (pilota sul cliente)
+Confronto con Black Tiger: tecnica corretta (contorno, luce da destra, 3-4 toni) ma proporzioni "carine" (testa di
+1/3), pose rigide, colpo in 2 fotogrammi, nemici con la stessa sagoma del cliente. Il cliente passa allo schema
+**heroic** (`tools/pixelart/figures.py`, `BODIES`), sempre in 32×48:
+- testa più piccola con mascella più marcata (~4,5 teste), busto a V con spalle larghe, gambe più lunghe;
+- **guardia** a gambe larghe e peso in avanti al posto della posa da sportello; falcata più lunga;
+- **colpo in 4 tempi**: carica (valigetta dietro la testa), colpo con **scia a mezzaluna**, coda, ritorno
+  (animazione `attack` a 14 fps sui 0,28 s del colpo; il colpo caricato parte dal fotogramma del colpo);
+- colpito con il corpo sbalzato all'indietro e le braccia aperte, salto raccolto;
+- **cravatta rosso Radicle**: il segno che distingue sempre il cliente dai manager; blu del completo con una scala
+  più ampia, per ombre più nette.
+- Da fare se il pilota convince: la cliente, poi i manager con sagome proprie (Micromanager chino col dito puntato,
+  Custode con il foglio gigante), poi i boss (più fotogrammi per mossa).
+
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).
 - **Colore:** rosso Radicle **`#AF2318`**, unico colore del brand.

@@ -99,6 +99,77 @@ PLAYER_POSES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "windup", 
                 "crouch", "crouch_swing", "climb0", "climb1"]
 ENEMY_POSES = ["walk0", "walk1", "walk2", "walk3", "windup", "swing", "hurt"]
 
+# --- Heroic body plan: ~4.5 heads, broad shoulders, longer legs, a guard stance --------
+HERO_SHOULDER_B, HERO_SHOULDER_F = (11.0, 16.5), (22.0, 16.5)
+HERO_HIP_B, HERO_HIP_F = (12.5, 27.5), (18.5, 27.5)
+# Smear of a swing: (center, radius, from_deg, to_deg), angles clockwise from +x (down
+# is +90), drawn as a pale crescent behind the arm.
+HERO_POSES = {
+    # Guard: weight forward, feet apart, the case held low in front.
+    "idle0": pose(head_dx=1, back_arm=((9.5, 22.5), (11.5, 27.5)), front_arm=((23.5, 22.0), (25.0, 27.0)),
+                  back_leg=((11.5, 36.0), (10.0, 44.0), "flat"), front_leg=((21.0, 35.5), (22.5, 44.0), "flat")),
+    "idle1": pose(dy=1, head_dx=1, back_arm=((9.5, 23.0), (11.5, 28.0)), front_arm=((23.5, 22.5), (25.0, 27.5)),
+                  back_leg=((11.5, 36.5), (10.0, 44.0), "flat"), front_leg=((21.0, 36.0), (22.5, 44.0), "flat")),
+    # Long stride, arms opposite to the legs.
+    "walk0": pose(dy=1, head_dx=1, back_arm=((12.5, 22.5), (16.0, 26.5)), front_arm=((20.5, 22.5), (18.0, 27.5)),
+                  back_leg=((10.5, 36.0), (7.0, 43.0), "toe"), front_leg=((21.5, 35.0), (24.5, 44.0), "flat")),
+    "walk1": pose(head_dx=1, back_arm=((10.5, 22.5), (12.0, 27.5)), front_arm=((22.0, 22.5), (22.5, 27.5)),
+                  back_leg=((16.5, 34.5), (12.5, 40.0), "toe"), front_leg=((18.5, 36.0), (18.0, 44.0), "flat")),
+    "walk2": pose(dy=1, head_dx=1, back_arm=((8.5, 22.5), (6.5, 27.0)), front_arm=((24.0, 22.0), (27.0, 26.0)),
+                  back_leg=((18.0, 35.5), (22.0, 44.0), "flat"), front_leg=((13.5, 36.0), (9.5, 43.0), "toe")),
+    "walk3": pose(head_dx=1, back_arm=((10.0, 22.5), (11.0, 27.5)), front_arm=((22.5, 22.5), (23.0, 27.5)),
+                  back_leg=((13.5, 36.0), (13.5, 44.0), "flat"), front_leg=((20.5, 34.5), (17.0, 40.0), "toe")),
+    # Swing in four beats: coil (case raised behind the shoulder), hit (arm straight,
+    # crescent smear), follow-through (arm down, smear tail), recover.
+    "windup": pose(dy=1, head_dx=0, back_arm=((12.5, 22.0), (16.5, 24.0)), front_arm=((16.0, 18.5), (11.5, 13.5)),
+                   back_leg=((10.0, 36.5), (7.5, 44.0), "flat"), front_leg=((21.5, 35.5), (23.5, 44.0), "flat"),
+                   prop="up"),
+    "swing": dict(pose(dy=1, head_dx=2, back_arm=((8.5, 21.0), (6.0, 25.0)), front_arm=((26.0, 17.5), (29.5, 17.5)),
+                       back_leg=((9.0, 36.5), (5.5, 44.0), "flat"), front_leg=((23.0, 35.0), (25.5, 44.0), "flat"),
+                       prop="forward"), smear=((19.0, 22.0), 12.5, -72, 38)),
+    "follow": dict(pose(dy=2, head_dx=2, back_arm=((8.5, 22.0), (6.5, 26.5)), front_arm=((25.0, 22.0), (27.0, 27.5)),
+                        back_leg=((9.0, 36.5), (5.5, 44.0), "flat"), front_leg=((23.0, 35.5), (25.5, 44.0), "flat"),
+                        prop="down"), smear=((19.0, 22.0), 12.5, 30, 80)),
+    "recover": pose(dy=1, head_dx=1, back_arm=((9.5, 23.0), (11.0, 28.0)), front_arm=((24.0, 22.5), (25.5, 27.5)),
+                    back_leg=((10.5, 36.5), (8.5, 44.0), "flat"), front_leg=((22.0, 35.5), (23.5, 44.0), "flat")),
+    # Tucked jump, the case up in front.
+    "jump": pose(head_dx=1, back_arm=((8.5, 20.0), (6.0, 15.5)), front_arm=((24.0, 13.5), (25.0, 8.5)),
+                 back_leg=((15.5, 32.5), (11.0, 37.5), "toe"), front_leg=((23.0, 32.0), (21.0, 38.5), "toe"),
+                 prop="up_front"),
+    # Hit: thrown back, arms flung, the case lost for a moment.
+    "hurt": pose(dy=1, head_dx=-2, back_arm=((7.5, 20.5), (5.0, 16.0)), front_arm=((23.5, 19.5), (26.0, 15.0)),
+                 back_leg=((11.0, 36.5), (8.0, 44.0), "flat"), front_leg=((19.5, 36.0), (21.0, 43.0), "toe"),
+                 prop="none", tint=DANGER),
+    "crouch": dict(pose(dy=8, head_dx=1, back_arm=((10.0, 30.5), (12.0, 35.5)), front_arm=((24.0, 30.0), (25.5, 35.0)),
+                        back_leg=((16.5, 39.5), (11.5, 44.0), "toe"), front_leg=((24.5, 38.0), (24.0, 44.0), "flat")),
+                   arms_absolute=True),
+    "crouch_swing": dict(pose(dy=8, head_dx=2, back_arm=((9.0, 29.5), (6.5, 33.5)), front_arm=((26.0, 25.5), (29.5, 25.5)),
+                              back_leg=((16.5, 39.5), (11.5, 44.0), "toe"), front_leg=((24.5, 38.0), (24.0, 44.0), "flat"),
+                              prop="forward"), arms_absolute=True, smear=((19.5, 30.0), 11.5, -62, 32)),
+}
+
+HERO_PLAYER_POSES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "windup", "swing", "follow", "recover",
+                     "jump", "hurt", "crouch", "crouch_swing", "climb0", "climb1"]
+
+SMEAR = ["#FFFFFF", "#C8DCF0"]
+
+BODIES = {
+    "classic": dict(poses=POSES, shoulders=(SHOULDER_B, SHOULDER_F), hips=(HIP_B, HIP_F),
+                    face=parts.FACE, face_xy=(parts.FACE_X, parts.FACE_Y), hair=parts.HAIR,
+                    torso=parts.TORSO, torso_xy=(parts.TORSO_X, parts.TORSO_Y),
+                    torso_back=parts.TORSO_BACK, head_back=parts.HEAD_BACK,
+                    arm_r=(2.1, 1.9), leg_r=(2.7, 2.3), hand_r=1.6, back_shoulder_y=18.0, back_hip_y=31.0, back_shoulders_x=(10.5, 21.0)),
+    "heroic": dict(poses=HERO_POSES, shoulders=(HERO_SHOULDER_B, HERO_SHOULDER_F), hips=(HERO_HIP_B, HERO_HIP_F),
+                   face=parts.HERO_FACE, face_xy=(parts.HERO_FACE_X, parts.HERO_FACE_Y), hair=parts.HERO_HAIR,
+                   torso=parts.HERO_TORSO, torso_xy=(parts.HERO_TORSO_X, parts.HERO_TORSO_Y),
+                   torso_back=parts.HERO_TORSO_BACK, head_back=parts.HERO_HEAD_BACK,
+                   arm_r=(2.4, 2.1), leg_r=(3.0, 2.5), hand_r=1.9, back_shoulder_y=16.5, back_hip_y=27.5, back_shoulders_x=(9.5, 22.0)),
+}
+
+
+def body_of(spec):
+    return BODIES[spec.get("body", "classic")]
+
 
 # --- Composition ---------------------------------------------------------------
 def add(p, dy):
@@ -108,22 +179,25 @@ def add(p, dy):
 def draw_arm(cv, spec, shoulder, elbow, hand, shift):
     sleeve, forearm = spec.get("sleeve", "coat"), spec.get("forearm", spec.get("sleeve", "coat"))
     top = 3 if sleeve == "coat" else 2
-    cv.limb(shoulder, elbow, 2.1, sleeve, shift=shift, top=top)
+    body = body_of(spec)
+    upper_r, fore_r = body["arm_r"]
+    cv.limb(shoulder, elbow, upper_r, sleeve, shift=shift, top=top)
     hx, hy = hand
     ex, ey = elbow
     # Wrist a little before the hand center.
     d = max(((hx - ex) ** 2 + (hy - ey) ** 2) ** 0.5, 1e-6)
     wrist = (hx - (hx - ex) / d * 1.6, hy - (hy - ey) / d * 1.6)
-    cv.limb(elbow, wrist, 1.9, forearm, shift=shift, top=top if forearm == sleeve else 2)
+    cv.limb(elbow, wrist, fore_r, forearm, shift=shift, top=top if forearm == sleeve else 2)
     if forearm == sleeve and spec.get("cuff"):
         cv.limb(wrist, wrist, 1.4, "shirt", shift=shift)
-    cv.limb(hand, hand, 1.6, "skin", shift=shift)
+    cv.limb(hand, hand, body["hand_r"], "skin", shift=shift)
 
 
 def draw_leg(cv, spec, hip, knee, ankle, shoe, shift):
     fam = spec.get("leg", "pants")
-    cv.limb(hip, knee, 2.7, fam, shift=shift)
-    cv.limb(knee, ankle, 2.3, fam, shift=shift)
+    thigh_r, shin_r = body_of(spec)["leg_r"]
+    cv.limb(hip, knee, thigh_r, fam, shift=shift)
+    cv.limb(knee, ankle, shin_r, fam, shift=shift)
     ax, ay = int(round(ankle[0])), int(round(ankle[1]))
     if shoe == "flat":
         cv.stamp(parts.SHOE["flat"], ax - 2, 45, shift=shift)
@@ -155,8 +229,9 @@ def skirt_remap(spec):
 
 
 def draw_head(cv, spec, x, y, wear_glasses):
-    cv.stamp(parts.FACE, x, y)
-    hair, hdx, hdy = parts.HAIR[spec["hair"]]
+    body = body_of(spec)
+    cv.stamp(body["face"], x, y)
+    hair, hdx, hdy = body["hair"][spec["hair"]]
     extra = parts.HAIR_EXTRA.get(spec.get("hair_extra"))
     if extra:
         cv.stamp(extra[0], x + extra[1], y + extra[2])
@@ -169,20 +244,36 @@ def draw_head(cv, spec, x, y, wear_glasses):
         cv.stamp(art, x + gdx, y + gdy)
 
 
+def draw_smear(cv, smear):
+    """Pale crescent of a swing (2 px thick), under the arm and the prop."""
+    import math
+    (cx, cy), r, a0, a1 = smear
+    steps = int(abs(a1 - a0) * r / 25) + 8
+    for i in range(steps + 1):
+        a = math.radians(a0 + (a1 - a0) * i / steps)
+        for k, color in enumerate(SMEAR):
+            x, y = int(round(cx + (r - k) * math.cos(a))), int(round(cy + (r - k) * math.sin(a)))
+            if cv.get(x, y) is None:
+                cv.put(x, y, color)
+
+
 def compose(spec, pose_name):
     cv = Canvas(32, 48)
     if pose_name.startswith("climb"):
         compose_back(cv, spec, pose_name == "climb1")
         return cv, None
-    fr = POSES[pose_name]
+    body = body_of(spec)
+    fr = body["poses"][pose_name]
     dy = fr["dy"]
-    sb, sf = add(SHOULDER_B, dy), add(SHOULDER_F, dy)
-    hb, hf = add(HIP_B, dy), add(HIP_F, dy)
-    arm_dy = dy if pose_name not in ("crouch", "crouch_swing") else 0
-    be, bh = (add(p, arm_dy - (0 if arm_dy == dy else 0)) for p in fr["back_arm"])
+    (shb, shf), (hpb, hpf) = body["shoulders"], body["hips"]
+    sb, sf = add(shb, dy), add(shf, dy)
+    hb, hf = add(hpb, dy), add(hpf, dy)
+    absolute = fr.get("arms_absolute", pose_name in ("crouch", "crouch_swing") and body is BODIES["classic"])
+    arm_dy = 0 if absolute else dy
+    be, bh = (add(p, arm_dy) for p in fr["back_arm"])
     fe, fh = (add(p, arm_dy) for p in fr["front_arm"])
-    if pose_name in ("crouch", "crouch_swing"):
-        be, bh, fe, fh = fr["back_arm"][0], fr["back_arm"][1], fr["front_arm"][0], fr["front_arm"][1]
+    if fr.get("smear"):
+        draw_smear(cv, fr["smear"])
     # Back arm and back leg are one shade darker.
     draw_arm(cv, spec, sb, be, bh, 1)
     bk, ba, bs = fr["back_leg"]
@@ -192,12 +283,14 @@ def compose(spec, pose_name):
     if spec.get("skirt"):
         cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else parts.SKIRT,
                  parts.TORSO_X - 1, 29 + dy, remap=skirt_remap(spec))
-    cv.stamp(parts.TORSO[spec["torso"]], parts.TORSO_X, parts.TORSO_Y + dy,
+    tx, ty = body["torso_xy"]
+    cv.stamp(body["torso"][spec["torso"]], tx, ty + dy,
              remap={"pants": skirt_remap(spec)["pants"]} if spec.get("skirt") else None)
     glasses = spec.get("glasses") and (not spec.get("glasses_hooked") or pose_name in ("tell", "swing"))
     if spec.get("glasses_hooked") and not glasses:
-        cv.stamp("gggg", parts.TORSO_X + 6, parts.TORSO_Y + dy + 4)
-    draw_head(cv, spec, parts.FACE_X + fr["head_dx"], parts.FACE_Y + dy, glasses)
+        cv.stamp("gggg", tx + 6, ty + dy + 4)
+    fx, fy = body["face_xy"]
+    draw_head(cv, spec, fx + fr["head_dx"], fy + dy, glasses)
     draw_arm(cv, spec, sf, fe, fh, 0)
     draw_prop(cv, spec, fr, fh)
     return cv, fr["tint"]
@@ -205,28 +298,34 @@ def compose(spec, pose_name):
 
 def compose_back(cv, spec, alt):
     """Seen from behind on a ladder: arms up on the rungs, legs alternating."""
+    body = body_of(spec)
+    sy, hy = body["back_shoulder_y"], body["back_hip_y"]
     left_hand, right_hand = ((9.0, 4.5), (22.5, 8.5)) if not alt else ((9.0, 8.5), (22.5, 4.5))
     left_foot, right_foot = ((13.5, 44.0), (18.5, 40.0)) if not alt else ((13.5, 40.0), (18.5, 44.0))
     dy = 1 if alt else 0
-    for hand, shoulder in ((left_hand, (10.5, 18.0 + dy)), (right_hand, (21.0, 18.0 + dy))):
+    bx, fx_ = body["back_shoulders_x"]
+    for hand, shoulder in ((left_hand, (bx, sy + dy)), (right_hand, (fx_, sy + dy))):
         elbow = ((hand[0] + shoulder[0]) / 2 + (-1.5 if hand[0] < 16 else 1.5), (hand[1] + shoulder[1]) / 2)
         draw_arm(cv, spec, shoulder, elbow, hand, 0)
     fam = spec.get("leg", "pants")
-    for hip, foot in (((13.5, 31.0 + dy), left_foot), ((18.5, 31.0 + dy), right_foot)):
+    thigh_r, shin_r = body["leg_r"]
+    for hip, foot in (((13.5, hy + dy), left_foot), ((18.5, hy + dy), right_foot)):
         knee = (hip[0], (hip[1] + foot[1]) / 2)
-        cv.limb(hip, knee, 2.7, fam)
-        cv.limb(knee, foot, 2.3, fam)
+        cv.limb(hip, knee, thigh_r, fam)
+        cv.limb(knee, foot, shin_r, fam)
         fx, fy = int(round(foot[0])), int(round(foot[1]))
         cv.stamp("bbbbb\nbBBbb\nbbbbb", fx - 2, fy + 1)
     if spec.get("skirt"):
         cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else parts.SKIRT,
                  parts.TORSO_X - 1, 29 + dy, remap=skirt_remap(spec))
-    cv.stamp(parts.TORSO_BACK, parts.TORSO_X, parts.TORSO_Y + dy)
-    cv.stamp(parts.HEAD_BACK, parts.FACE_X, parts.FACE_Y + dy)
+    tx, ty = body["torso_xy"]
+    fx, fy = body["face_xy"]
+    cv.stamp(body["torso_back"], tx, ty + dy)
+    cv.stamp(body["head_back"], fx, fy + dy)
     if spec.get("hair_extra") == "ponytail":
-        cv.stamp(parts.PONYTAIL_BACK, parts.FACE_X + 4, parts.FACE_Y + dy + 11)
+        cv.stamp(parts.PONYTAIL_BACK, fx + 4, fy + dy + 11)
     elif spec.get("hair_extra") == "bun":
-        cv.stamp(parts.HAIR_EXTRA["bun"][0], parts.FACE_X + 3, parts.FACE_Y + dy - 3)
+        cv.stamp(parts.HAIR_EXTRA["bun"][0], fx + 3, fy + dy - 3)
 
 
 def render_frames(spec, poses):
@@ -309,11 +408,13 @@ def person(out, poses, **kw):
 
 CAST = {
     # The player: navy suit and tie, briefcase with the Radicle band.
+    # Heroic body plan (pilot): Radicle-red tie, wider navy ramp for crisper shading.
     "client": person(
-        "assets/sprites/player/client.png", PLAYER_POSES, torso="suit", hair="short", prop="briefcase",
+        "assets/sprites/player/client.png", HERO_PLAYER_POSES, body="heroic", torso="suit", hair="short",
+        prop="briefcase",
         palette=palette(skin=SKIN, hair=ramp("#20140C", "#3E2616", "#5E3C22", "#7A5030"),
-                        coat=ramp("#121A2C", "#1E2A48", "#2E4270", "#4A64A0"), shirt=WHITE_SHIRT,
-                        tie=ramp("#1E3E78", "#3E72B8"), pants=ramp("#141C30", "#222E4C", "#34466E"))),
+                        coat=ramp("#0C1222", "#1C2A4C", "#344E88", "#6A8CD0"), shirt=WHITE_SHIRT,
+                        tie=ramp("#7E170F", "#C8301E"), pants=ramp("#0C1222", "#1C2A4C", "#3A5490"))),
     # The client (woman): teal suit with a skirt, ponytail.
     "client_f": person(
         "assets/sprites/player/client_f.png", PLAYER_POSES, torso="blazer_f", hair="tied", hair_extra="ponytail",
