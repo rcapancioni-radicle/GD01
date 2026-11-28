@@ -1,18 +1,20 @@
 extends Deco
 ## Ceiling neon: hangs from the top of its cell. In the archive some lamps
-## flicker (chosen deterministically from the cell, see configure_from_map).
+## flicker (chosen deterministically from the cell, see configure_from_map); in the
+## legacy machine hall it is a warm bulb in a brass cage.
 
 @export var flicker: bool = false
+@export var bulb: bool = false
 
 var _time: float = 0.0
 var _next_blink: float = 1.0
 
 
 func _ready() -> void:
-	sheet_id = &"neon"
-	light_color = Color("#DDE8FF")
+	sheet_id = &"bulb" if bulb else &"neon"
+	light_color = Color("#FFC870") if bulb else Color("#DDE8FF")
 	light_energy = 1.0
-	light_radius = 110.0
+	light_radius = 96.0 if bulb else 110.0
 	light_offset = Vector2(0, 56)
 	decor = false            # a light source, not furniture
 	super()
@@ -22,7 +24,9 @@ func _ready() -> void:
 
 
 func configure_from_map(map: LevelMap, cell: Vector2i) -> void:
-	flicker = map.theme_at(cell.x) == &"archive" and (cell.x * 7 + cell.y * 3) % 3 == 0
+	var theme := map.theme_at(cell.x)
+	bulb = theme == &"legacy"
+	flicker = theme in [&"archive", &"legacy"] and (cell.x * 7 + cell.y * 3) % 3 == 0
 
 
 func _process(delta: float) -> void:

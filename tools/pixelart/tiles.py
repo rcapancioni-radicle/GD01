@@ -555,7 +555,28 @@ dhhhhhhhhhhhhhhd
 dddddddddddddddd
 """, LEGACY),
 ]
-TILES += [("\n".join(["." * 16] * 16), {})] * 5
+TILES += [
+    # 27 ladder_legacy: iron rails with rivets, worn rungs.
+    ("""
+ab............ab
+ab............ab
+abcccccccccccdab
+ab............ab
+ab............ab
+ar............ar
+ab............ab
+ab............ab
+ab............ab
+abcccccccccccdab
+ab............ab
+ab............ab
+ar............ar
+ab............ab
+ab............ab
+ab............ab
+""", dict(a="#7A817C", b="#383E3D", c="#6A716D", d="#2A2F2F", r="#D4AA4C")),
+]
+TILES += [("\n".join(["." * 16] * 16), {})] * 4
 
 # Glass panes get a translucent fill where the grid is '.' inside the frame.
 GLASS_FILL = {15: "#9FB4C866"}

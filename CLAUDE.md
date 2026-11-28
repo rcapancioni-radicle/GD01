@@ -129,7 +129,7 @@ docs/          GDD e note di design
 - Caratteri del livello 1 in più: `B` scatoloni (solido), `b` cassetta d'archivio (si rompe con un colpo e lascia budget),
   `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
   `K` terminale COMMIT, `1`-`5` icone della Silicon Valley, `o` neon, `w` monitor, `p` pianta, `f` schedario,
-  `S` insegna dello Store, `E` ascensore (fine livello). Le mappe si possono generare con uno script, ma quello che
+  `S` insegna dello Store, `E` ascensore (fine livello), `O` caldaia (il database della sala macchine Legacy). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
   (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; fondali **spaziali** in %Backdrops: `Level._build_backdrops` stende il PNG del tema

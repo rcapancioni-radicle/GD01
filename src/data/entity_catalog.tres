@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EntityCatalog" load_steps=34 format=3]
+[gd_resource type="Resource" script_class="EntityCatalog" load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://src/data/entity_catalog.gd" id="1_catalog"]
 [ext_resource type="PackedScene" path="res://src/level/pickups/budget.tscn" id="2_e"]
@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper.tscn" id="31_e"]
 [ext_resource type="PackedScene" path="res://src/actors/enemies/excel_keeper/excel_keeper_f.tscn" id="32_e"]
 [ext_resource type="PackedScene" path="res://src/level/props/archive_bin.tscn" id="33_e"]
+[ext_resource type="PackedScene" path="res://src/level/entities/boiler.tscn" id="40_boiler"]
 
 [resource]
 script = ExtResource("1_catalog")
@@ -63,6 +64,7 @@ scenes = {
 "k": ExtResource("24_e"),
 "m": ExtResource("25_e"),
 "o": ExtResource("26_e"),
+"O": ExtResource("40_boiler"),
 "p": ExtResource("27_e"),
 "u": ExtResource("28_e"),
 "v": ExtResource("29_e"),

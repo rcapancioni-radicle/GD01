@@ -96,6 +96,78 @@ bddddddddddddddb
 .bbbbbbbbbbbbbb.
 """
 
+# Legacy zone: a hanging bulb in a brass cage (replaces the neon there).
+BULB = """
+.......aa.......
+.......aa.......
+......bbbb......
+.....bBBBBb.....
+....c.deed.c....
+....cdeffedc....
+....cdeffedc....
+....c.deed.c....
+.....c.dd.c.....
+......cccc......
+"""
+
+
+def boiler():
+    """The database of the legacy hall: a riveted copper boiler (48x80) on brass feet,
+    a sight glass with records rising, two gauges, a safety valve. Letter grid."""
+    import math
+    w, h = 48, 80
+    g = [["."] * w for _ in range(h)]
+    top, bottom, x0, x1 = 14, 72, 4, 43
+    for y in range(top, bottom):
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / (x1 - x0)
+            light = math.cos((t - 0.72) * math.pi * 0.95)       # lit from the right
+            k = max(0, min(4, int((light * 0.85 + 0.12) * 5)))
+            g[y][x] = "12345"[k]
+            if (y - top) % 18 in (0, 1):
+                g[y][x] = "yY"[(y - top) % 18 == 0] if light > 0.3 else "z"
+    for y in range(top - 9, top):                                  # dome
+        for x in range(x0, x1 + 1):
+            if ((x - 23.5) / 20) ** 2 + ((y - top) / 9) ** 2 <= 1:
+                t = (x - x0) / (x1 - x0)
+                light = math.cos((t - 0.72) * math.pi * 0.95)
+                g[y][x] = "zyyYY"[max(0, min(4, int((light * 0.85 + 0.12) * 5)))]
+    for y in range(0, top - 8):                                    # safety valve
+        for x in range(21, 27):
+            g[y][x] = "i" if x < 24 else "I"
+    for x in range(19, 29):
+        g[1][x] = "Y"
+    for y in range(28, 58):                                        # sight glass
+        for x in range(18, 30):
+            edge = x in (18, 29) or y in (28, 57)
+            g[y][x] = "Y" if edge else ("v" if (y + x // 3) % 7 else "V")
+    for y in range(32, 56, 6):
+        for x in range(20, 28):
+            g[y][x] = "p"                                          # records rising
+    for cx, cy in ((10, 22), (37, 22)):                            # gauges
+        for y in range(cy - 4, cy + 5):
+            for x in range(cx - 4, cx + 5):
+                d = math.hypot(x - cx, y - cy)
+                if d <= 4.4:
+                    g[y][x] = "o" if d > 3.4 else "p"
+        g[cy][cx] = "r"; g[cy - 1][cx + 1] = "r"; g[cy - 2][cx + 2] = "r"
+    for y in range(top, bottom, 18):                               # rivets
+        for x in range(x0 + 2, x1, 5):
+            g[y + 2][x] = "Y"
+    for y in range(bottom, h):                                     # brass feet and base
+        for x in range(x0 + 2, x1 - 1):
+            if y < bottom + 2 or x in range(x0 + 2, x0 + 8) or x in range(x1 - 7, x1 - 1):
+                g[y][x] = "y" if y == bottom else "z"
+    for y in range(h):                                             # outline
+        for x in range(w):
+            if g[y][x] == "." and any(0 <= x + dx < w and 0 <= y + dy < h and g[y + dy][x + dx] not in ".k"
+                                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                g[y][x] = "k"
+    return "\n".join("".join(r) for r in g)
+
+
+BOILER = boiler()
+
 TERMINAL = ["""
 ...aaaaaaaaaa...
 ...abbbbbbbbc...
@@ -634,6 +706,10 @@ PALETTES = {
     "monitor": dict(a="#4A505A", b="#2A2E36", c="#16181E", d="#1E5A70", e="#9FF0FF", f="#5CE08A", g="#5CE08A"),
     "filing": dict(a="#A4AAB2", b="#7A8088", c="#4E545C", d="#62686F", e="#D8DCE0", f="#E8E4D0"),
     "neon": dict(a="#303438", b="#50565E", c="#DCE6F2", d="#F4F8FF", e="#FFFFFF"),
+    "bulb": dict(a="#2A2420", b="#C69B3E", B="#8E6C28", c="#6B5020", d="#FFD27A", e="#FFE9B0", f="#FFFFFF"),
+    "boiler": {"1": "#4A2416", "2": "#7A3C20", "3": "#AD5F30", "4": "#C97A42", "5": "#E4A468",
+               "y": "#C69B3E", "Y": "#F0D584", "z": "#6B5020", "i": "#56605F", "I": "#7E8781",
+               "v": "#3D7364", "V": "#6BA88C", "p": "#E9DDBF", "o": "#C69B3E", "r": "#AF2318", "k": "#0E0A09"},
     "terminal": dict(a="#4A505A", b="#2A2E36", c="#16181E", d="#3A4250", e="#5A6272", f="#3A3F4A", g="#8A8F96",
                      h="#5CE08A", i="#38C8E0", r="#AF2318", w="#FFFFFF"),
     "cabinet": dict(a="#8A9098", b="#5A6068", c="#3A3F46", d="#4A5058", e="#A8AEB6", f="#2A2E34", o="#FF9A3C",
@@ -694,6 +770,8 @@ SHEETS = [
     ("assets/sprites/deco/monitor.png", "monitor", [MONITOR]),
     ("assets/sprites/deco/filing_cabinet.png", "filing", [FILING]),
     ("assets/sprites/deco/neon.png", "neon", [NEON]),
+    ("assets/sprites/deco/bulb.png", "bulb", [BULB]),
+    ("assets/sprites/deco/boiler.png", "boiler", [BOILER]),
     ("assets/sprites/deco/commit_terminal.png", "terminal", TERMINAL),
     ("assets/sprites/deco/cabinet.png", "cabinet", CABINET),
     ("assets/sprites/deco/elevator.png", "elevator", [ELEVATOR]),

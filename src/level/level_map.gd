@@ -53,6 +53,7 @@ const TILE_FLOOR_LEGACY := Vector2i(7, 2)
 const TILE_WALL_LEGACY := Vector2i(0, 3)
 const TILE_GIRDER := Vector2i(1, 3)
 const TILE_FLOOR_LEGACY_GRATE := Vector2i(2, 3)
+const TILE_LADDER_LEGACY := Vector2i(3, 3)
 const NO_TILE := Vector2i(-1, -1)
 
 ## Look-alike variants of a tile (same collision), picked per cell so long runs of
@@ -76,7 +77,8 @@ const THEME_TILES := {
 	&"datacenter": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
 	&"sales": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
 	&"warehouse": {"floor": TILE_FLOOR_WAREHOUSE, "wall": TILE_WALL_WAREHOUSE, "platform": TILE_RACK},
-	&"legacy": {"floor": TILE_FLOOR_LEGACY, "wall": TILE_WALL_LEGACY, "platform": TILE_GIRDER},
+	&"legacy": {"floor": TILE_FLOOR_LEGACY, "wall": TILE_WALL_LEGACY, "platform": TILE_GIRDER,
+		"ladder": TILE_LADDER_LEGACY},
 }
 
 var rows: PackedStringArray = []
@@ -218,7 +220,7 @@ func base_tile_for(cell: Vector2i) -> Vector2i:
 		"g":
 			return TILE_GLASS
 		"H":
-			return TILE_LADDER
+			return tiles.get("ladder", TILE_LADDER)
 		"r":
 			return TILE_ROOT
 	return NO_TILE

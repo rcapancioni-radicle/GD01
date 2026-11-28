@@ -1138,5 +1138,37 @@
         "loop": true
       }
     }
+  },
+  "bulb": {
+    "path": "res://assets/sprites/deco/bulb.png",
+    "frame_size": [
+      16,
+      10
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": true
+      }
+    }
+  },
+  "boiler": {
+    "path": "res://assets/sprites/deco/boiler.png",
+    "frame_size": [
+      48,
+      80
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": true
+      }
+    }
   }
 }
