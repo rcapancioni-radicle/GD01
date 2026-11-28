@@ -43,6 +43,8 @@ python3 tools/pixelart/figures.py >/dev/null
 # --- Enemies ---------------------------------------------------------------
 # --- Props, pickups, projectiles, boss effects: hand-drawn (tools/pixelart/props.py)
 python3 tools/pixelart/props.py >/dev/null
+# Radicle marks on the walls, one look per theme (tools/pixelart/brand_marks.py)
+python3 tools/pixelart/brand_marks.py >/dev/null
 
 # --- Tiles: hand-drawn 16x16 atlas (tools/pixelart/tiles.py) ------------------
 python3 tools/pixelart/tiles.py >/dev/null

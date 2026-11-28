@@ -1221,5 +1221,49 @@
         "loop": true
       }
     }
+  },
+  "brand_marks": {
+    "path": "res://assets/sprites/deco/brand_marks.png",
+    "frame_size": [
+      64,
+      32
+    ],
+    "animations": {
+      "lobby": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "office": {
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "archive": {
+        "frames": [
+          2
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "legacy": {
+        "frames": [
+          3
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "radicle": {
+        "frames": [
+          4
+        ],
+        "fps": 1,
+        "loop": false
+      }
+    }
   }
 }

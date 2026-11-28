@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EntityCatalog" load_steps=37 format=3]
+[gd_resource type="Resource" script_class="EntityCatalog" load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://src/data/entity_catalog.gd" id="1_catalog"]
 [ext_resource type="PackedScene" path="res://src/level/pickups/budget.tscn" id="2_e"]
@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" path="res://src/level/entities/boiler.tscn" id="40_boiler"]
 [ext_resource type="PackedScene" path="res://src/actors/enemies/legacy_keeper/legacy_keeper.tscn" id="41_legacy_keeper"]
 [ext_resource type="PackedScene" path="res://src/level/props/steam_vent.tscn" id="42_steam_vent"]
+[ext_resource type="PackedScene" path="res://src/level/entities/brand_mark.tscn" id="43_brand_mark"]
 
 [resource]
 script = ExtResource("1_catalog")
@@ -69,6 +70,7 @@ scenes = {
 "O": ExtResource("40_boiler"),
 "T": ExtResource("41_legacy_keeper"),
 "~": ExtResource("42_steam_vent"),
+"Z": ExtResource("43_brand_mark"),
 "p": ExtResource("27_e"),
 "u": ExtResource("28_e"),
 "v": ExtResource("29_e"),
