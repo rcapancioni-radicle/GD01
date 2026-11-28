@@ -12,6 +12,14 @@ extends Resource
 ## The click opens the page only in the web build (in the browser: a new tab); at a
 ## stand the desktop build must not leave the game. On = also on desktop.
 @export var contact_link_on_desktop: bool = false
+## Where the web game lives: challenge links point here when the page address is
+## unknown (desktop builds, tests). In the browser the current page is used.
+@export var game_url: String = "https://radicle.it/gioco/"
+## Contact page in the note a player forwards to their manager (tracked apart).
+@export var manager_contact_url: String = "https://radicle.it/contatti/?utm_source=gioco&utm_medium=manager&utm_campaign=gd01"
+## Sharing (challenge a colleague, tell your manager) exists in the web build; at a
+## stand it would only leave the game. On = also on desktop.
+@export var share_on_desktop: bool = false
 
 @export_group("Cabinet")
 ## Free play (events/booths): START works without inserting a coin.

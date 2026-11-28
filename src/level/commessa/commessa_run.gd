@@ -1,23 +1,31 @@
 class_name CommessaRun
 extends RefCounted
-## One commessa (COMMESSA mode): the seed decides the client's sector, the partner
-## waiting at the go-live and every chunk and module offer, so the daily challenge
-## is the same for everyone on the same day.
+## One commessa (COMMESSA mode): the seed decides the client's sector, the kind of
+## project, the partner waiting at the go-live and every chunk and module offer, so
+## the daily challenge (and a colleague's challenge link) is the same for everyone.
 
 const PHASES := 3
 const SALT_SETUP := 1
+const SALT_PROJECT := 2
 const SALT_CHUNKS := 10
 const SALT_OFFERS := 100
 
 var seed_value: int = 0
 var daily: bool = false
 var sector: CommessaSector
+var project: CommessaProject
 var boss_id: StringName = &""
 ## Chosen in the briefing ("pick two").
 var triangle: CommessaTriangle
 ## 0 = ANALISI, 1 = SVILUPPO, 2 = GO-LIVE.
 var phase: int = 0
 var modules: Array[StringName] = []
+## Measured for the project's goal: seconds left at the end of each phase, phases
+## finished without losing a life.
+var time_left_total: int = 0
+var clean_phases: int = 0
+## Score to beat when the commessa comes from a colleague's link (0 = none).
+var challenge_score: int = 0
 
 
 static func create(config: CommessaConfig, seed_value_: int, is_daily: bool) -> CommessaRun:
@@ -29,6 +37,8 @@ static func create(config: CommessaConfig, seed_value_: int, is_daily: bool) -> 
 	var bosses: Array = config.arena_chunks.keys()
 	bosses.sort()
 	run.boss_id = bosses[setup.randi_range(0, bosses.size() - 1)]
+	if not config.projects.is_empty():
+		run.project = config.projects[run.rng(SALT_PROJECT).randi_range(0, config.projects.size() - 1)]
 	return run
 
 
@@ -70,6 +80,18 @@ func module_offers(config: CommessaConfig) -> Array[CommessaModule]:
 func pick_module(m: CommessaModule) -> void:
 	modules.append(m.id)
 	GameManager.grant_upgrade(m.id)
+
+
+## The project's goal bonus (added before the triangle multiplies the score).
+func project_bonus() -> int:
+	return project.bonus(self) if project else 0
+
+
+## Bookkeeping at the end of a phase, for the project's goal.
+func finish_phase(seconds_left: int, lives_lost: int) -> void:
+	time_left_total += maxi(seconds_left, 0)
+	if lives_lost == 0:
+		clean_phases += 1
 
 
 func score_multiplier() -> float:

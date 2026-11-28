@@ -17,12 +17,19 @@ func _ready() -> void:
 		run = CommessaRun.create(CommessaConfig.default(), randi(), false)
 		GameManager.commessa = run
 	UiKit.background(self, "res://assets/backgrounds/skyline_far.png", Color(0.45, 0.45, 0.55))
-	var heading := tr("COMMESSA_DAILY_TITLE") % _date(run.seed_value) if run.daily else tr("COMMESSA_TITLE")
+	var heading := tr("COMMESSA_TITLE")
+	if run.challenge_score > 0:
+		heading = tr("COMMESSA_CHALLENGE_TITLE")
+	elif run.daily:
+		heading = tr("COMMESSA_DAILY_TITLE") % _date(run.seed_value)
 	UiKit.label(self, heading, Vector2(0, 8), Palette.RADICLE_RED, 16)
-	UiKit.label(self, tr("COMMESSA_CLIENT") % tr(run.sector.name_key), Vector2(0, 30), Palette.GOLD)
-	UiKit.label(self, tr(run.sector.brief_key), Vector2(0, 42))
-	UiKit.label(self, tr("COMMESSA_PHASES"), Vector2(0, 56), Palette.STEEL)
-	UiKit.label(self, tr("COMMESSA_GOLIVE") % tr("SELECT_%s_ROLE" % String(run.boss_id).to_upper()), Vector2(0, 68), Palette.STEEL)
+	UiKit.label(self, tr("COMMESSA_CLIENT") % tr(run.sector.name_key), Vector2(0, 25), Palette.GOLD)
+	UiKit.label(self, tr(run.sector.brief_key), Vector2(0, 34))
+	if run.project:
+		UiKit.label(self, tr("COMMESSA_PROJECT") % tr(run.project.name_key), Vector2(0, 46), Palette.GOLD)
+		UiKit.label(self, tr(run.project.goal_key), Vector2(0, 55))
+	UiKit.label(self, tr("COMMESSA_PHASES"), Vector2(0, 65), Palette.STEEL)
+	UiKit.label(self, tr("COMMESSA_GOLIVE") % tr("SELECT_%s_ROLE" % String(run.boss_id).to_upper()), Vector2(0, 74), Palette.STEEL)
 	UiKit.sprite(self, run.boss_id, Vector2(34, 150)).flip_h = true
 	UiKit.sprite(self, GameManager.client_skin, Vector2(350, 174), &"idle")
 	choice = CardChoice.new()
@@ -36,7 +43,9 @@ func _ready() -> void:
 	choice.index = 1
 	add_child(choice)
 	choice.picked.connect(_on_picked)
-	if run.daily:
+	if run.challenge_score > 0:
+		UiKit.label(self, tr("COMMESSA_TO_BEAT") % run.challenge_score, Vector2(0, 212), Palette.GOLD)
+	elif run.daily:
 		var best := SaveManager.daily_best(run.seed_value)
 		if best > 0:
 			UiKit.label(self, "%s %d" % [tr("COMMESSA_RESULTS_DAILY"), best], Vector2(0, 212), Palette.CYAN)

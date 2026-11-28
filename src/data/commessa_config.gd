@@ -13,6 +13,8 @@ static func default() -> CommessaConfig:
 	return load(PATH) as CommessaConfig
 
 @export var sectors: Array[CommessaSector] = []
+## Kinds of project, one picked by the seed (each with its own goal).
+@export var projects: Array[CommessaProject] = []
 @export var triangles: Array[CommessaTriangle] = []
 @export var modules: Array[CommessaModule] = []
 ## Chunk ids (file names without .txt).

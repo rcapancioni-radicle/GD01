@@ -22,6 +22,8 @@ func _ready() -> void:
 		if run.sector.id == &"logistics":
 			break
 		seed_value += 1
+	run.challenge_score = 30000   # as if from a colleague's link
+	GameManager.config.share_on_desktop = true   # show the share menu (this run only)
 	GameManager.commessa = run
 	var briefing: CommessaBriefing = BRIEFING.instantiate()
 	briefing.change_scene_on_choice = false

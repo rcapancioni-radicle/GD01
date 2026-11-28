@@ -10,7 +10,7 @@ const BLINK_TIME := 0.5
 const TELL_INTERVAL := 3.0
 const TELL_TIME := 1.0
 const ATTRACT_AFTER := 20.0
-enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT }
+enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT, CHALLENGE }
 
 ## Disabled by tests, which must not replace the running scene.
 @export var change_scene_on_start: bool = true
@@ -18,6 +18,8 @@ enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT }
 var _tell_turn: int = 0
 var _idle: float = 0.0
 var _menu: MenuList
+## Row kind of each menu row (a colleague's challenge adds a row on top).
+var _row_ids: Array[Row] = []
 var _options: OptionsPanel
 
 @onready var _hi_score: Label = %HiScore
@@ -44,16 +46,17 @@ func _ready() -> void:
 	_menu.position = Vector2(142, 100)
 	_menu.add_theme_constant_override(&"separation", 3)
 	add_child(_menu)
-	var rows: Array[Callable] = [
-		func() -> String: return tr("MENU_PLAY"),
-		func() -> String: return tr("MENU_COMMESSA"),
-		func() -> String: return tr("MENU_DAILY"),
-		func() -> String: return tr("MENU_HOW_TO"),
-		func() -> String: return tr("MENU_LEADERBOARD"),
-		func() -> String: return tr("MENU_OPTIONS"),
-	]
+	var rows: Array[Callable] = []
+	if not GameManager.pending_challenge.is_empty():
+		_add_row(rows, Row.CHALLENGE, func() -> String: return tr("MENU_CHALLENGE"))
+	_add_row(rows, Row.PLAY, func() -> String: return tr("MENU_PLAY"))
+	_add_row(rows, Row.COMMESSA, func() -> String: return tr("MENU_COMMESSA"))
+	_add_row(rows, Row.DAILY, func() -> String: return tr("MENU_DAILY"))
+	_add_row(rows, Row.HOW_TO, func() -> String: return tr("MENU_HOW_TO"))
+	_add_row(rows, Row.LEADERBOARD, func() -> String: return tr("MENU_LEADERBOARD"))
+	_add_row(rows, Row.OPTIONS, func() -> String: return tr("MENU_OPTIONS"))
 	if not OS.has_feature("web"):
-		rows.append(func() -> String: return tr("MENU_QUIT"))
+		_add_row(rows, Row.QUIT, func() -> String: return tr("MENU_QUIT"))
 	_menu.set_rows(rows)
 	_menu.chosen.connect(_on_chosen)
 	_options = OptionsPanel.new()
@@ -97,6 +100,11 @@ func _notification(what: int) -> void:
 		_refresh_texts()
 
 
+func _add_row(rows: Array[Callable], id: Row, text: Callable) -> void:
+	rows.append(text)
+	_row_ids.append(id)
+
+
 func menu() -> MenuList:
 	return _menu
 
@@ -123,19 +131,27 @@ func _start_run(skin: StringName) -> void:
 		SceneLoader.change_scene(Scenes.LEVEL_1)
 
 
-## COMMESSA mode: a new random commessa, or today's challenge (same for everyone).
-func _start_commessa(skin: StringName, daily: bool) -> void:
+## COMMESSA mode: a new random commessa, today's challenge (same for everyone) or
+## a colleague's challenge from a shared link (same commessa, a score to beat).
+func _start_commessa(skin: StringName, daily: bool, challenge: Dictionary = {}) -> void:
 	if not GameManager.new_game():
 		return
 	var seed_value := CommessaRun.daily_seed() if daily else randi()
+	if not challenge.is_empty():
+		seed_value = int(challenge["seed"])
 	GameManager.commessa = CommessaRun.create(CommessaConfig.default(), seed_value, daily)
+	if not challenge.is_empty():
+		GameManager.commessa.challenge_score = maxi(int(challenge["score"]), 1)
+		GameManager.pending_challenge = {}
 	(_client if skin == &"client" else _client_f).play(&"attack")
 	if change_scene_on_start:
 		SceneLoader.change_scene(Scenes.COMMESSA_BRIEFING)
 
 
 func _on_chosen(row: int) -> void:
-	match row:
+	match _row_ids[row]:
+		Row.CHALLENGE:
+			_try_start(_start_commessa.bind(false, GameManager.pending_challenge.duplicate()))
 		Row.PLAY:
 			_try_start(_start_run)
 		Row.COMMESSA:

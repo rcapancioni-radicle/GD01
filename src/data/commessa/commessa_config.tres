@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="CommessaConfig" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="CommessaConfig" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://src/data/commessa_config.gd" id="1_config"]
 [ext_resource type="Script" path="res://src/data/commessa_sector.gd" id="2_sector"]
 [ext_resource type="Script" path="res://src/data/commessa_triangle.gd" id="3_triangle"]
 [ext_resource type="Script" path="res://src/data/commessa_module.gd" id="4_module"]
+[ext_resource type="Script" path="res://src/data/commessa_project.gd" id="5_project"]
 
 [sub_resource type="Resource" id="Sector_1"]
 script = ExtResource("2_sector")
@@ -112,9 +113,37 @@ name_key = "MOD_CLOUD"
 desc_key = "MOD_CLOUD_DESC"
 max_picks = 0
 
+[sub_resource type="Resource" id="Project_15"]
+script = ExtResource("5_project")
+id = &"low_code"
+name_key = "PROJ_LOW_CODE"
+goal_key = "PROJ_LOW_CODE_GOAL"
+result_key = "PROJ_LOW_CODE_RESULT"
+goal = 0
+points_per_unit = 40
+
+[sub_resource type="Resource" id="Project_16"]
+script = ExtResource("5_project")
+id = &"cloud_erp"
+name_key = "PROJ_CLOUD_ERP"
+goal_key = "PROJ_CLOUD_ERP_GOAL"
+result_key = "PROJ_CLOUD_ERP_RESULT"
+goal = 1
+points_per_unit = 4000
+
+[sub_resource type="Resource" id="Project_17"]
+script = ExtResource("5_project")
+id = &"cloud_migration"
+name_key = "PROJ_MIGRATION"
+goal_key = "PROJ_MIGRATION_GOAL"
+result_key = "PROJ_MIGRATION_RESULT"
+goal = 2
+points_per_unit = 120
+
 [resource]
 script = ExtResource("1_config")
 sectors = Array[ExtResource("2_sector")]([SubResource("Sector_1"), SubResource("Sector_2"), SubResource("Sector_3")])
+projects = Array[ExtResource("5_project")]([SubResource("Project_15"), SubResource("Project_16"), SubResource("Project_17")])
 triangles = Array[ExtResource("3_triangle")]([SubResource("Triangle_4"), SubResource("Triangle_5"), SubResource("Triangle_6")])
 modules = Array[ExtResource("4_module")]([SubResource("Module_7"), SubResource("Module_8"), SubResource("Module_9"), SubResource("Module_10"), SubResource("Module_11"), SubResource("Module_12"), SubResource("Module_13"), SubResource("Module_14")])
 start_chunks = Array[String](["start_lobby"])

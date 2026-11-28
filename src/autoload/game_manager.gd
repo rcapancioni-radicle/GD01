@@ -39,6 +39,9 @@ var attract_mode: bool = false
 var defeated_bosses: Array[StringName] = []
 ## The COMMESSA mode run in progress (null in the arcade story).
 var commessa: CommessaRun = null
+## A colleague's challenge from the web page address ({"seed", "score"}), offered
+## on the title until it is played.
+var pending_challenge: Dictionary = {}
 
 
 ## "SOFTWARE GESTIONALI - RADICLE.IT": claim and website for on-screen credits.
@@ -57,6 +60,7 @@ func _ready() -> void:
 		config = load(CONFIG_PATH) as GameConfig
 	if touch_assist == null:
 		touch_assist = load(TOUCH_ASSIST_PATH) as TouchAssist
+	pending_challenge = Share.challenge_from_page()
 	reset_run()
 
 

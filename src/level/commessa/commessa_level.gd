@@ -8,6 +8,7 @@ var config: CommessaConfig = CommessaConfig.default()
 var run: CommessaRun
 var module_select: ModuleSelect
 var results: CommessaResults
+var _lives_lost: int = 0
 
 
 func _ready() -> void:
@@ -22,6 +23,17 @@ func _ready() -> void:
 	tally_title_key = "COMMESSA_TALLY_%d" % (run.phase + 1)
 	super._ready()
 	EventBus.banner_requested.emit(tr("COMMESSA_PHASE_%d" % (run.phase + 1)))
+
+
+func _on_player_died() -> void:
+	_lives_lost += 1
+	super._on_player_died()
+
+
+func complete() -> void:
+	if not completed:
+		run.finish_phase(int(time_left), _lives_lost)
+	super.complete()
 
 
 func _after_tally() -> void:
@@ -48,14 +60,17 @@ func _on_module_chosen(module: CommessaModule) -> void:
 		SceneLoader.change_scene(Scenes.COMMESSA)
 
 
-## The go-live is done: the triangle multiplies the score, the bests are saved.
+## The go-live is done: the project's goal adds its bonus, the triangle multiplies
+## the score, the bests are saved.
 func show_results() -> CommessaResults:
+	var goal := run.project_bonus()
+	GameManager.add_score(goal)
 	var base := GameManager.score
 	var bonus := roundi(base * (run.score_multiplier() - 1.0))
 	GameManager.add_score(bonus)
 	var saved := SaveManager.record_commessa(GameManager.score, run.seed_value if run.daily else 0)
 	results = CommessaResults.new()
-	results.setup(run, base, bonus, saved)
+	results.setup(run, base, bonus, saved, goal)
 	add_child(results)
 	results.closed.connect(_on_results_closed)
 	return results
