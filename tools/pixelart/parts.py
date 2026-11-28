@@ -580,53 +580,13 @@ sSSlsSSSSSL
 ...ssSSSs..
 """
 
-# Character faces for the heroic head (same 11x10 box, light from the right, 3/4 view
-# facing right). Brows in the hair colour over two dark pupils (no eye white: at this
-# size it read as "a white stripe in front of the eyes"), the ear on the back side,
-# the light only on cheekbone and nose, a shadow under the nose, the mouth, a drawn jaw. Play-tested: "the faces could be more refined and
-# characteristic".
-HERO_FACES = {
-    # Men: square jaw, straight brows.
-    "square": """
-...SSSSSS..
-..SSSSSSSS.
-.SSSSSSSSSl
-.sSSShhShhS
-sSSSSSeSSeS
-ssSSSSSSSlS
-sSlsSSSSSSl
-.sSSSSSSss.
-.sSSSSSmmS.
-..ssSSSSSs.
-""",
-    # Women: rounder cheek and chin, finer brows, red lips.
-    "soft": """
-...SSSSSS..
-..SSSSSSSS.
-.SSSSSSSSSl
-.sSSSShhShS
-sSSSSSeSSeS
-ssSSSSSSSlS
-sSlsSSSSSlS
-.sSSSSSSsS.
-..sSSSSmmS.
-...ssSSSs..
-""",
-    # Seniority: heavier brows and expression lines.
-    "old": """
-...SSSSSS..
-..SSSSSSSS.
-.SSSSSSSSSl
-.sSSShhhhhS
-sSSSSSeSSeS
-ssSSSsSSSlS
-sSlsSsSSSSl
-.sSSSsSSss.
-.sSSSSsmmS.
-..ssSSSSSs.
-""",
-}
-HERO_FACES["default"] = HERO_FACE
+# The heroic face, as approved at first, with one fix: no eye white (at this size the
+# light pixel beside the pupil read as "a white stripe in front of the eyes"). A redraw
+# with brows and ears read as disfigured: this face stays, variants come from hair,
+# lips and accessories.
+_FACE = HERO_FACE.replace("sSSSSSSoeSe", "sSSSSSSSeSe")
+HERO_FACES = {"square": _FACE, "soft": _FACE, "old": _FACE}
+HERO_FACES["default"] = _FACE
 
 HERO_HAIR = {
     # Short, side-parted, swept back: a sharper silhouette than "short".
