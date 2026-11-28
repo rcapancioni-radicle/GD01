@@ -659,7 +659,7 @@ hh.........
 # Ponytail and bun over the heroic head: same art, offsets for the smaller face.
 HERO_HAIR_EXTRA = {
     "ponytail": (HAIR_EXTRA["ponytail"][0], -4, 0),
-    "bun": (HAIR_EXTRA["bun"][0], 1, -3),
+    "bun": (HAIR_EXTRA["bun"][0], -3, -4),   # at the back of the head, so it shows
 }
 
 HERO_TORSO_BACK = """

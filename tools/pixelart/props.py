@@ -703,22 +703,23 @@ abbbbbbbbbbbzzbbzzbbffbbbbbbbbbc
 ................................
 ................................
 """
-CALL_F = CALL.replace("abxXXXXXXXXXXhhhhhXXXXXXXXXXXxbc", "abxXXXXXXXXXXhhhhhXXXXXXXXXXXxbc").replace(
-    "abxXXXXXXXkhHssSSSSSkXXXXXXXXxbc", "abxXXXXXXXhhHssSSSSSkXXXXXXXXxbc").replace(
-    "abxXXXXXXXkhsSSSSSSSkXXXXXXXXxbc", "abxXXXXXXhHhsSSSSSSSkXXXXXXXXxbc").replace(
-    "abxXXXXXXXkssSeSSeSSkXXXXXXXXxbc", "abxXXXXXXhHssSeSSeSSkXXXXXXXXxbc").replace(
-    "abxXXXXXXXXsSSSSSSSlXXXXXXXXXxbc", "abxXXXXXXhHsSSSSSSSlXXXXXXXXXxbc").replace(
-    "abxXXXXXXXXsSSSSSSSlkXXXXXXXXxbc", "abxXXXXXXhHHsSSSSSSlkXXXXXXXXxbc").replace(
-    "abxXXXXXXXXXsSSmmSSkkXXXXXXXXxbc", "abxXXXXXXXhHHsSmmSSkkXXXXXXXXxbc").replace(
-    "abxXXXXXXjjjjjwtwjjjjjXXXXXXXxbc", "abxXXXXXXjjjjjwwwjjjjjXXXXXXXxbc").replace(
-    "abxXXXXXjjjjjjwtwjjjjjjXXXXXXxbc", "abxXXXXXjjjjjjwwwjjjjjjXXXXXXxbc").replace(
-    "abxXXXXjjjjjjjwTwjjjjjjjXXXXXxbc", "abxXXXXjjjjjjjjwjjjjjjjjXXXXXxbc").replace(
-    "abxXXXXjjjjjjjjtjjjjjjjjXXXXXxbc", "abxXXXXjjjjjjjjjjjjjjjjjXXXXXxbc")
+# The woman in the call: shoulder-length auburn hair framing the face, bangs, red lips
+# (play-tested: with short brown hair she read as a man).
+def _call_f():
+    rows = CALL.strip("\n").split("\n")
+    new = {8: 'XXXXXXXXhhhhhhhhhXXXXXXXXX', 9: 'XXXXXXXhHHHHHHHHHhXXXXXXXX', 10: 'XXXXXXhHHiiHHHiiHHhXXXXXXX', 11: 'XXXXXXhHHsSSSSSSHHhXXXXXXX', 12: 'XXXXXXhHsSSSSSSSSHhXXXXXXX', 13: 'XXXXXXhHsSSeSSeSSHhXXXXXXX', 14: 'XXXXXXhHsSSSSSSSlHhXXXXXXX', 15: 'XXXXXXhHHsSSSSSSHHhXXXXXXX', 16: 'XXXXXXhHHHsSmmSSHHhXXXXXXX', 17: 'XXXXXXhHHHsSSSSHHHhXXXXXXX', 18: 'XXXXXXhHHXXsSSsXXHhXXXXXXX', 19: 'XXXXXXhHjjjwwwjjjHhXXXXXXX', 20: 'XXXXXjhHjjjwwwjjjHhjXXXXXX'}
+    for y, content in new.items():
+        assert len(content) == 26, (y, len(content))
+        rows[y] = "abx" + content + "xbc"
+    return "\n" + "\n".join(rows) + "\n"
+
+
+CALL_F = _call_f()
 CALL_BASE = dict(a="#4A505A", b="#1E2226", c="#101216", r="#FF5A4A", y="#F2C230", g="#5CE08A",
                  h="#2A1E16", H="#3B2F2A", i="#56463E", s="#A8643E", S="#DC9A70", l="#F0BC90", e="#2A1410",
                  m="#A8584A", k="#141418", j="#5A5F66", w="#EEF2F6", t="#C8A040", T="#8A6A1E",
                  z="#8A96A8", f="#AF2318")
-CALL_F_BASE = dict(CALL_BASE, h="#3E2412", H="#6B4A2A", i="#8A6440", m="#B8404A", j="#44484F")
+CALL_F_BASE = dict(CALL_BASE, h="#5A1A0E", H="#A0401E", i="#D06A34", m="#B8303A", j="#5C2C4E")
 SCREEN = [dict(x="#2A5A90", X="#3A6EA5"), dict(x="#3A6EA5", X="#4A80BA")]
 
 PALETTES = {

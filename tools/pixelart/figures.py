@@ -472,6 +472,9 @@ SUIT_GREY = ramp("#2A2D33", "#44484F", "#5E636C", "#7C828C")
 SUIT_GREEN = ramp("#232B22", "#38453A", "#4E5E4E", "#6A7C68")
 DARK_PANTS = ramp("#1A1C20", "#2A2D33", "#3E424A")
 TIGHTS = ramp("#16161C", "#24242C", "#34343E")
+# Sheer tights: the legs read as legs under a skirt (at 32x48 dark tights made the
+# women look like their colleagues in trousers; play-tested: "I see no women").
+SHEER = ramp("#80564A", "#B0806E", "#D4A490")
 JEANS = ramp("#1E2E48", "#30486E", "#46628E")
 
 
@@ -519,16 +522,17 @@ CAST = {
                         prop=["#0E0A0C", "#2A2026", "#3E3038", "#5A4652"], accent=["#7E170F", "#C8301E"],
                         paper=["#6E5A3A", "#E9DDBF", "#3A2C1E"])),
     "micromanager_f": person(
-        "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", torso="blazer_f", hair="bob",
+        "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", torso="blazer_f", hair="long",
         skirt="short", prop="clipboard",
-        palette=palette(skin=SKIN, hair=ramp("#0C0A0A", "#1E1A18", "#342E2A", "#4A4240"), lips=["#B8404A"],
-                        coat=SUIT_GREY, shirt=WHITE_SHIRT, skirt=ramp("#22252A", "#383C42", "#50555C"),
-                        pants=TIGHTS)),
+        palette=palette(skin=SKIN, hair=ramp("#4A140C", "#7E2814", "#A8401E", "#CC6232"), lips=["#B8303A"],
+                        coat=ramp("#24101E", "#3E1C34", "#5C2C4E", "#80446E"), shirt=WHITE_SHIRT,
+                        skirt=ramp("#24101E", "#3E1C34", "#5C2C4E"), pants=SHEER)),
     "excel_keeper_f": person(
         "assets/sprites/enemies/excel_keeper_f.png", KEEPER_POSES, body="heroic", torso="blazer_f", hair="long",
-        prop="sheet_big",
+        skirt="short", prop="sheet_big",
         palette=palette(skin=SKIN, hair=ramp("#7A5A2A", "#B08A48", "#D2AE66", "#EED08A"), lips=["#B8404A"],
-                        coat=SUIT_GREEN, shirt=WHITE_SHIRT, pants=DARK_PANTS)),
+                        coat=SUIT_GREEN, shirt=WHITE_SHIRT, skirt=ramp("#232B22", "#38453A", "#4E5E4E"),
+                        pants=SHEER)),
     "micromanager_senior": person(
         "assets/sprites/enemies/micromanager_senior.png", MICRO_POSES, body="heroic", torso="suit", hair="tied",
         prop="clipboard",
@@ -536,7 +540,7 @@ CAST = {
         palette=palette(skin=SKIN, hair=ramp("#6E6E72", "#A2A2A8", "#C4C4CA", "#E2E2E6"), lips=["#A8384A"],
                         coat=ramp("#16171B", "#26282E", "#383B44", "#50545E"), shirt=WHITE_SHIRT,
                         tie=ramp("#4E2468", "#7A3FA0"), skirt=ramp("#121316", "#1E2024", "#2E3036"),
-                        pants=TIGHTS)),
+                        pants=SHEER)),
     # Training dummy: a cardboard cut-out of a manager.
     "training_dummy": person(
         "assets/sprites/props/training_dummy.png", ["idle0"], body="heroic", kind="dummy", torso="suit", hair="short",
