@@ -320,6 +320,52 @@ def zone_a():
     return [x * g for x, g in zip(song, smooth)]
 
 
+def legacy_theme():
+    """The Legacy machine hall: D minor, 84 bpm, a machine ostinato (3+3+2 bass on a
+    brassy saw), metal clanks on the off-beats, a horn-like march on top. Same family
+    as zone A (minor, march), heavier and slower: the old machinery."""
+    bpm = 84
+    chords = {"Dm": "D2", "Gm": "G1", "Bb": "A#1", "A": "A1", "F": "F1", "C": "C2"}
+    intro = ["Dm", "Dm", "Bb", "A"]
+    part_a = ["Dm", "Gm", "Bb", "A", "Dm", "Gm", "A", "A"]
+    part_b = ["Bb", "F", "Gm", "A", "Bb", "F", "Gm", "A"]
+    form = [("intro", intro), ("a", part_a), ("b", part_b)]
+    horn_a = [
+        [("D4", 2), ("F4", 1), ("A4", 1)], [("G4", 1.5), ("A#4", 0.5), ("A4", 1), ("G4", 1)],
+        [("F4", 1.5), ("D4", 0.5), ("F4", 1), ("A#4", 1)], [("A4", 3), ("C#5", 1)],
+        [("D5", 2), ("C5", 1), ("A4", 1)], [("A#4", 1.5), ("A4", 0.5), ("G4", 1), ("D4", 1)],
+        [("E4", 1), ("G4", 1), ("C#5", 1), ("E5", 1)], [("D5", 2), ("C#5", 2)],
+    ]
+    horn_b = [
+        [("F4", 1), ("A#4", 1), ("D5", 2)], [("C5", 1.5), ("A4", 0.5), ("F4", 2)],
+        [("G4", 1), ("A#4", 1), ("D5", 1), ("G5", 1)], [("E5", 2), ("C#5", 1), ("A4", 1)],
+        [("A#4", 1), ("D5", 1), ("F5", 2)], [("E5", 1.5), ("C5", 0.5), ("A4", 2)],
+        [("G4", 1), ("A#4", 1), ("D5", 1), ("F5", 1)], [("E5", 2), ("A4", 2)],
+    ]
+    bass, horn, clank, engine = [], [], [], []
+    for section, prog in form:
+        for i, chord in enumerate(prog):
+            root = chords[chord]
+            up = octave_up(root)
+            bass += [(root, 0.75), (root, 0.75), (up, 0.5), (root, 0.75), (root, 0.75), (up, 0.5)]
+            if section == "a":
+                horn += horn_a[i]
+            elif section == "b":
+                horn += horn_b[i]
+            else:
+                horn += [("-", 4)]
+            # Engine: kick on the 3+3+2 pulse; clank: metal hits on the off-beats.
+            engine += [("K", 0.75), ("K", 0.75), ("-", 0.5), ("K", 0.75), ("K", 0.75), ("S", 0.5)]
+            clank += [("-", 0.5), ("H", 0.5)] * 4 if section != "intro" else [("-", 1), ("H", 1)] * 2
+    song = mix(render_channel(bass, bpm, "saw", volume=0.32, legato=0.8),
+               render_channel(horn, bpm, "square", duty=0.5, volume=0.17, legato=0.95),
+               render_channel(engine, bpm, "noise", volume=0.2),
+               render_channel(clank, bpm, "noise", volume=0.22, noise_seed=11))
+    bar_samples = int(4 * 60.0 / bpm * RATE)
+    fade_in = len(intro) * bar_samples
+    return [x * (0.45 + 0.55 * min(1.0, i / max(1, fade_in))) for i, x in enumerate(song)]
+
+
 def music():
     tracks = {}
     # Title: slow, epic march in A minor (Am - F - C - G), 100 bpm, 8 bars.
@@ -353,6 +399,7 @@ def music():
     tracks["radicle"] = mix(render_channel(bass, 120, "triangle", volume=0.45),
                             render_channel(lead, 120, "square", duty=0.5, volume=0.18),
                             render_channel(drums, 120, "noise", volume=0.16))
+    tracks["legacy"] = legacy_theme()
     tracks["boss"] = boss_theme()
     tracks["finale"] = finale_theme()
     return tracks

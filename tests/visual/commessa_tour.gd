@@ -19,7 +19,7 @@ func _ready() -> void:
 	var seed_value := 1
 	while true:
 		run = CommessaRun.create(CONFIG, seed_value, true)
-		if run.sector.id == &"logistics":
+		if run.sector.id == &"logistics" and run.project.id == &"cloud_migration":
 			break
 		seed_value += 1
 	run.challenge_score = 30000   # as if from a colleague's link

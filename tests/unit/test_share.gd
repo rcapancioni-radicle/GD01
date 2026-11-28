@@ -80,3 +80,13 @@ func test_project_goals() -> void:
 			CommessaProject.Goal.DATA_PERCENT:
 				assert_eq(run.project_bonus(), GameManager.records_percent() * p.points_per_unit)
 		assert_gt(p.points_per_unit, 0, "%s pays" % p.id)
+
+
+func test_a_cloud_migration_starts_in_the_legacy_hall() -> void:
+	var run := CommessaRun.create(CONFIG, 1, false)
+	for p in CONFIG.projects:
+		if p.id == &"cloud_migration":
+			run.project = p
+	assert_eq(run.phase_theme(), &"legacy", "ANALISI in the old system")
+	run.phase = 1
+	assert_eq(run.phase_theme(), run.sector.phase_themes[1], "then the client's own rooms")

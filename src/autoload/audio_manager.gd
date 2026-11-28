@@ -24,6 +24,7 @@ const SFX_IDS: Array[StringName] = [
 const MUSIC_FILES: Dictionary[StringName, String] = {
 	&"title": "title.wav",
 	&"zone_a": "zone_a.wav",
+	&"legacy": "legacy.wav",
 	&"radicle": "radicle.wav",
 	&"boss": "boss.wav",
 	&"finale": "finale.wav",

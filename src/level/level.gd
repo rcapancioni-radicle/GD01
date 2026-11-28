@@ -21,7 +21,7 @@ const THEME_LOOK := {
 	&"lobby": {"ambient": Color(0.88, 0.86, 0.84), "backdrop": &"wall_lobby", "music": &"zone_a"},
 	&"office": {"ambient": Color(0.86, 0.9, 1.0), "backdrop": &"windows_office", "music": &"zone_a"},
 	&"archive": {"ambient": Color(0.9, 0.84, 0.76), "backdrop": &"wall_archive", "music": &"zone_a"},
-	&"legacy": {"ambient": Color(0.94, 0.88, 0.82), "backdrop": &"wall_legacy", "music": &"zone_a"},
+	&"legacy": {"ambient": Color(0.94, 0.88, 0.82), "backdrop": &"wall_legacy", "music": &"legacy"},
 	&"radicle": {"ambient": Color(0.86, 0.86, 0.96), "backdrop": &"wall_radicle", "music": &"radicle"},
 	&"datacenter": {"ambient": Color(0.72, 0.82, 0.96), "backdrop": &"wall_radicle", "music": &"radicle"},
 	&"sales": {"ambient": Color(0.88, 0.8, 0.7), "backdrop": &"windows_office", "music": &"radicle"},

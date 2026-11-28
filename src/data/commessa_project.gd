@@ -15,6 +15,9 @@ enum Goal { TIME_LEFT, CLEAN_PHASES, DATA_PERCENT }
 @export var goal: Goal = Goal.TIME_LEFT
 ## Bonus per second left / clean phase / percent of data migrated.
 @export var points_per_unit: int = 0
+## Theme of the first phase (ANALISI) instead of the sector's: a cloud migration
+## starts in the legacy machine hall. Empty = the sector's theme.
+@export var first_phase_theme: StringName = &""
 
 
 ## What the goal measures for this run (seconds, phases or percent).

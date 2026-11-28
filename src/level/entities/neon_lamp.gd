@@ -13,7 +13,7 @@ var _next_blink: float = 1.0
 func _ready() -> void:
 	sheet_id = &"bulb" if bulb else &"neon"
 	light_color = Color("#FFC870") if bulb else Color("#DDE8FF")
-	light_energy = 1.0
+	light_energy = 0.75 if bulb else 1.0
 	light_radius = 96.0 if bulb else 110.0
 	light_offset = Vector2(0, 56)
 	decor = false            # a light source, not furniture

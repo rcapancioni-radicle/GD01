@@ -139,6 +139,7 @@ goal_key = "PROJ_MIGRATION_GOAL"
 result_key = "PROJ_MIGRATION_RESULT"
 goal = 2
 points_per_unit = 120
+first_phase_theme = &"legacy"
 
 [resource]
 script = ExtResource("1_config")

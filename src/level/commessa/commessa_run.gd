@@ -59,6 +59,8 @@ func is_last_phase() -> bool:
 
 
 func phase_theme() -> StringName:
+	if phase == 0 and project and project.first_phase_theme != &"":
+		return project.first_phase_theme
 	return sector.phase_themes[mini(phase, sector.phase_themes.size() - 1)]
 
 
