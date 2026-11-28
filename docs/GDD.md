@@ -484,12 +484,15 @@ Confronto con Black Tiger: tecnica corretta (contorno, luce da destra, 3-4 toni)
     "HAI UN MINUTO?" è il dito alzato, la presa un affondo a mano aperta (dentro la sua hitbox);
   - **Custode dell'Excel** (e variante): avanza **riparandosi dietro un foglio Excel gigante**, lo alza sopra la
     testa prima del lancio, poi lo scaglia in affondo.
-- Restano allo schema `classic`: Manager in Call (è una finestra video), icone della Silicon Valley, sagoma di prova.
+- **Tutto il cast a figura intera** usa lo schema eroico, comprese le icone della Silicon Valley e la sagoma di prova
+  (busti convertiti da `parts.heroize_torso`: due righe in meno, spalle più larghe). Resta a parte solo il Manager in
+  Call, che è una finestra di videochiamata.
 - **Boss** (`tools/pixelart/bosses.py`): **volti invariati pixel per pixel** (la somiglianza resta quella approvata),
   corpo eroico (spalle ~1,4 volte la testa, busto a V, arti più robusti, guardia). Da 5 a **10 pose**, stesso layout
   per i due soci: `cast` (braccia al cielo: `node_modules`, DEPLOY 3-2-1, pioggia di fatture), `slam` (DROP TABLE,
-  onda del DEPLOY), `pull` ("la logica sta nel DB"), `special` (Angelo: hotfix al portatile; Roberto: il panino del
-  pranzo di lavoro), `offer` (sconfitto: la mano tesa).
+  onda del DEPLOY), `pull` ("la logica sta nel DB"), `special` (Angelo: hotfix al portatile aperto davanti al petto;
+  Roberto: un trancio di pizza portato alla bocca, il pranzo di lavoro), `offer` (sconfitto: la mano tesa).
+  In **SCEGLI IL TUO AVVERSARIO** i soci sono ritratti in posa `tell` (la sfida); quello già battuto con la mano tesa.
 
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).

@@ -97,7 +97,9 @@ func _card(id: StringName, at: Vector2) -> PanelContainer:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(box)
 	var portrait := TextureRect.new()
-	portrait.texture = SpriteSheets.get_frames(id).get_frame_texture(&"idle", 0)
+	# The challenge (pointing at you) or, once beaten, the hand offered.
+	var pose := &"offer" if GameManager.is_boss_defeated(id) else &"tell"
+	portrait.texture = SpriteSheets.get_frames(id).get_frame_texture(pose, 0)
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	portrait.custom_minimum_size = Vector2(128, 96)
 	box.add_child(portrait)

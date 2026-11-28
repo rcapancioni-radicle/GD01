@@ -209,14 +209,14 @@ BODIES = {
                     torso_back=parts.TORSO_BACK, head_back=parts.HEAD_BACK,
                     arm_r=(2.1, 1.9), leg_r=(2.7, 2.3), hand_r=1.6, back_shoulder_y=18.0, back_hip_y=31.0, back_shoulders_x=(10.5, 21.0),
                     skirt=parts.SKIRT, skirt_xy=(parts.TORSO_X - 1, 29), hair_extra=parts.HAIR_EXTRA,
-                    glasses=parts.GLASSES),
+                    glasses=parts.GLASSES, beard=parts.BEARD, skirt_long=parts.SKIRT_LONG),
     "heroic": dict(poses=HERO_POSES, shoulders=(HERO_SHOULDER_B, HERO_SHOULDER_F), hips=(HERO_HIP_B, HERO_HIP_F),
                    face=parts.HERO_FACE, face_xy=(parts.HERO_FACE_X, parts.HERO_FACE_Y), hair=parts.HERO_HAIR,
                    torso=parts.HERO_TORSO, torso_xy=(parts.HERO_TORSO_X, parts.HERO_TORSO_Y),
                    torso_back=parts.HERO_TORSO_BACK, head_back=parts.HERO_HEAD_BACK,
                    arm_r=(2.4, 2.1), leg_r=(3.0, 2.5), hand_r=1.9, back_shoulder_y=16.5, back_hip_y=27.5, back_shoulders_x=(9.5, 22.0),
                    skirt=parts.HERO_SKIRT, skirt_xy=(parts.HERO_TORSO_X, 26), hair_extra=parts.HERO_HAIR_EXTRA,
-                   glasses=parts.HERO_GLASSES),
+                   glasses=parts.HERO_GLASSES, beard=parts.HERO_BEARD, skirt_long=parts.HERO_SKIRT_LONG),
 }
 
 
@@ -300,7 +300,7 @@ def draw_head(cv, spec, x, y, wear_glasses):
         cv.stamp(extra[0], x + extra[1], y + extra[2])
     cv.stamp(hair, x + hdx, y + hdy)
     if spec.get("beard"):
-        art, bdx, bdy = parts.BEARD[spec["beard"]]
+        art, bdx, bdy = body["beard"][spec["beard"]]
         cv.stamp(art, x + bdx, y + bdy)
     if wear_glasses:
         art, gdx, gdy = body["glasses"][spec["glasses"]]
@@ -347,7 +347,7 @@ def compose(spec, pose_name):
     draw_leg(cv, spec, hf, fk, fa, fs, 0)
     if spec.get("skirt"):
         skx, sky = body["skirt_xy"]
-        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
+        cv.stamp(body["skirt_long"] if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
                  remap=skirt_remap(spec))
     tx, ty = body["torso_xy"]
     cv.stamp(body["torso"][spec["torso"]], tx, ty + dy,
@@ -386,7 +386,7 @@ def compose_back(cv, spec, alt):
         cv.stamp("bbbbb\nbBBbb\nbbbbb", fx - 2, fy + 1)
     if spec.get("skirt"):
         skx, sky = body["skirt_xy"]
-        cv.stamp(parts.SKIRT_LONG if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
+        cv.stamp(body["skirt_long"] if spec["skirt"] == "long" else body["skirt"], skx, sky + dy,
                  remap=skirt_remap(spec))
     tx, ty = body["torso_xy"]
     fx, fy = body["face_xy"]
@@ -526,42 +526,42 @@ CAST = {
                         pants=TIGHTS)),
     # Training dummy: a cardboard cut-out of a manager.
     "training_dummy": person(
-        "assets/sprites/props/training_dummy.png", ["idle0"], kind="dummy", torso="suit", hair="short",
+        "assets/sprites/props/training_dummy.png", ["idle0"], body="heroic", kind="dummy", torso="suit", hair="short",
         palette=palette(skin=SKIN, hair=ramp("#1C1410", "#3B2F2A", "#56463E", "#6E5A50"), coat=SUIT_GREY,
                         shirt=WHITE_SHIRT, tie=ramp("#8A6A1E", "#D2A840"), pants=DARK_PANTS)),
     # Silicon Valley icons (unnamed homages): frozen, idle0, idle1.
     "visionary": person(
-        "assets/sprites/npc/visionary.png", None, kind="npc", torso="sweater", hair="short", beard="full",
+        "assets/sprites/npc/visionary.png", None, body="heroic", kind="npc", torso="sweater", hair="short", beard="full",
         glasses="round",
         palette=palette(skin=SKIN, hair=ramp("#1A1A1A", "#303030", "#484848", "#5E5E5E"),
                         coat=ramp("#060606", "#141414", "#242424", "#343434"), pants=JEANS)),
     "hoodie_founder": person(
-        "assets/sprites/npc/hoodie_founder.png", None, kind="npc", torso="hoodie", hair="short",
+        "assets/sprites/npc/hoodie_founder.png", None, body="heroic", kind="npc", torso="hoodie", hair="short",
         palette=palette(skin=SKIN, hair=ramp("#2E1E10", "#6B4A2A", "#8A6440", "#A88058"),
                         coat=ramp("#4A4E54", "#6E737A", "#8A8F96", "#A6ABB2"),
                         shirt=ramp("#D8D8D8", "#EEEEEE"), pants=JEANS)),
     "pc_pioneer": person(
-        "assets/sprites/npc/pc_pioneer.png", None, kind="npc", torso="sweater", hair="messy", glasses="big",
+        "assets/sprites/npc/pc_pioneer.png", None, body="heroic", kind="npc", torso="sweater", hair="messy", glasses="big",
         palette=palette(skin=SKIN, hair=ramp("#6A5030", "#A08050", "#C0A070", "#DCC090"),
                         coat=ramp("#3E2A52", "#5E4478", "#7A5A9A", "#9678B8"),
                         pants=ramp("#3A3026", "#584A3C", "#6B5A4A"))),
     "garage_founder": person(
-        "assets/sprites/npc/garage_founder.png", None, kind="npc", torso="work", hair="short", beard="long",
+        "assets/sprites/npc/garage_founder.png", None, body="heroic", kind="npc", torso="work", hair="short", beard="long",
         palette=palette(skin=SKIN, hair=ramp("#2A1C12", "#5A4030", "#7A5A44", "#967258"),
                         coat=ramp("#8A7C5E", "#B0A27E", "#C8B890", "#DED0A8"),
                         shirt=ramp("#8A7C5E", "#9A8C6E"), pants=ramp("#2A3440", "#3E4C5A", "#4A5A6A"))),
     "rocket_founder": person(
-        "assets/sprites/npc/rocket_founder.png", None, kind="npc", torso="leather", hair="short",
+        "assets/sprites/npc/rocket_founder.png", None, body="heroic", kind="npc", torso="leather", hair="short",
         palette=palette(skin=SKIN, hair=ramp("#101010", "#2A2A2A", "#3E3E3E", "#525252"),
                         coat=ramp("#1A1A1C", "#2E2E32", "#44444A", "#626268"),
                         shirt=ramp("#0E0E10", "#18181C"), pants=ramp("#0E0E10", "#1C1C20", "#2C2C32"))),
     "admiral_coder": person(
-        "assets/sprites/npc/admiral_coder.png", None, kind="npc", torso="uniform", hair="bob", skirt="short",
+        "assets/sprites/npc/admiral_coder.png", None, body="heroic", kind="npc", torso="uniform", hair="bob", skirt="short",
         palette=palette(skin=SKIN, hair=ramp("#8A8A8E", "#B4B4B8", "#D0D0D4", "#E8E8EC"), lips=["#A8384A"],
                         coat=ramp("#0E1428", "#1E2A4A", "#2E3E68", "#465A8A"), shirt=WHITE_SHIRT,
                         skirt=ramp("#0E1428", "#1E2A4A", "#2E3E68"), pants=TIGHTS)),
     "first_programmer": person(
-        "assets/sprites/npc/first_programmer.png", None, kind="npc", torso="dress", hair="tied",
+        "assets/sprites/npc/first_programmer.png", None, body="heroic", kind="npc", torso="dress", hair="tied",
         hair_extra="bun", skirt="long", skirt_family="coat",
         palette=palette(skin=SKIN, hair=ramp("#120C08", "#2A1E18", "#443228", "#5A4436"), lips=["#A8384A"],
                         coat=ramp("#2A1834", "#44284E", "#5A3A6A", "#76508A"), shirt=WHITE_SHIRT,

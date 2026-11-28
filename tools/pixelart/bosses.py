@@ -413,25 +413,38 @@ HIP_B, HIP_F = (26.0, 58.0), (38.0, 58.0)
 
 # Props for the "special" pose, anchored at the front hand (grid, dx, dy).
 LAPTOP = ("""
-gggggggggggg.
-gGGGGGGGGGGg.
-gGeeeeGeeGGg.
-gGGGGGGGGGGg.
-gGeeGeeeeGGg.
-gGGGGGGGGGGg.
-gggggggggggg.
-.gWWWWWWWWWWg
-..gggggggggg.
-""", -10, -6)
-# Bread, lettuce and tomato ("paper" family: crust, crumb, lettuce).
-SANDWICH = ("""
-..DDDDDD..
-.DdddddDD.
-ffffffffff
-.rRRrRRrr.
-.DDDDDDDD.
-..dddddd..
-""", -2, -6)
+gggggggggggggggg..
+gGGGGGGGGGGGGGGg..
+gGeeeeeeGeeeeGGg..
+gGGGGGGGGGGGGGGg..
+gGeeeGeeeeeeGGGg..
+gGGGGGGGGGGGGGGg..
+gGeeeeeeeeGeeeGg..
+gGGGGGGGGGGGGGGg..
+gggggggggggggggg..
+.gWWWWWWWWWWWWWWg.
+..gWWWWWWWWWWWWWWg
+...gggggggggggggg.
+""", -16, 0)
+# A slice of pizza raised to the mouth, tip up ("paper": crust; "gold": cheese;
+# "paper" 2: salami, orange rather than the brand red).
+PIZZA = ("""
+....y....
+...yYy...
+...YfY...
+..yYYYy..
+..YYYfY..
+.yYfYYYy.
+.YYYYYYY.
+yYYYYfYYy
+YYfYYYYYY
+dDDDDDDDd
+dDDDDDDDd
+""", -4, -9)
+# Roberto brings the slice to his mouth.
+LUNCH_POSE = dict(dy=1, head_dx=0, back_arm=((14, 49), (16, 59)), front_arm=((52, 44), (45, 34)),
+                  back_leg=((24, 74), (21, 88)), front_leg=((41, 73), (44, 88)), tint=None, point=False,
+                  prop="special")
 
 
 def draw_arm(cv, spec, shoulder, elbow, hand, shift, point=False):
@@ -462,7 +475,7 @@ def draw_leg(cv, hip, knee, ankle, shift):
 
 
 def compose(spec, name):
-    fr = POSES[name]
+    fr = spec.get("poses", {}).get(name, POSES[name])
     cv = Canvas(W, H)
     dy = fr["dy"]
     sb = (SHOULDER_B[0], SHOULDER_B[1] + dy)
@@ -503,13 +516,14 @@ BOSSES = {
     "roberto": dict(
         out="assets/sprites/bosses/roberto.png", hair=hair_roberto, goatee=GOATEE_ROBERTO, chinstrap=True,
         features=FEATURES_ROBERTO, torso=ROBERTO_TORSO,
-        torso_rows=32, glasses="hooked", special_prop=SANDWICH,
+        torso_rows=32, glasses="hooked", special_prop=PIZZA, poses={"special": LUNCH_POSE},
         palette=dict(skin=ramp("#C4847A", "#EFC0B0", "#F9D6CA", "#FFEDE6"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8A4034"], hair=ramp("#2C2A2A", "#4C4A4A", "#727070", "#9C9A98"),
                      beard=ramp("#2A2622", "#46403A", "#6E6C6A", "#9A9896"),
                      coat=ramp("#121A2E", "#1E2C4C", "#30446E", "#4A6090"), shirt=ramp("#7E9CC0", "#BCD2EC", "#E6F0FA"),
                      pants=ramp("#5A5246", "#847A68", "#A89E8A"), shoes=ramp("#24160C", "#4A3020", "#7A5A40"),
-                     accent=ramp("#7E170F", "#AF2318"), paper=ramp("#B8864A", "#E8C890", "#5CA84A"),
+                     accent=ramp("#7E170F", "#AF2318"), paper=ramp("#A86A30", "#D8A060", "#E06A2A"),
+                     gold=ramp("#E8A830", "#FFD860"),
                      glass=ramp("#000000", "#C4DCEE"))),
 }
 

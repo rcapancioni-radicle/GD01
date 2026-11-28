@@ -757,3 +757,97 @@ dDfDfDfDd
 dDDDDDDDd
 ddddddddd
 """, 4, 5)
+
+
+# --- Heroic versions of the other parts (the Silicon Valley icons, the dummy) -----------
+def heroize_torso(text):
+    """Classic torso (14x16) -> heroic (16x14): drop two plain middle rows (shorter
+    torso, longer legs), widen the shoulder rows by one pixel a side (the V); the
+    waist keeps the classic width."""
+    rows = [r.ljust(14, ".") for r in text.strip("\n").split("\n")]
+    rows = [r for i, r in enumerate(rows) if i not in (7, 11)]
+    out = []
+    for i, r in enumerate(rows):
+        if 2 <= i <= 6:
+            # One more pixel of cloth inside each edge (the edge itself stays one pixel).
+            r = (r[0] + r[1] + r[1:]) if r[0] != "." else ("." + r)
+            r = (r[:-1] + r[-2] + r[-1]) if r[-1] != "." else (r + ".")
+            out.append(r)
+        else:
+            out.append("." + r + ".")
+    return "\n".join(out)
+
+
+for _name in ("sweater", "hoodie", "leather", "work", "uniform", "dress", "blazer"):
+    HERO_TORSO.setdefault(_name, heroize_torso(TORSO[_name]))
+
+HERO_HAIR["hood"] = ("""
+...JJJJJJJ...
+.JJjjjjjjjJJ.
+JjjjhhhhhhjuJ
+JjjhHHiiHHhJ.
+JjjhHHHHhh...
+JjjhHHh......
+Jjjuh........
+Jjju.........
+Jjju.........
+JJjj.........
+""", -1, -2)
+
+HERO_HAIR["messy"] = ("""
+..h.hhhhh.h
+.hhHHHHHHhh
+.hHHiiHiiHh
+hHHHiIIiHHh
+hHHHHHiHhhh
+hHHHhh.h...
+hHHh.......
+hHh........
+hh.........
+""", 0, -2)
+
+HERO_BEARD = {
+    # Short full beard with moustache; the lips stay visible.
+    "full": ("""
+...........
+...........
+...........
+...........
+...........
+...h.......
+...hh...hh.
+...hHHHH..h
+...hHHHHHHh
+....hhhhhh.
+""", 0, 0),
+    # Long full beard (the garage founder), down on the chest.
+    "long": ("""
+...........
+...........
+...........
+...........
+...........
+...h.......
+...hh...hh.
+...hHHHH..h
+...hHHHHHHh
+...hHHiHHHh
+...hHHHHHh.
+....hHHHh..
+.....hhh...
+""", 0, 0),
+}
+
+HERO_GLASSES["round"] = ("""
+.......g..g
+......gGegG
+.......g..g
+""", 0, 3)
+HERO_GLASSES["big"] = ("""
+.....gggggg
+.....gGGgGG
+.....gGGgGG
+""", 0, 3)
+
+# Long dress skirt to the ankles (the first programmer), from the heroic hip line.
+HERO_SKIRT_LONG = "\n".join(["..PPPPPPPPPPPp.."] + [".JjjjjjjjjjjjjuJ"] * 16 + [".JJJJJJJJJJJJJJ."])
