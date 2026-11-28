@@ -219,3 +219,30 @@ func test_the_archive_towers_are_climbed_tier_by_tier() -> void:
 	for target in [11, 9, 7, 5]:
 		await _jump(0.0, 1)
 		assert_eq(_feet_row(), target, "shelf at row %d" % target)
+
+
+func test_first_steps_hints_follow_the_player() -> void:
+	var p := level.player
+	p.use_device_input = false
+	var hints := TutorialHints.attach(level, p)
+	await wait_physics_frames(5)
+	assert_eq(hints.step, TutorialHints.Step.MOVE)
+	assert_eq(hints.current(), "", "no nagging at once")
+	await wait_seconds(TutorialHints.MOVE_AFTER + 0.4)
+	assert_string_contains(hints.current() + tr("HINT_MOVE"), tr("HINT_MOVE"))
+	p.global_position.x += 64.0
+	await wait_physics_frames(2)
+	assert_eq(hints.step, TutorialHints.Step.JUMP, "moved: now the jump")
+	p.input.jump_pressed = true
+	p.input.jump_held = true
+	await wait_physics_frames(6)
+	assert_eq(hints.step, TutorialHints.Step.ATTACK, "jumped: now the hit")
+	p.input.jump_held = false
+	await wait_physics_frames(40)
+	p.input.attack_pressed = true
+	await wait_physics_frames(3)
+	assert_eq(hints.step, TutorialHints.Step.DASH, "hit: now the dash")
+	await wait_physics_frames(40)
+	p.input.dash_pressed = true
+	await wait_physics_frames(5)
+	assert_false(is_instance_valid(hints) and hints.step != TutorialHints.Step.DONE, "all done, the hints leave")

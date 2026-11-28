@@ -50,6 +50,8 @@ const ICON_BONUS := 1000
 @export var end_of_level_side_effects: bool = true
 @export var exit_mode: ExitMode = ExitMode.TALLY_THEN_SELECT
 @export var tally_title_key: String = "TALLY_TITLE"
+## First-steps hints over the client's head (the first level a visitor meets).
+@export var tutorial_hints: bool = false
 ## Map as text, instead of `map_path` (COMMESSA phases are built from chunks).
 var map_text: String = ""
 
@@ -117,6 +119,8 @@ func _ready() -> void:
 	hud.continue_expired.connect(_on_continue_expired)
 	hud.quit_to_title_requested.connect(_on_quit_to_title)
 	_apply_theme(map.theme_at(map.spawn.x), true)
+	if tutorial_hints and end_of_level_side_effects and not GameManager.attract_mode:
+		TutorialHints.attach(self, player)
 	# Kiosk only: on the web (a LinkedIn link) a player who looks away keeps the run.
 	if end_of_level_side_effects and GameManager.config.idle_return_seconds > 0.0 and not OS.has_feature("web"):
 		var watchdog := IdleWatchdog.new()

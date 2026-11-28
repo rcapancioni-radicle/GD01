@@ -171,5 +171,11 @@ func release_all() -> void:
 		joystick.release_all()
 
 
+## Makes the button of `action` pulse (the first-steps hints on a phone); empty: none.
+func set_hint(action: StringName) -> void:
+	for a: StringName in buttons:
+		buttons[a].hinted = a == action
+
+
 func _exit_tree() -> void:
 	release_all()

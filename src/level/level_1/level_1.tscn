@@ -5,3 +5,4 @@
 [node name="Level1" instance=ExtResource("1_base")]
 level_id = &"level_1"
 map_path = "res://src/data/levels/level_1.txt"
+tutorial_hints = true

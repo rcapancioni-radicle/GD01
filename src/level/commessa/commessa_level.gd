@@ -21,6 +21,7 @@ func _ready() -> void:
 	map_text = CommessaBuilder.build(run, config)
 	level_id = StringName("commessa_%d" % (run.phase + 1))
 	tally_title_key = "COMMESSA_TALLY_%d" % (run.phase + 1)
+	tutorial_hints = run.phase == 0
 	super._ready()
 	EventBus.banner_requested.emit(tr("COMMESSA_PHASE_%d" % (run.phase + 1)))
 
