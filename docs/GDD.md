@@ -363,6 +363,10 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 - **Canale principale: la build Web condivisa con un post LinkedIn** (spesso da telefono, nel browser di LinkedIn):
   ha molta più diffusione dello stand. Priorità: caricamento veloce, touch, primo minuto che aggancia, link e
   condivisione; kiosk e attract mode vengono dopo.
+- **Telefono:** comandi touch automatici, scatto col doppio tocco, build Web senza thread (nessuna intestazione
+  speciale sul server: va anche nel browser interno di LinkedIn), circa 11,6 MB compressi. Tenuto in verticale
+  compare **"RUOTA IL TELEFONO"** e il gioco resta in pausa finché non si gira (`RotateHint`). Sul web il ritorno
+  automatico al titolo del kiosk è spento.
 - **Rimandate (idee per un seguito):** `PUT` e DEADLOCK di Angelo; canone annuale di Roberto; Radicle Low-Code.
 
 ## 4quater. Migliorie per lo stand (pacchetto 1)

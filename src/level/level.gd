@@ -114,7 +114,8 @@ func _ready() -> void:
 	hud.continue_expired.connect(_on_continue_expired)
 	hud.quit_to_title_requested.connect(_on_quit_to_title)
 	_apply_theme(map.theme_at(map.spawn.x), true)
-	if end_of_level_side_effects and GameManager.config.idle_return_seconds > 0.0:
+	# Kiosk only: on the web (a LinkedIn link) a player who looks away keeps the run.
+	if end_of_level_side_effects and GameManager.config.idle_return_seconds > 0.0 and not OS.has_feature("web"):
 		var watchdog := IdleWatchdog.new()
 		watchdog.limit = GameManager.config.idle_return_seconds
 		add_child(watchdog)

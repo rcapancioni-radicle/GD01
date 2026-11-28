@@ -18,6 +18,7 @@ func _ready() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fade)
+	get_tree().root.add_child.call_deferred(RotateHint.new())   # phones held upright
 
 
 func is_busy() -> bool:
