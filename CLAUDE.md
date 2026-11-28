@@ -186,7 +186,8 @@ docs/          GDD e note di design
 - **Contratto di sostituzione:** `assets/sprites/sprites.json` dichiara, per ogni sprite sheet, path, `frame_size` e
   animazioni (indici dei frame, fps, loop). `SpriteSheets.get_frames(&"id")` costruisce gli `SpriteFrames`.
   L'arte definitiva sostituisce i PNG mantenendo layout e dimensioni; `test_sprite_sheets.gd` verifica la coerenza.
-- Frame: personaggi 32×48, Manager in Call 32×32, boss 64×96 (Angelo e Roberto: stesso layout e stesse animazioni).
+- Frame: personaggi 32×48, Manager in Call 32×32, boss 64×96 (Angelo e Roberto: stesso layout e stesse animazioni:
+  `idle`, `tell`, `attack`, `hurt`, `cast`, `slam`, `pull`, `special`, `offer`).
 - Logo: `assets/brand/` (`radicle_logo.png` originale, `_white`, `_pixel` 192 px, `_title` con lettere bianche e radici rosse).
 - Font: Press Start 2P (OFL, licenza in `assets/fonts/`), 8 px, import senza antialiasing.
 - Foto di riferimento di Angelo e Roberto: `docs/reference/`, **solo in locale** (in `.gitignore`).

@@ -201,6 +201,41 @@
         ],
         "fps": 1,
         "loop": false
+      },
+      "cast": {
+        "frames": [
+          5
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "slam": {
+        "frames": [
+          6
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "pull": {
+        "frames": [
+          7
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "special": {
+        "frames": [
+          8
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "offer": {
+        "frames": [
+          9
+        ],
+        "fps": 1,
+        "loop": false
       }
     }
   },
@@ -237,6 +272,41 @@
       "hurt": {
         "frames": [
           4
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "cast": {
+        "frames": [
+          5
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "slam": {
+        "frames": [
+          6
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "pull": {
+        "frames": [
+          7
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "special": {
+        "frames": [
+          8
+        ],
+        "fps": 1,
+        "loop": false
+      },
+      "offer": {
+        "frames": [
+          9
         ],
         "fps": 1,
         "loop": false

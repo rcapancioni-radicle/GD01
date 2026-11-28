@@ -11,7 +11,7 @@ func enter(data: Dictionary = {}) -> void:
 	super(data)
 	var b := boss
 	_hp_at_start = b.health.current
-	b.play_animation(&"tell")
+	b.play_animation(&"special")  # typing the hotfix
 	b.say("BOSS_ANGELO_HOTFIX")
 	b.sprite.self_modulate = Palette.GREEN
 

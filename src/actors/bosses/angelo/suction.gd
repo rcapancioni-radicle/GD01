@@ -7,7 +7,7 @@ const PULL := 75.0
 
 func enter(data: Dictionary = {}) -> void:
 	super(data)
-	boss.play_animation(&"tell")
+	boss.play_animation(&"pull")
 	boss.say("BOSS_ANGELO_LOGIC")
 	AudioManager.sfx(&"select_beam")
 

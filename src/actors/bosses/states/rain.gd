@@ -11,11 +11,13 @@ extends BossState
 @export var drift: float = 20.0
 @export var recover: float = 1.2
 @export var bubble_key: String = ""
+## Pose while the rain comes down (arms up).
+@export var animation: StringName = &"cast"
 
 
 func enter(_data: Dictionary = {}) -> void:
 	var b := boss
-	b.play_animation(&"tell")
+	b.play_animation(animation)
 	b.say(bubble_key)
 	for i in count:
 		var p := BossProjectile.make(look)

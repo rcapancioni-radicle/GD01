@@ -9,7 +9,7 @@ func enter(data: Dictionary = {}) -> void:
 	super(data)
 	_count = 3
 	_fired = false
-	boss.play_animation(&"tell")
+	boss.play_animation(&"cast")
 	boss.say("BOSS_ANGELO_DEPLOY")
 
 
@@ -24,7 +24,7 @@ func physics_update(delta: float) -> void:
 		AudioManager.sfx(&"deadline_tick")
 	if not _fired and elapsed >= step * 3.0:
 		_fired = true
-		b.play_animation(&"attack")
+		b.play_animation(&"slam")
 		Juice.shake(0.5)
 		AudioManager.sfx(&"rollback")
 		for direction in [-1, 1]:

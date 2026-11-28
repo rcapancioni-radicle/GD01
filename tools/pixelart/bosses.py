@@ -264,24 +264,26 @@ def draw_head(cv, x0, y0, spec, glasses):
 
 
 # --- Torso -----------------------------------------------------------------------
+def torso_half_width(y):
+    """Heroic V: broad round shoulders (36 px, ~1.4 heads) tapering to the waist."""
+    if y < 6:
+        return (8.0, 11.0, 13.5, 15.5, 17.0, 17.8)[y]      # trapezius sloping to the shoulder
+    if y < 8:
+        return 18.0
+    return max(12.5, 18.0 - (y - 8) * 0.38)
+
+
 def torso_extent(y):
-    """Left/right x of the torso box (30 wide) at row y: round shoulders, straight flanks."""
-    if y == 0:
-        return 8, 21
-    if y == 1:
-        return 5, 24
-    if y == 2:
-        return 3, 26
-    if y == 3:
-        return 2, 27
-    return 1, 28
+    """Left/right x of the torso (box 30 wide, centered on 14.5) at row y."""
+    w = torso_half_width(y)
+    return int(round(14.5 - w)), int(round(14.5 + w - 1))
 
 
 def draw_torso(cv, x0, y0, detail, family="coat", rows=30):
     for y in range(rows):
         l, r = torso_extent(y)
         for x in range(l, r + 1):
-            u = (x - 14.5) / 14.0
+            u = (x - 14.5) / torso_half_width(y)
             ny = -0.5 if y < 4 else 0.0
             lvl = shade(u, ny)
             if y >= rows - 2:
@@ -374,52 +376,88 @@ bbbbbbbbbbbbbbnb
 
 
 # --- Poses (64x96): joints at double scale ------------------------------------------
-def pose(dy=0, head_dx=0, back_arm=((20, 50), (20, 60)), front_arm=((44, 50), (45, 60)),
-         back_leg=((27, 74), (27, 88)), front_leg=((37, 74), (38, 88)), tint=None, point=False):
+# Heroic body: the arms hang from the ends of the broad shoulders, guard stance.
+def pose(dy=0, head_dx=0, back_arm=((14, 49), (16, 59)), front_arm=((50, 48), (52, 58)),
+         back_leg=((24, 74), (21, 88)), front_leg=((41, 73), (44, 88)), tint=None, point=False, prop=None):
     return dict(dy=dy, head_dx=head_dx, back_arm=back_arm, front_arm=front_arm, back_leg=back_leg,
-                front_leg=front_leg, tint=tint, point=point)
+                front_leg=front_leg, tint=tint, point=point, prop=prop)
 
 
 POSES = {
     "idle0": pose(),
-    "idle1": pose(dy=1, back_arm=((20, 51), (20, 61)), front_arm=((44, 51), (45, 61))),
+    "idle1": pose(dy=1, back_arm=((14, 50), (16, 60)), front_arm=((50, 49), (52, 59))),
     # The tell: pointing at the player (glasses on).
-    "tell": pose(front_arm=((50, 38), (57, 30)), back_arm=((19, 49), (22, 57)), point=True),
-    # The swing: arm thrown forward (volleys, the handshake, DROP TABLE...).
-    "swing": pose(dy=2, head_dx=2, back_arm=((16, 46), (12, 54)), front_arm=((50, 40), (58, 40)),
-                  back_leg=((24, 74), (19, 88)), front_leg=((42, 73), (46, 88))),
-    "hurt": pose(dy=2, head_dx=-2, back_arm=((16, 46), (15, 37)), front_arm=((46, 47), (43, 38)),
-                 back_leg=((26, 74), (22, 88)), front_leg=((40, 74), (43, 88)), tint="#FF9A3C"),
+    "tell": pose(front_arm=((55, 38), (60, 29)), back_arm=((14, 49), (18, 57)), point=True),
+    # The swing: arm thrown forward (volleys, the handshake...).
+    "swing": pose(dy=2, head_dx=2, back_arm=((12, 45), (7, 53)), front_arm=((55, 39), (62, 39)),
+                  back_leg=((22, 75), (14, 88)), front_leg=((45, 72), (49, 88))),
+    "hurt": pose(dy=2, head_dx=-3, back_arm=((12, 44), (9, 34)), front_arm=((51, 44), (55, 34)),
+                 back_leg=((24, 75), (19, 88)), front_leg=((40, 75), (43, 88)), tint="#FF9A3C"),
+    # Both arms up: summoning a rain (node_modules, invoices), the DEPLOY countdown.
+    "cast": pose(back_arm=((13, 27), (17, 17)), front_arm=((51, 26), (48, 15)),
+                 back_leg=((23, 74), (17, 88)), front_leg=((42, 74), (47, 88))),
+    # Fists down in front, knees bent: DROP TABLE, the DEPLOY shockwave.
+    "slam": pose(dy=4, head_dx=2, back_arm=((16, 52), (24, 62)), front_arm=((52, 50), (55, 64)),
+                 back_leg=((20, 76), (15, 88)), front_leg=((46, 74), (49, 88))),
+    # Both hands forward, beckoning: "la logica sta nel DB" (the pull).
+    "pull": pose(head_dx=-1, back_arm=((30, 46), (44, 44)), front_arm=((52, 44), (58, 38)),
+                 back_leg=((22, 74), (18, 88)), front_leg=((40, 74), (42, 88))),
+    # The partner's own pose (laptop hotfix / business lunch): prop at the front hand.
+    "special": pose(dy=1, back_arm=((20, 50), (38, 52)), front_arm=((50, 46), (46, 40)), prop="special"),
+    # Beaten: the hand offered (handshake).
+    "offer": pose(head_dx=1, front_arm=((52, 50), (60, 52)), back_arm=((14, 49), (16, 59))),
 }
-BOSS_POSES = ["idle0", "idle1", "tell", "swing", "hurt"]
-SHOULDER_B, SHOULDER_F = (22.0, 36.0), (42.0, 36.0)
-HIP_B, HIP_F = (27.0, 58.0), (37.0, 58.0)
+BOSS_POSES = ["idle0", "idle1", "tell", "swing", "hurt", "cast", "slam", "pull", "special", "offer"]
+SHOULDER_B, SHOULDER_F = (16.5, 36.5), (47.5, 36.5)
+HIP_B, HIP_F = (26.0, 58.0), (38.0, 58.0)
+
+# Props for the "special" pose, anchored at the front hand (grid, dx, dy).
+LAPTOP = ("""
+gggggggggggg.
+gGGGGGGGGGGg.
+gGeeeeGeeGGg.
+gGGGGGGGGGGg.
+gGeeGeeeeGGg.
+gGGGGGGGGGGg.
+gggggggggggg.
+.gWWWWWWWWWWg
+..gggggggggg.
+""", -10, -6)
+# Bread, lettuce and tomato ("paper" family: crust, crumb, lettuce).
+SANDWICH = ("""
+..DDDDDD..
+.DdddddDD.
+ffffffffff
+.rRRrRRrr.
+.DDDDDDDD.
+..dddddd..
+""", -2, -6)
 
 
 def draw_arm(cv, spec, shoulder, elbow, hand, shift, point=False):
     sleeve = spec.get("sleeve", "coat")
     forearm = spec.get("forearm", sleeve)
-    cv.limb(shoulder, elbow, 4.4, sleeve, shift=shift, top=3)
+    cv.limb(shoulder, elbow, 4.8, sleeve, shift=shift, top=3)
     ex, ey = elbow
     hx, hy = hand
     d = max(math.hypot(hx - ex, hy - ey), 1e-6)
     wrist = (hx - (hx - ex) / d * 3.0, hy - (hy - ey) / d * 3.0)
     if forearm == "skin":
         # Rolled-up sleeve: a cuff band at the elbow, bare forearm.
-        cv.limb(elbow, wrist, 3.3, "skin", shift=shift, top=2)
-        cv.limb(elbow, elbow, 4.6, sleeve, shift=shift + 1, top=2)
+        cv.limb(elbow, wrist, 3.6, "skin", shift=shift, top=2)
+        cv.limb(elbow, elbow, 5.0, sleeve, shift=shift + 1, top=2)
     else:
-        cv.limb(elbow, wrist, 4.0, forearm, shift=shift, top=3)
-        cv.limb(wrist, wrist, 3.0, "shirt", shift=shift)       # shirt cuff
-    cv.limb(hand, hand, 3.2, "skin", shift=shift, top=3)
+        cv.limb(elbow, wrist, 4.3, forearm, shift=shift, top=3)
+        cv.limb(wrist, wrist, 3.2, "shirt", shift=shift)       # shirt cuff
+    cv.limb(hand, hand, 3.5, "skin", shift=shift, top=3)
     if point:
         tip = (hx + (hx - ex) / d * 5.0, hy + (hy - ey) / d * 5.0)
         cv.limb(hand, tip, 1.2, "skin", shift=shift)
 
 
 def draw_leg(cv, hip, knee, ankle, shift):
-    cv.limb(hip, knee, 5.6, "pants", shift=shift)
-    cv.limb(knee, ankle, 4.8, "pants", shift=shift)
+    cv.limb(hip, knee, 6.0, "pants", shift=shift)
+    cv.limb(knee, ankle, 5.0, "pants", shift=shift)
     cv.stamp(SHOE2X, int(round(ankle[0])) - 5, 90, shift=shift)
 
 
@@ -439,6 +477,10 @@ def compose(spec, name):
         cv.stamp(HOOKED, TORSO_X + 12, TORSO_Y + dy + 5)
     draw_head(cv, HEAD_X + fr["head_dx"], HEAD_Y + dy, spec, wear)
     draw_arm(cv, spec, sf, *(shift_arm(p) for p in fr["front_arm"]), shift=0, point=fr["point"])
+    if fr["prop"] == "special":
+        art, pdx, pdy = spec["special_prop"]
+        hx, hy = shift_arm(fr["front_arm"][1])
+        cv.stamp(art, int(round(hx)) + pdx, int(round(hy)) + pdy)
     return cv, fr["tint"]
 
 
@@ -450,7 +492,7 @@ BOSSES = {
     "angelo": dict(
         out="assets/sprites/bosses/angelo.png", hair=hair_receding, goatee=GOATEE_ANGELO,
         features=FEATURES_ANGELO, nose=NOSE_THIN, hair_strands=False, torso=ANGELO_TORSO, torso_rows=25,
-        forearm="skin",
+        forearm="skin", special_prop=LAPTOP,
         palette=dict(skin=ramp("#C48676", "#F0C2B0", "#FAD8CA", "#FFEEE8"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8E4A40"], hair=ramp("#120C08", "#241A14", "#382A20", "#4A382C"),
                      beard=ramp("#2A1E18", "#4A382C"),
@@ -461,13 +503,13 @@ BOSSES = {
     "roberto": dict(
         out="assets/sprites/bosses/roberto.png", hair=hair_roberto, goatee=GOATEE_ROBERTO, chinstrap=True,
         features=FEATURES_ROBERTO, torso=ROBERTO_TORSO,
-        torso_rows=32, glasses="hooked",
+        torso_rows=32, glasses="hooked", special_prop=SANDWICH,
         palette=dict(skin=ramp("#C4847A", "#EFC0B0", "#F9D6CA", "#FFEDE6"), feature=["#241410"],
                      eye=["#F4F4F0"], lips=["#8A4034"], hair=ramp("#2C2A2A", "#4C4A4A", "#727070", "#9C9A98"),
                      beard=ramp("#2A2622", "#46403A", "#6E6C6A", "#9A9896"),
                      coat=ramp("#121A2E", "#1E2C4C", "#30446E", "#4A6090"), shirt=ramp("#7E9CC0", "#BCD2EC", "#E6F0FA"),
                      pants=ramp("#5A5246", "#847A68", "#A89E8A"), shoes=ramp("#24160C", "#4A3020", "#7A5A40"),
-                     accent=ramp("#7E170F", "#AF2318"),
+                     accent=ramp("#7E170F", "#AF2318"), paper=ramp("#B8864A", "#E8C890", "#5CA84A"),
                      glass=ramp("#000000", "#C4DCEE"))),
 }
 

@@ -23,6 +23,6 @@ func enter(data: Dictionary = {}) -> void:
 func physics_update(delta: float) -> void:
 	settle(delta)
 	if elapsed >= boss.timed(1.2):
-		boss.play_animation(&"attack")
+		boss.play_animation(&"slam")
 	if elapsed >= boss.timed(1.6):
 		back_to_idle()

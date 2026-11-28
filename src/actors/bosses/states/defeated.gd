@@ -28,7 +28,7 @@ func enter(data: Dictionary = {}) -> void:
 func physics_update(delta: float) -> void:
 	settle(delta)
 	if elapsed >= 0.6:
-		boss.play_animation(&"idle")
+		boss.play_animation(&"offer")  # the handshake
 	if elapsed >= DURATION and not _done:
 		_done = true
 		boss.finish_defeat()
