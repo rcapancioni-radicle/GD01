@@ -190,6 +190,26 @@ func test_high_score_goes_to_initials_then_leaderboard() -> void:
 	assert_string_contains(board.row_texts()[0], "B.A")
 
 
+func test_initials_by_tapping_the_keyboard_and_remembered() -> void:
+	GameManager.pending_score = 88888
+	var entry: Control = load("res://src/ui/initials/initials_entry.tscn").instantiate()
+	entry.change_scene_when_done = false
+	add_child_autofree(entry)
+	entry.type_char("R")
+	entry.type_char("A")
+	entry.type_char("X")
+	entry.backspace()
+	entry.type_char("D")
+	assert_eq(entry.initials(), "RAD")
+	entry.confirm()
+	assert_eq(SaveManager.get_setting("last_initials"), "RAD")
+	GameManager.pending_score = 77777
+	var again: Control = load("res://src/ui/initials/initials_entry.tscn").instantiate()
+	again.change_scene_when_done = false
+	add_child_autofree(again)
+	assert_eq(again.initials(), "RAD", "pre-filled: one tap on OK")
+
+
 func test_low_score_skips_initials() -> void:
 	GameManager.score = 10
 	assert_eq(Scenes.after_run(), Scenes.LEADERBOARD)
