@@ -865,11 +865,11 @@ def wall_legacy():
 
     # Big gear on the wall, half in shadow, and a small one meshing.
     _gear(img, 318, 92, 34, 12, 0.15, ["#3E2E24", "#5A4232", "#7A5A40", "#9A7448"])
-    _gear(img, 276, 46, 15, 8, 0.4, ["#3E2E24", "#6B5020", "#8E6C28", "#C69B3E"])
+    _gear(img, 262, 120, 15, 8, 0.4, ["#3E2E24", "#6B5020", "#8E6C28", "#C69B3E"])
 
     # Radicle's name embossed on the panels under the gear (lighter copper, shadow below),
     # the roots in copper red.
-    wall_name(img, 300, 146, ("#B08A68", 0.75), ("#B8482E", 0.7), edge=-24)
+    wall_name(img, 300, 30, ("#B08A68", 0.75), ("#B8482E", 0.7), edge=-24)
     # Vertical pipes with gauges and collars.
     for px in (30, 360):
         for y in range(26, 204):
