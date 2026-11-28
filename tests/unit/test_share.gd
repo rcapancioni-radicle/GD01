@@ -10,15 +10,27 @@ func test_challenge_link_round_trip() -> void:
 	assert_string_starts_with(url, "https://example.org/gioco/?sfida=123456&punti=7890")
 	assert_string_contains(url, "utm_medium=sfida")
 	var parsed := Share.parse_challenge(url.substr(url.find("?")))
-	assert_eq(parsed, {"seed": 123456, "score": 7890})
+	assert_eq(parsed, {"seed": 123456, "score": 7890, "version": CONFIG.challenge_version})
+	assert_true(Share.is_current(parsed))
 
 
 func test_bad_or_missing_challenges_are_ignored() -> void:
 	assert_eq(Share.parse_challenge(""), {})
 	assert_eq(Share.parse_challenge("?utm_source=x"), {})
 	assert_eq(Share.parse_challenge("?sfida=abc&punti=10"), {})
-	assert_eq(Share.parse_challenge("?sfida=-5&punti=oops"), {"seed": -5, "score": 0})
-	assert_eq(Share.parse_challenge("?punti=-3&sfida=9"), {"seed": 9, "score": 0})
+	assert_eq(Share.parse_challenge("?sfida=-5&punti=oops"), {"seed": -5, "score": 0, "version": 0})
+	assert_eq(Share.parse_challenge("?punti=-3&sfida=9&v=x"), {"seed": 9, "score": 0, "version": 0})
+
+
+func test_links_from_older_content_are_expired() -> void:
+	assert_false(Share.is_current(Share.parse_challenge("?sfida=9&punti=10")), "no version")
+	assert_false(Share.is_current({"seed": 9, "score": 10, "version": CONFIG.challenge_version + 1}))
+
+
+func test_content_changes_bump_the_challenge_version() -> void:
+	assert_eq(CONFIG.content_fingerprint(), CONFIG.challenge_fingerprint,
+			"COMMESSA content changed: shared challenge links would rebuild another commessa. " \
+			+ "Bump challenge_version and set challenge_fingerprint in commessa_config.tres to %s" % CONFIG.content_fingerprint())
 
 
 func test_challenge_text_names_the_project_and_score() -> void:

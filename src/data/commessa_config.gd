@@ -30,6 +30,13 @@ static func default() -> CommessaConfig:
 @export var offers: int = 3
 ## Deadline added by each "cloud" module.
 @export var cloud_seconds: float = 30.0
+@export_group("Challenge links")
+## Version of the commessa content written in challenge links (?v=). A link with
+## another version would rebuild a different commessa from the same seed, so it is
+## shown as expired. Bump it with every change to chunks, pools, sectors, projects
+## or modules, and update challenge_fingerprint (test_commessa checks it).
+@export var challenge_version: int = 1
+@export var challenge_fingerprint: String = ""
 
 
 func chunk_path(id: String) -> String:
@@ -48,3 +55,23 @@ func module(id: StringName) -> CommessaModule:
 		if m.id == id:
 			return m
 	return null
+
+
+## A digest of everything a seed turns into a commessa: pools, numbers and chunk maps.
+func content_fingerprint() -> String:
+	var parts: Array[String] = []
+	for list: Array in [sectors, projects, triangles, modules]:
+		for item: Resource in list:
+			parts.append(var_to_str(item.get(&"id")))
+	for m in modules:
+		parts.append(str(m.max_picks))
+	parts.append(var_to_str([start_chunks, middle_chunks, end_chunks, arena_chunks, middle_per_phase,
+			seconds_per_chunk, offers, cloud_seconds]))
+	var ids: Array[String] = []
+	ids.append_array(start_chunks)
+	ids.append_array(middle_chunks)
+	ids.append_array(end_chunks)
+	ids.append_array(arena_chunks.values())
+	for id in ids:
+		parts.append(FileAccess.get_file_as_string(chunk_path(id)))
+	return "\n".join(parts).md5_text()

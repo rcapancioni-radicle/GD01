@@ -48,7 +48,8 @@ func _ready() -> void:
 	add_child(_menu)
 	var rows: Array[Callable] = []
 	if not GameManager.pending_challenge.is_empty():
-		_add_row(rows, Row.CHALLENGE, func() -> String: return tr("MENU_CHALLENGE"))
+		_add_row(rows, Row.CHALLENGE, func() -> String:
+			return tr("MENU_CHALLENGE") if Share.is_current(GameManager.pending_challenge) else tr("MENU_CHALLENGE_EXPIRED"))
 	_add_row(rows, Row.PLAY, func() -> String: return tr("MENU_PLAY"))
 	_add_row(rows, Row.COMMESSA, func() -> String: return tr("MENU_COMMESSA"))
 	_add_row(rows, Row.DAILY, func() -> String: return tr("MENU_DAILY"))
@@ -151,7 +152,12 @@ func _start_commessa(skin: StringName, daily: bool, challenge: Dictionary = {}) 
 func _on_chosen(row: int) -> void:
 	match _row_ids[row]:
 		Row.CHALLENGE:
-			_try_start(_start_commessa.bind(false, GameManager.pending_challenge.duplicate()))
+			if Share.is_current(GameManager.pending_challenge):
+				_try_start(_start_commessa.bind(false, GameManager.pending_challenge.duplicate()))
+			else:
+				# Made for older content: the same seed would build another commessa.
+				GameManager.pending_challenge = {}
+				_try_start(_start_commessa.bind(true))
 		Row.PLAY:
 			_try_start(_start_run)
 		Row.COMMESSA:

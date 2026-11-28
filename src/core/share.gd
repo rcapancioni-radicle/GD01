@@ -10,6 +10,7 @@ enum Sent { NONE, SHEET, CLIPBOARD, MAIL }
 
 const SEED_PARAM := "sfida"
 const SCORE_PARAM := "punti"
+const VERSION_PARAM := "v"
 const UTM := "utm_source=gioco&utm_medium=sfida&utm_campaign=gd01"
 
 
@@ -26,12 +27,13 @@ static func page_url() -> String:
 	return GameManager.config.game_url
 
 
-static func challenge_url(seed_value: int, score: int, base: String = page_url()) -> String:
-	return "%s?%s=%d&%s=%d&%s" % [base, SEED_PARAM, seed_value, SCORE_PARAM, score, UTM]
+static func challenge_url(seed_value: int, score: int, base: String = page_url(),
+		version: int = CommessaConfig.default().challenge_version) -> String:
+	return "%s?%s=%d&%s=%d&%s=%d&%s" % [base, SEED_PARAM, seed_value, SCORE_PARAM, score, VERSION_PARAM, version, UTM]
 
 
-## {"seed": int, "score": int} from a query string like "?sfida=123&punti=4500";
-## empty when there is no valid challenge.
+## {"seed": int, "score": int, "version": int} from a query string like
+## "?sfida=123&punti=4500&v=1" (no v = 0); empty when there is no valid challenge.
 static func parse_challenge(query: String) -> Dictionary:
 	var values := {}
 	for pair in query.trim_prefix("?").split("&", false):
@@ -42,7 +44,14 @@ static func parse_challenge(query: String) -> Dictionary:
 	if not seed_text.is_valid_int():
 		return {}
 	var score_text := String(values.get(SCORE_PARAM, "0"))
-	return {"seed": seed_text.to_int(), "score": maxi(score_text.to_int(), 0) if score_text.is_valid_int() else 0}
+	var version_text := String(values.get(VERSION_PARAM, "0"))
+	return {"seed": seed_text.to_int(), "score": maxi(score_text.to_int(), 0) if score_text.is_valid_int() else 0,
+			"version": version_text.to_int() if version_text.is_valid_int() else 0}
+
+
+## True when the link was made with today's commessa content (same seed, same commessa).
+static func is_current(challenge: Dictionary) -> bool:
+	return int(challenge.get("version", 0)) == CommessaConfig.default().challenge_version
 
 
 ## The challenge in the address of the web page, if any (read once at start).
