@@ -35,6 +35,13 @@ extends Resource
 ## Attack speed multiplier bonus applied to whichever boss is fought second (same for both).
 @export var second_boss_speed_bonus: float = 0.15
 
+@export_group("Mercy")
+## Invisible help for struggling players: after this many deaths since the last
+## COMMIT, the managers still around lose a hit point and a boss restarts weakened.
+## 0 = off.
+@export var mercy_deaths: int = 2
+@export_range(0.0, 0.9) var mercy_boss_damage: float = 0.25
+
 @export_group("Game")
 ## Silicon Valley icons in the whole game (for the final tally).
 @export var icons_total: int = 7

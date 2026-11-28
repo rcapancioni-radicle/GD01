@@ -53,6 +53,7 @@ func activate() -> void:
 		return
 	active = true
 	EventBus.boss_started.emit(tr(title_key), health.max_health)
+	EventBus.boss_health_changed.emit(health.current, health.max_health)  # maybe weakened (mercy)
 	state_machine.transition_to(&"Intro")
 
 

@@ -168,3 +168,17 @@ func test_backdrops_cover_their_theme_columns() -> void:
 		assert_eq(strip.position.x, float(spans[i]["from"] * LevelMap.TILE_SIZE))
 		assert_eq(strip.region_rect.size.x, float((spans[i]["to"] - spans[i]["from"]) * LevelMap.TILE_SIZE))
 		assert_eq(strip.region_rect.position.x, strip.position.x, "texture aligned to the world: seamless")
+
+
+func test_mercy_after_two_deaths_weakens_the_managers() -> void:
+	var managers := get_tree().get_nodes_in_group(&"enemies").filter(
+		func(n: Node) -> bool: return n is Enemy and not n is Boss)
+	var enemy: Enemy = managers[0]
+	var full := enemy.health.current
+	level.player.kill()
+	await wait_physics_frames(int(level.player.stats.death_delay * 60) + 5)
+	assert_eq(enemy.health.current, full, "one death: nothing changes")
+	level.player.kill()
+	await wait_physics_frames(int(level.player.stats.death_delay * 60) + 5)
+	assert_eq(enemy.health.current, maxi(1, full - 1), "two deaths since the COMMIT: one hit point less")
+	assert_eq(level.deaths_since_commit, 2)

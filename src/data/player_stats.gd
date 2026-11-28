@@ -62,6 +62,9 @@ extends Resource
 @export var dash_cooldown: float = 0.45
 ## Max seconds between the two taps of a double tap.
 @export var double_tap_window: float = 0.22
+## Double tap also on keyboard/gamepad (they have a dash button; off avoids accidental
+## dashes from short taps). With the touch controls shown it is always on.
+@export var double_tap_on_keys: bool = false
 
 @export_group("Charged swing")
 ## Keep attack held after a swing to charge (you can walk and jump meanwhile).
@@ -86,6 +89,9 @@ extends Resource
 @export_group("Parry")
 ## "Obiezione gestita": a hit that lands in the first moments of a swing is parried.
 @export var parry_window: float = 0.12
+## The window opens only on a swing started after this long without swinging: a
+## parry is a timed choice, mashing attack doesn't parry.
+@export var parry_rest: float = 0.35
 @export var parry_iframes: float = 0.35
 @export var parry_hit_stop: float = 0.1
 @export var parry_score: int = 100

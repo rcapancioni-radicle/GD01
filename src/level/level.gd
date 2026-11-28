@@ -66,6 +66,8 @@ var boss_select: BossSelect
 
 var _gate_cells: Array[Vector2i] = []
 
+## Lives lost since the last COMMIT (see _apply_mercy).
+var deaths_since_commit: int = 0
 ## Current ambient light of the room (see _set_room_tint).
 var room_tint: Color = Color.WHITE
 var _last_shown_second: int = -1
@@ -376,9 +378,11 @@ func _on_deadline_extended(seconds: float) -> void:
 
 func _on_committed(terminal: CommitTerminal) -> void:
 	spawn_point = terminal.global_position
+	deaths_since_commit = 0
 
 
 func _on_player_died() -> void:
+	deaths_since_commit += 1
 	if GameManager.lose_life():
 		hud.show_continue()
 		return
@@ -390,9 +394,27 @@ func _respawn() -> void:
 		_reset_arena()
 	player.respawn(spawn_point)
 	time_left = deadline
+	_apply_mercy()
 	if spawn_point != map.cell_bottom_center(map.spawn):
 		EventBus.banner_requested.emit(tr("BANNER_ROLLBACK"))
 		AudioManager.sfx(&"rollback")
+
+
+## Invisible help (GameConfig.mercy_deaths): stuck on the same stretch, the managers
+## still around lose a hit point and the partner restarts weakened. No message: the
+## good players never notice, the visitors at the stand get through.
+func _apply_mercy() -> void:
+	var limit := GameManager.config.mercy_deaths
+	if limit <= 0 or deaths_since_commit < limit:
+		return
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy is Boss or enemy.health.is_dead():
+			continue
+		enemy.health.set_current(enemy.health.current - 1)
+	if boss and not GameManager.is_boss_defeated(boss.boss_id):
+		var hp := ceili(boss.health.max_health * (1.0 - GameManager.config.mercy_boss_damage))
+		boss.health.set_current(mini(boss.health.current, hp))
 
 
 func _on_continue_chosen() -> void:

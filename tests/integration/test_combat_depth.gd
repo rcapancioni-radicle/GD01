@@ -70,6 +70,7 @@ func test_dash_button_bursts_forward_with_iframes() -> void:
 
 
 func test_double_tap_dashes() -> void:
+	player.double_tap_enabled = true   # on with the touch controls (no dash button there)
 	player.input.move = Vector2.RIGHT
 	await wait_physics_frames(2)
 	player.input.move = Vector2.ZERO
@@ -79,7 +80,20 @@ func test_double_tap_dashes() -> void:
 	assert_eq(_state(), &"Dash")
 
 
+func test_double_tap_is_off_without_touch_controls() -> void:
+	player.double_tap_enabled = TouchControls.should_show() or player.stats.double_tap_on_keys
+	assert_false(player.double_tap_enabled, "headless: no touchscreen, keys have a dash button")
+	player.input.move = Vector2.RIGHT
+	await wait_physics_frames(2)
+	player.input.move = Vector2.ZERO
+	await wait_physics_frames(3)
+	player.input.move = Vector2.RIGHT
+	await wait_physics_frames(2)
+	assert_eq(_state(), &"Run", "two quick taps just walk")
+
+
 func test_slow_second_tap_does_not_dash() -> void:
+	player.double_tap_enabled = true
 	player.input.move = Vector2.RIGHT
 	await wait_physics_frames(2)
 	player.input.move = Vector2.ZERO
@@ -187,6 +201,22 @@ func test_late_swing_does_not_parry() -> void:
 	await wait_physics_frames(_frames(player.stats.parry_window) + 3)
 	player.hurtbox.receive(_enemy_hit())
 	assert_eq(player.health.current, hp - 1)
+
+
+func test_mashing_attack_does_not_parry() -> void:
+	var stats := player.stats
+	player.input.attack_pressed = true
+	await wait_physics_frames(_frames(stats.attack_duration) + 1)
+	player.input.attack_pressed = true                   # straight into the next swing
+	await wait_physics_frames(2)
+	assert_false(player.is_parrying(), "no window on a swing right after another")
+	var hp := player.health.current
+	player.hurtbox.receive(_enemy_hit())
+	assert_eq(player.health.current, hp - 1)
+	await wait_physics_frames(_frames(stats.attack_duration + stats.parry_rest) + 2)
+	player.input.attack_pressed = true                   # after a pause: a timed parry again
+	await wait_physics_frames(2)
+	assert_true(player.is_parrying())
 
 
 func test_hazards_cannot_be_parried() -> void:

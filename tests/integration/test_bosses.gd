@@ -118,6 +118,21 @@ func test_losing_a_life_in_the_arena_resets_the_fight() -> void:
 	assert_eq(gate, -1, "gate open again")
 
 
+func test_mercy_after_two_deaths_weakens_the_partner() -> void:
+	await _load(DATACENTER)
+	var full := level.boss.health.max_health
+	for death in 2:
+		await _enter_arena()
+		level.player.kill()
+		await wait_physics_frames(int(level.player.stats.death_delay * 60) + 5)
+		if death == 0:
+			assert_eq(level.boss.health.current, full, "one death: the fight restarts as it was")
+	var expected := ceili(full * (1.0 - GameManager.config.mercy_boss_damage))
+	assert_eq(level.boss.health.current, expected, "two deaths: the partner restarts weakened")
+	await _enter_arena()
+	assert_almost_eq(level.hud.boss_bar_ratio(), float(expected) / full, 0.02, "the bar shows it")
+
+
 func test_roberto_is_untouchable_behind_his_clauses() -> void:
 	await _load(SALES)
 	await _enter_arena()

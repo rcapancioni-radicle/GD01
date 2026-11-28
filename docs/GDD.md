@@ -98,7 +98,8 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 
 ### 3.0bis Profondità del combattimento
 Tre mosse in più, senza aggiungere tasti obbligatori (vanno bene anche sul touch):
-- **Scatto:** tasto dedicato (Shift/L, gamepad B) oppure **doppio tocco** su una direzione. 0,16 s veloce con
+- **Scatto:** tasto dedicato (Shift/L, gamepad B); il **doppio tocco** su una direzione vale solo con i comandi touch
+  (dove non c'è il tasto), così su tastiera e gamepad due tocchi rapidi non fanno scattare per sbaglio. 0,16 s veloce con
   invulnerabilità (si passa attraverso una presa o un proiettile), uno per salto in aria, cooldown 0,45 s.
   Finisce con un colpo se si attacca a metà scatto.
 - **Colpo caricato (alla R-Type):** tenendo premuto l'attacco dopo il colpo la ventiquattrore si carica mentre si
@@ -106,7 +107,8 @@ Tre mosse in più, senza aggiungere tasti obbligatori (vanno bene anche sul touc
   scintille). Al rilascio: colpo di ventiquattrore potenziato e la **"proposta irrinunciabile"**, un biglietto
   gigante che attraversa lo schermo e **trapassa tutti i manager** (danno 4 / 8), fermandosi solo sui muri.
   Rilasciato prima del livello 1 non succede niente.
-- **Parata, "Obiezione gestita!":** un colpo nemico che arriva nei primi 0,12 s di un attacco viene annullato:
+- **Parata, "Obiezione gestita!":** un colpo nemico che arriva nei primi 0,12 s di un attacco **partito dopo almeno
+  0,35 s senza colpire** viene annullato (premere l'attacco di continuo non para: la parata è una scelta di tempo):
   il manager barcolla, i proiettili spariscono, combo e 100 punti. Non si parano i pericoli fissi (cavi, onde
   di DEPLOY, crateri); i boss non barcollano ma il colpo è comunque annullato.
 - **Punti deboli, legati ai moduli Radicle** (danno doppio, scritta "PUNTO DEBOLE!"):
@@ -364,6 +366,11 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 - **Combo:** ogni 5 colpi di fila senza essere colpiti il moltiplicatore sale (fino a ×4) e vale sui punti dei
   manager, dei soci e delle sagome; si azzera se il cliente viene colpito o dopo 3 s senza colpi.
 - **Grafica:** contorno scuro di 1 px su personaggi, oggetti e proiettili; ombre a due toni sugli abiti.
+
+## 4quater-bis. Aiuto invisibile (per lo stand)
+Dopo **2 morti dallo stesso COMMIT** (`mercy_deaths` in `game_config.tres`, 0 = spento) i manager ancora in giro
+perdono 1 energia e il socio riparte con il **25% di vita in meno** (`mercy_boss_damage`; la barra lo mostra).
+Nessun messaggio: chi gioca bene non se ne accorge, il visitatore occasionale arriva in fondo.
 
 ## 4quinquies. Modalità COMMESSA (rigiocabilità)
 La storia arcade resta com'è (per lo stand); dal titolo si sceglie anche **COMMESSA** o **SFIDA DEL GIORNO**.

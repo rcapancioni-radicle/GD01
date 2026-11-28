@@ -49,6 +49,9 @@ var _tap_dir: int = 0
 var _tap_left: float = 0.0
 var _held_dir: int = 0
 var _double_tap: bool = false
+## Dash on a double tap: with the touch controls (no dash button) or if the stats allow it.
+var double_tap_enabled: bool = false
+var _since_swing: float = INF
 var _parry_left: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = %Sprite
@@ -69,6 +72,7 @@ func _ready() -> void:
 	add_to_group(&"player")
 	sprite.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
 	sprite.light_mask = 0   # the room lights (additive) would wash out the skin
+	double_tap_enabled = stats.double_tap_on_keys or TouchControls.should_show()
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
 	health.reset()
@@ -292,9 +296,12 @@ func fire_charged_shot(level: int) -> ChargedShot:
 	return shot
 
 
-## Opened by every normal swing: a hit landing now is parried.
+## Opened by a normal swing that follows a pause (`parry_rest`): a hit landing now
+## is parried. Swinging again right away doesn't open it.
 func open_parry_window() -> void:
-	_parry_left = stats.parry_window
+	if _since_swing >= stats.parry_rest:
+		_parry_left = stats.parry_window
+	_since_swing = 0.0
 
 
 func is_parrying() -> bool:
@@ -467,6 +474,7 @@ func _update_timers(delta: float) -> void:
 	_contract_cooldown_left = maxf(_contract_cooldown_left - delta, 0.0)
 	_dash_cooldown_left = maxf(_dash_cooldown_left - delta, 0.0)
 	_parry_left = maxf(_parry_left - delta, 0.0)
+	_since_swing += delta
 	if is_on_floor():
 		_air_dash_used = false
 	if _slow_left > 0.0:
@@ -481,6 +489,8 @@ func _update_timers(delta: float) -> void:
 
 ## Two taps on the same direction within `double_tap_window` ask for a dash.
 func _update_double_tap(delta: float) -> void:
+	if not double_tap_enabled:
+		return
 	_tap_left = maxf(_tap_left - delta, 0.0)
 	var dir := 0
 	if input.move.x > 0.5:

@@ -18,8 +18,8 @@ func steps() -> Array[Dictionary]:
 		{"t": 0.9, "attack": true, "hold": true},  # swing, then charge...
 		{"t": 0.5},                                # ...release: charged swing
 	]
-	for i in 12:                                   # swings on the beat: parry his grab
-		s.append({"t": 0.3, "attack": true})
+	for i in 9:                                    # timed swings (a pause before each): parry his grab
+		s.append({"t": 0.45, "attack": true})
 	s.append({"t": 1.0})
 	return s
 

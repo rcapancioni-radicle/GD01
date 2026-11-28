@@ -84,6 +84,12 @@ func reset() -> void:
 	health_changed.emit(current, max_health)
 
 
+## Sets the hit points directly (clamped to 1..max, not a hit: no i-frames, no death).
+func set_current(value: int) -> void:
+	current = clampi(value, 1, max_health)
+	health_changed.emit(current, max_health)
+
+
 ## Starts i-frames without damage (e.g. after respawn).
 func grant_iframes(seconds: float) -> void:
 	_invulnerable_left = maxf(_invulnerable_left, seconds)
