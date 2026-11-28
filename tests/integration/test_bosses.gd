@@ -79,9 +79,16 @@ func test_defeating_angelo_releases_the_software_and_grants_select() -> void:
 	await wait_physics_frames(200)
 	assert_true(GameManager.is_boss_defeated(&"angelo"))
 	assert_true(GameManager.has_upgrade(&"db"), "cross reward: Radicle DB (SELECT)")
-	assert_signal_emitted_with_parameters(EventBus, "banner_requested", [tr("BOSS_ANGELO_STAMP")])
+	var banners: Array = []
+	for i in get_signal_emit_count(EventBus, "banner_requested"):
+		banners.append(get_signal_parameters(EventBus, "banner_requested", i)[0])
+	assert_has(banners, tr("BOSS_ANGELO_STAMP"))
+	assert_has(banners, tr("BANNER_EXIT_OPEN"), "then the way out is announced")
 	var exit: LevelExit = level.entities.get_children().filter(func(n: Node) -> bool: return n is LevelExit)[0]
 	assert_true(exit.visible, "the elevator appears")
+	assert_eq(exit.get_children().filter(func(n: Node) -> bool: return n is ExitPointer).size(), 1, "an arrow on it")
+	await wait_seconds(Level.VICTORY_STING + 0.2)
+	assert_ne(AudioManager.current_music, &"", "the floor's music comes back")
 	assert_eq(GameManager.boss_speed_multiplier(&"roberto"), 1.0 + GameManager.config.second_boss_speed_bonus)
 
 

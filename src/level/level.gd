@@ -13,6 +13,8 @@ const TALLY_SECONDS := 7.0
 const GAME_OVER_SECONDS := 3.0
 const STORE_EXTENSION := 60.0
 const DEADLINE_TICK_FROM := 10
+## Seconds of the victory sting before the floor's music comes back (boss beaten).
+const VICTORY_STING := 1.8
 ## Look of each theme: ambient light of the room, backdrop (a PNG in BACKDROP_DIR, laid
 ## over the theme's own columns), music. The light tints
 ## the environment only (tiles, backdrops, props): the characters keep their own colours.
@@ -303,6 +305,17 @@ func _on_boss_finished(defeated: Boss) -> void:
 	for node in entities.get_children():
 		if node is LevelExit:
 			(node as LevelExit).set_enabled(true)
+			node.add_child(ExitPointer.new())
+	# The partner went quiet for the last line: a victory sting, then the floor's music
+	# again, and the way out is shown (banner + arrows).
+	AudioManager.sfx(&"level_clear")
+	EventBus.banner_requested.emit(tr("BANNER_EXIT_OPEN"))
+	create_tween().tween_callback(_resume_music).set_delay(VICTORY_STING)
+
+
+func _resume_music() -> void:
+	if not completed:
+		AudioManager.music(THEME_LOOK.get(theme_name, THEME_LOOK[&"classic"])["music"])
 
 
 func _set_camera_limits(camera: Camera2D) -> void:
