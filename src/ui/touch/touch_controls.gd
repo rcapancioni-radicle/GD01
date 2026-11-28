@@ -1,24 +1,24 @@
 class_name TouchControls
 extends CanvasLayer
-## On-screen controls for phones and touchscreens: a d-pad on the left, jump /
-## attack / SELECT on the right, pause at the top. They are TouchScreenButtons
+## On-screen controls for phones and touchscreens: a floating stick on the left
+## (TouchJoystick), big attack / jump and smaller dash / SELECT on the right, low on
+## the floor band so the thumbs cover as little action as possible; pause at the top. They are TouchScreenButtons
 ## bound to the same input actions as the keyboard, so gameplay code is unchanged.
 ## Shown according to the "touch_controls" setting: auto (only on touch devices), on, off.
 
 const DIR := "res://assets/ui/touch/"
 ## [name, action, center, touch radius, passby (slide between buttons)]
+## Touch radius larger than the drawing: a thumb doesn't need to be precise.
 const LAYOUT: Array = [
-	["left", &"move_left", Vector2(22, 186), 16.0, true],
-	["right", &"move_right", Vector2(66, 186), 16.0, true],
-	["up", &"move_up", Vector2(44, 164), 16.0, true],
-	["down", &"move_down", Vector2(44, 208), 16.0, true],
-	["jump", &"jump", Vector2(354, 192), 20.0, false],
-	["attack", &"attack", Vector2(314, 202), 20.0, false],
-	["special", &"special", Vector2(326, 164), 15.0, false],
+	["attack", &"attack", Vector2(322, 202), 22.0, false],
+	["jump", &"jump", Vector2(362, 182), 22.0, false],
+	["dash", &"dash", Vector2(294, 174), 16.0, false],
+	["special", &"special", Vector2(334, 150), 14.0, false],
 	["pause", &"pause", Vector2(364, 50), 12.0, false],
 ]
 
 var buttons: Dictionary[StringName, TouchScreenButton] = {}
+var joystick: TouchJoystick
 
 
 func _init() -> void:
@@ -42,12 +42,16 @@ func _ready() -> void:
 		button.position = spec[2] - size * 0.5
 		add_child(button)
 		buttons[spec[1]] = button
+	joystick = TouchJoystick.new()
+	add_child(joystick)
 	refresh()
 
 
 ## Applies the setting (auto: only when the device has a touchscreen).
 func refresh() -> void:
 	visible = should_show()
+	if joystick and not visible:
+		joystick.release_all()
 
 
 static func should_show() -> bool:

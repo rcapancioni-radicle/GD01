@@ -78,12 +78,9 @@ touch_button() { # name size glyph-draw-args...
       -draw "circle $c,$c $c,$((c - r))" -stroke none -fill "#FFFFFFE0" "$@" "PNG32:assets/ui/touch/${name}_${state}.png"
   done
 }
-touch_button left 22 -draw "polygon 7,11 13,6 13,16"
-touch_button right 22 -draw "polygon 15,11 9,6 9,16"
-touch_button up 22 -draw "polygon 11,6 6,13 16,13"
-touch_button down 22 -draw "polygon 11,16 6,9 16,9"
-touch_button jump 30 -draw "polygon 15,7 8,16 12,16 12,22 18,22 18,16 22,16"
-touch_button attack 30 -fill "#5C3A1E" -draw "rectangle 9,11 21,20" -fill "$RADICLE_RED" -draw "rectangle 9,14 21,15" -fill "#FFFFFFE0" -draw "rectangle 13,8 17,10"
+touch_button jump 36 -draw "polygon 18,8 10,19 15,19 15,27 21,27 21,19 26,19"
+touch_button attack 36 -fill "#5C3A1E" -draw "rectangle 11,13 25,24" -fill "$RADICLE_RED" -draw "rectangle 11,17 25,18" -fill "#FFFFFFE0" -draw "rectangle 15,10 21,12"
+touch_button dash 28 -draw "polygon 7,8 13,14 7,20" -draw "polygon 14,8 20,14 14,20"
 touch_button special 24 -font assets/fonts/PressStart2P-Regular.ttf -pointsize 8 -gravity center -annotate +1+1 "DB"
 touch_button pause 18 -draw "rectangle 6,5 7,12" -draw "rectangle 10,5 11,12"
 

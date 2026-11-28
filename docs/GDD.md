@@ -99,8 +99,8 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
 
 ### 3.0bis Profondità del combattimento
 Tre mosse in più, senza aggiungere tasti obbligatori (vanno bene anche sul touch):
-- **Scatto:** tasto dedicato (Shift/L, gamepad B); il **doppio tocco** su una direzione vale solo con i comandi touch
-  (dove non c'è il tasto), così su tastiera e gamepad due tocchi rapidi non fanno scattare per sbaglio. 0,16 s veloce con
+- **Scatto:** tasto dedicato (Shift/L, gamepad B, tasto SCATTO sul touch). Il **doppio tocco** è spento di default
+  (`double_tap_on_keys`): tocchi rapidi o uno scatto del joystick farebbero scattare per sbaglio. 0,16 s veloce con
   invulnerabilità (si passa attraverso una presa o un proiettile), uno per salto in aria, cooldown 0,45 s.
   Finisce con un colpo se si attacca a metà scatto.
 - **Colpo caricato (alla R-Type):** tenendo premuto l'attacco dopo il colpo la ventiquattrore si carica mentre si
@@ -364,7 +364,9 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
 - **Canale principale: la build Web condivisa con un post LinkedIn** (spesso da telefono, nel browser di LinkedIn):
   ha molta più diffusione dello stand. Priorità: caricamento veloce, touch, primo minuto che aggancia, link e
   condivisione; kiosk e attract mode vengono dopo.
-- **Telefono:** comandi touch automatici, scatto col doppio tocco, build Web senza thread (nessuna intestazione
+- **Telefono:** comandi touch automatici: **joystick flottante** nella parte sinistra (compare dove si appoggia il
+  pollice, 8 direzioni: scale, accovacciarsi, diagonali), a destra **ATTACCO e SALTO grandi**, **SCATTO** e SELECT
+  più piccoli, bassi sulla fascia del pavimento; il doppio tocco è spento (ogni ingresso ha il tasto SCATTO); build Web senza thread (nessuna intestazione
   speciale sul server: va anche nel browser interno di LinkedIn), circa 11,6 MB compressi. Tenuto in verticale
   compare **"RUOTA IL TELEFONO"** e il gioco resta in pausa finché non si gira (`RotateHint`). Sul web il ritorno
   automatico al titolo del kiosk è spento.

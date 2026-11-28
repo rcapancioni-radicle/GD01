@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c36thi6hnw21d"
-path="res://.godot/imported/up_pressed.png-b21925605e87174da64bf220564888cf.ctex"
+uid="uid://cig1tvk75hkrb"
+path="res://.godot/imported/dash_normal.png-20bbb4a4f90c2464d9e0c0a908d8a055.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/touch/up_pressed.png"
-dest_files=["res://.godot/imported/up_pressed.png-b21925605e87174da64bf220564888cf.ctex"]
+source_file="res://assets/ui/touch/dash_normal.png"
+dest_files=["res://.godot/imported/dash_normal.png-20bbb4a4f90c2464d9e0c0a908d8a055.ctex"]
 
 [params]
 

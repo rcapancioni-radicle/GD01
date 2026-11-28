@@ -80,9 +80,8 @@ func test_double_tap_dashes() -> void:
 	assert_eq(_state(), &"Dash")
 
 
-func test_double_tap_is_off_without_touch_controls() -> void:
-	player.double_tap_enabled = TouchControls.should_show() or player.stats.double_tap_on_keys
-	assert_false(player.double_tap_enabled, "headless: no touchscreen, keys have a dash button")
+func test_double_tap_is_off_by_default() -> void:
+	assert_false(player.double_tap_enabled, "off by default: every input has a dash button")
 	player.input.move = Vector2.RIGHT
 	await wait_physics_frames(2)
 	player.input.move = Vector2.ZERO

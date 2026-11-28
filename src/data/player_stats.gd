@@ -63,8 +63,8 @@ extends Resource
 @export var dash_cooldown: float = 0.45
 ## Max seconds between the two taps of a double tap.
 @export var double_tap_window: float = 0.22
-## Double tap also on keyboard/gamepad (they have a dash button; off avoids accidental
-## dashes from short taps). With the touch controls shown it is always on.
+## Double tap to dash (off: keyboard, gamepad and touch all have a dash button, and
+## short taps or a flick of the touch stick would dash by mistake).
 @export var double_tap_on_keys: bool = false
 
 @export_group("Charged swing")

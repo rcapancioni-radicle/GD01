@@ -49,7 +49,8 @@ var _tap_dir: int = 0
 var _tap_left: float = 0.0
 var _held_dir: int = 0
 var _double_tap: bool = false
-## Dash on a double tap: with the touch controls (no dash button) or if the stats allow it.
+## Dash on a double tap: off unless the stats allow it (keys and touch have a dash button;
+## on a phone a quick flick of the stick would dash by mistake).
 var double_tap_enabled: bool = false
 var _since_swing: float = INF
 var _parry_left: float = 0.0
@@ -72,7 +73,7 @@ func _ready() -> void:
 	add_to_group(&"player")
 	sprite.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
 	sprite.light_mask = 0   # the room lights (additive) would wash out the skin
-	double_tap_enabled = stats.double_tap_on_keys or GameManager.touch_mode
+	double_tap_enabled = stats.double_tap_on_keys   # touch has a DASH button now
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
 	health.reset()

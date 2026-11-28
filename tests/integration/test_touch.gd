@@ -45,10 +45,42 @@ func test_jump_button_fires_the_jump_action() -> void:
 	assert_false(Input.is_action_pressed(&"jump"), "and releasing it releases jump")
 
 
-func test_every_action_has_a_button() -> void:
+func test_every_action_has_a_control() -> void:
 	var controls: TouchControls = add_child_autofree(TouchControls.new())
-	for action in [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"attack", &"special", &"pause"]:
+	for action in [&"jump", &"attack", &"dash", &"special", &"pause"]:
 		assert_true(controls.buttons.has(action), "button for %s" % action)
+	assert_not_null(controls.joystick, "a stick for the four directions")
+
+
+func _drag(at: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = 0
+	event.position = at
+	Input.parse_input_event(event)
+
+
+func test_floating_stick_moves_and_climbs() -> void:
+	SaveManager.set_setting("touch_controls", "on")
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	await wait_frames(2)
+	var start := Vector2(60, 180)                     # anywhere in the left part
+	_touch(start, true)
+	_drag(start + Vector2(14, 1))
+	await wait_frames(2)
+	assert_true(Input.is_action_pressed(&"move_right"), "drag right: walk right")
+	assert_false(Input.is_action_pressed(&"move_up"))
+	_drag(start + Vector2(1, -14))
+	await wait_frames(2)
+	assert_true(Input.is_action_pressed(&"move_up"), "drag up: climb")
+	assert_false(Input.is_action_pressed(&"move_right"))
+	_drag(start + Vector2(10, 10))
+	await wait_frames(2)
+	assert_true(Input.is_action_pressed(&"move_right") and Input.is_action_pressed(&"move_down"), "diagonals")
+	_touch(start + Vector2(10, 10), false)
+	await wait_frames(2)
+	for action in [&"move_left", &"move_right", &"move_up", &"move_down"]:
+		assert_false(Input.is_action_pressed(action), "released with the thumb")
+	controls.queue_free()
 
 
 func test_tapping_a_menu_row_chooses_it() -> void:
