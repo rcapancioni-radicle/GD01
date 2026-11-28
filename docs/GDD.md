@@ -355,7 +355,14 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   "PROGETTO CONSEGNATO… E FATTURATO!". Bonus finale: dati % ×100, icone ×1000. Logo, claim, sito, grazie.
 - **Aggiunte nel pacchetto 2:** `DELETE` di Angelo (fase 2: sparisce la piattaforma più vicina al cliente) e
   **upselling** di Roberto ("E CI METTIAMO ANCHE IL CRM?": due moduli +CRM/+ERP che inseguono il cliente).
-- **QR code verso radicle.it** nel finale e in classifica (`tools/gen_qr.py`, verificato con il lettore di macOS).
+- **QR code verso la pagina contatti** (`radicle.it/contatti/`, con parametri UTM `utm_source=gioco&utm_medium=qr&
+  utm_campaign=gd01`) nel finale e in classifica, con l'invito **PARLIAMONE** (`tools/gen_qr.py`, verificato con il
+  lettore di macOS anche dal fotogramma renderizzato). Nella **build Web** QR e scritta sono anche un **link** che apre
+  la pagina in una nuova scheda (`contact_url` in `game_config.tres`, `utm_medium=link` per distinguerlo dal QR); sul
+  desktop il link è spento (allo stand non si esce dal gioco), si accende con `contact_link_on_desktop`.
+- **Canale principale: la build Web condivisa con un post LinkedIn** (spesso da telefono, nel browser di LinkedIn):
+  ha molta più diffusione dello stand. Priorità: caricamento veloce, touch, primo minuto che aggancia, link e
+  condivisione; kiosk e attract mode vengono dopo.
 - **Rimandate (idee per un seguito):** `PUT` e DEADLOCK di Angelo; canone annuale di Roberto; Radicle Low-Code.
 
 ## 4quater. Migliorie per lo stand (pacchetto 1)

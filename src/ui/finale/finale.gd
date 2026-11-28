@@ -17,6 +17,7 @@ const T_END := 16.0
 
 @export var change_scene_when_done: bool = true
 
+var _qr: TextureRect
 var bonus: int = 0
 
 var _time: float = 0.0
@@ -62,17 +63,14 @@ func _ready() -> void:
 	UiKit.veil(_brand, 0.85)
 	var logo := TextureRect.new()
 	logo.texture = load("res://assets/brand/radicle_logo_pixel.png")
-	logo.position = Vector2(96, 60)
+	logo.position = Vector2(96, 48)
 	_brand.add_child(logo)
-	var claim := UiKit.label(self, GameManager.brand_line(), Vector2(0, 126), Color.WHITE, 8)
+	var claim := UiKit.label(self, GameManager.brand_line(), Vector2(0, 112), Color.WHITE, 8)
 	claim.reparent(_brand)
-	var thanks := UiKit.label(self, tr("FINALE_THANKS"), Vector2(0, 140), Palette.STEEL, 8)
+	var thanks := UiKit.label(self, tr("FINALE_THANKS"), Vector2(0, 124), Palette.STEEL, 8)
 	thanks.reparent(_brand)
-	var qr := TextureRect.new()
-	qr.texture = load("res://assets/brand/qr_radicle.png")
-	qr.scale = Vector2(2, 2)
-	qr.position = Vector2(163, 156)
-	_brand.add_child(qr)
+	var qr_size := UiKit.contact_qr_size()
+	_qr = UiKit.contact_qr(_brand, Vector2((UiKit.SCREEN.x - qr_size.x) * 0.5, UiKit.SCREEN.y - qr_size.y - 2))
 	AudioManager.music(&"finale")
 
 
@@ -104,6 +102,8 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if UiKit.is_contact_click(event, _qr):
+		return
 	if _time >= T_BRAND and event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
 		_finish()
 

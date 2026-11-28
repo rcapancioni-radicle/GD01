@@ -9,6 +9,7 @@ const HIGHLIGHT := Palette.GOLD
 
 var _time: float = 0.0
 var _rows: Array[Label] = []
+var _qr: TextureRect
 
 
 func _ready() -> void:
@@ -21,11 +22,8 @@ func _ready() -> void:
 	add_child(logo)
 	UiKit.label(self, tr("LEADERBOARD_TITLE"), Vector2(0, 48), Palette.RADICLE_RED)
 	UiKit.label(self, GameManager.brand_line(), Vector2(0, 212), Palette.STEEL)
-	var qr := TextureRect.new()
-	qr.texture = load("res://assets/brand/qr_radicle.png")
-	qr.scale = Vector2(2, 2)
-	qr.position = Vector2(318, 142)
-	add_child(qr)
+	var qr_size := UiKit.contact_qr_size()
+	_qr = UiKit.contact_qr(self, Vector2(UiKit.SCREEN.x - qr_size.x - 4, 210 - qr_size.y))
 	var table := SaveManager.get_high_scores()
 	for i in table.size():
 		var row := Label.new()
@@ -47,6 +45,8 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if UiKit.is_contact_click(event, _qr):
+		return
 	if event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
 		GameManager.attract_mode = false
 		_leave(Scenes.TITLE)

@@ -6,6 +6,12 @@ extends Resource
 ## Radicle claim and website, shown in the demo, title, leaderboard and finale.
 @export var brand_claim: String = "SOFTWARE GESTIONALI"
 @export var brand_site: String = "radicle.it"
+## Contact page opened by clicking the QR / "PARLIAMONE" (new tab on the web). The QR
+## image itself encodes the same page with utm_medium=qr (tools/gen_qr.py).
+@export var contact_url: String = "https://radicle.it/contatti/?utm_source=gioco&utm_medium=link&utm_campaign=gd01"
+## The click opens the page only in the web build (in the browser: a new tab); at a
+## stand the desktop build must not leave the game. On = also on desktop.
+@export var contact_link_on_desktop: bool = false
 
 @export_group("Cabinet")
 ## Free play (events/booths): START works without inserting a coin.
