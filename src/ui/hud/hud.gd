@@ -70,7 +70,8 @@ func _ready() -> void:
 	_dialogue.visible = false
 	_tally.visible = false
 	_deadline.visible = false
-	_debug.visible = OS.is_debug_build()
+	# Promo renders (trailer, social card) pass `-- --no-debug-hud`.
+	_debug.visible = OS.is_debug_build() and not "--no-debug-hud" in OS.get_cmdline_user_args()
 	_hi.text = tr("HUD_HI") % SaveManager.top_score()
 	_select.text = tr("HUD_SELECT")
 	_select.visible = false
