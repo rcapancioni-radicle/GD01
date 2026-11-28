@@ -3,8 +3,13 @@ extends Node
 ## collected records and defeated bosses. Emits changes through EventBus.
 
 const CONFIG_PATH := "res://src/data/game_config.tres"
+const TOUCH_ASSIST_PATH := "res://src/data/touch_assist.tres"
 
 var config: GameConfig
+## Help for touchscreen play (see TouchAssist), used while touch_mode is on.
+var touch_assist: TouchAssist
+## The touch controls are shown: set at the start of a run and when the option changes.
+var touch_mode: bool = false
 ## Coin-op credits; they survive between runs (the cabinet keeps them).
 var credits: int = 0
 ## Sprite sheet of the protagonist: &"client" or &"client_f" (chosen before a run).
@@ -50,6 +55,8 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	if config == null:
 		config = load(CONFIG_PATH) as GameConfig
+	if touch_assist == null:
+		touch_assist = load(TOUCH_ASSIST_PATH) as TouchAssist
 	reset_run()
 
 
@@ -78,6 +85,7 @@ func new_game() -> bool:
 
 
 func reset_run() -> void:
+	touch_mode = TouchControls.should_show()
 	score = 0
 	budget = config.starting_budget
 	lives = config.starting_lives
@@ -329,3 +337,24 @@ func _emit_all() -> void:
 	EventBus.lives_changed.emit(lives)
 	EventBus.records_changed.emit(records_collected, records_total)
 	EventBus.badges_changed.emit(badges)
+
+
+# --- Touch assist ---
+
+## Time scale of enemy and boss projectiles (slower on touch, same paths).
+func enemy_projectile_time_scale() -> float:
+	return touch_assist.enemy_projectile_speed if touch_mode else 1.0
+
+
+## Parry window and the pause it needs before the swing: easier on touch.
+func parry_window(stats: PlayerStats) -> float:
+	return touch_assist.parry_window if touch_mode else stats.parry_window
+
+
+func parry_rest(stats: PlayerStats) -> float:
+	return touch_assist.parry_rest if touch_mode else stats.parry_rest
+
+
+## Business cards steer toward managers (Radicle CRM, or always on touch).
+func homing_cards() -> bool:
+	return has_upgrade(&"crm") or (touch_mode and touch_assist.homing_cards)

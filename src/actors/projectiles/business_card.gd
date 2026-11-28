@@ -22,7 +22,7 @@ func setup(direction: int, stats: PlayerStats) -> void:
 	hit_stop = 0.025
 	velocity = Vector2(direction * stats.card_speed, 0.0)
 	_life = stats.card_lifetime
-	homing = GameManager.has_upgrade(&"crm")
+	homing = GameManager.homing_cards()
 	pierce = GameManager.has_upgrade(&"api")
 	if pierce:
 		_life *= 1.5

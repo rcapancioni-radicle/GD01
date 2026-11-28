@@ -111,6 +111,7 @@ func _cycle_touch(direction: int) -> void:
 	SaveManager.set_setting("touch_controls", modes[wrapi(i + direction, 0, modes.size())])
 	for node in get_tree().get_nodes_in_group(&"touch_controls"):
 		(node as TouchControls).refresh()
+	GameManager.touch_mode = TouchControls.should_show()
 
 
 func _close() -> void:

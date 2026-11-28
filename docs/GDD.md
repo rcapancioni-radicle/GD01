@@ -92,7 +92,8 @@ In giacca, postura eroica, ventiquattrore in pugno: un imprenditore o manager de
   piattaforma one-way.
 - **Scale:** su/giù per salire e scendere, attraversando le piattaforme; salto per staccarsi.
 - **Attacco:** a terra il colpo di ventiquattrore blocca il movimento (colpo "pesante" alla Black Tiger), in aria mantiene lo slancio;
-  ogni colpo lancia anche un biglietto da visita (cooldown 0,35 s, gittata ~140 px).
+  ogni colpo lancia anche un biglietto da visita (cooldown 0,2 s, più corto del colpo: **ogni colpo lancia un
+  biglietto**; gittata ~140 px).
 - **Colpito:** contraccolpo, 0,35 s senza controllo, 1 s di invulnerabilità lampeggiante. Caduta nel vuoto = morte.
 - Tutti i valori sono in `src/data/player_stats.tres`.
 
@@ -388,6 +389,14 @@ livello); badge, SELECT e combo solo quando contano. Il record resta in classifi
 non ancora salvati, icone da liberare, Store, ascensore (oltre ai pickup, già contornati e animati); il luccichio
 si spegne quando l'oggetto è stato usato. **Arredo = più scuro, senza contorno né luccichio** (`Deco.decor`: monitor,
 piante, schedari); restano accesi i riferimenti (insegna dello Store, Database, neon).
+
+## 4quater-quinquies. Aiuti per il touch (prova su telefono)
+Con i comandi touch visibili (`GameManager.touch_mode`) vale il profilo `src/data/touch_assist.tres`:
+- **biglietti a ricerca** del manager più vicino, anche in alto (al posto di "sparare in alto": sul telefono un
+  comando di mira in più peggiorerebbe le cose, e "su" serve già per le scale);
+- **proiettili nemici e dei soci al 75% della velocità**, stessa traiettoria (il tempo del proiettile rallenta);
+- **parata** con finestra di 0,2 s e senza pausa obbligatoria prima del colpo.
+Desktop e stand restano come sono.
 
 ## 4quater-bis. Aiuto invisibile (per lo stand)
 Dopo **2 morti dallo stesso COMMIT** (`mercy_deaths` in `game_config.tres`, 0 = spento) i manager ancora in giro

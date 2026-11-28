@@ -55,6 +55,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta *= GameManager.enemy_projectile_time_scale()   # slower on touch, same path
 	_time += delta
 	if return_after >= 0.0 and _time >= return_after and not _returning:
 		_returning = true

@@ -43,7 +43,8 @@ extends Resource
 @export var melee_hit_stop: float = 0.06
 ## Business cards are thrown together with the swing (Black Tiger style).
 @export var card_throw_time: float = 0.06
-@export var card_cooldown: float = 0.35
+## Shorter than a swing (0.28 s): every swing throws a card (play-tested: "shoot more").
+@export var card_cooldown: float = 0.2
 @export var card_damage: int = 1
 @export var card_speed: float = 240.0
 @export var card_lifetime: float = 0.6

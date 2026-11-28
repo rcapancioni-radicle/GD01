@@ -126,12 +126,13 @@ func test_attack_swings_and_throws_a_card() -> void:
 	assert_eq(_state(), &"Idle")
 
 
-func test_card_cooldown() -> void:
+func test_every_swing_throws_a_card() -> void:
+	assert_lt(player.stats.card_cooldown, player.stats.attack_duration, "cards never skip a swing")
 	player.input.attack_pressed = true
 	await wait_physics_frames(18)
 	player.input.attack_pressed = true
 	await wait_physics_frames(6)
-	assert_eq(projectiles.get_child_count(), 1, "second swing within cooldown throws nothing")
+	assert_eq(projectiles.get_child_count(), 2, "two swings in a row, two cards")
 
 
 func test_hazard_hurts_then_iframes() -> void:

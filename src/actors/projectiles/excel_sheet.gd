@@ -20,6 +20,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta *= GameManager.enemy_projectile_time_scale()   # slower on touch, same arc
 	velocity.y += GRAVITY * delta
 	position += velocity * delta
 	_life -= delta

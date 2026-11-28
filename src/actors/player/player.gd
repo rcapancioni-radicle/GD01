@@ -72,7 +72,7 @@ func _ready() -> void:
 	add_to_group(&"player")
 	sprite.sprite_frames = SpriteSheets.get_frames(GameManager.client_skin)
 	sprite.light_mask = 0   # the room lights (additive) would wash out the skin
-	double_tap_enabled = stats.double_tap_on_keys or TouchControls.should_show()
+	double_tap_enabled = stats.double_tap_on_keys or GameManager.touch_mode
 	health.max_health = stats.max_health
 	health.invulnerability_time = stats.invulnerability_time
 	health.reset()
@@ -299,8 +299,8 @@ func fire_charged_shot(level: int) -> ChargedShot:
 ## Opened by a normal swing that follows a pause (`parry_rest`): a hit landing now
 ## is parried. Swinging again right away doesn't open it.
 func open_parry_window() -> void:
-	if _since_swing >= stats.parry_rest:
-		_parry_left = stats.parry_window
+	if _since_swing >= GameManager.parry_rest(stats):
+		_parry_left = GameManager.parry_window(stats)
 	_since_swing = 0.0
 
 
