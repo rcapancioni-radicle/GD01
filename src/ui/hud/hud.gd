@@ -1,8 +1,9 @@
 class_name Hud
 extends CanvasLayer
-## In-game HUD: energy, lives (backups), badges, SELECT, combo, deadline, hi
-## score, score, budget, data %; banners (COMMIT, ROLLBACK...), the dialogue box
-## and the end-of-level tally. Overlays are components: PauseMenu,
+## In-game HUD, kept minimal (play-tested on phones: "too much information"): energy
+## and score always; the deadline only in its last minute; lives, budget and data %
+## pop up for a moment when they change; badges, SELECT and combo only when they
+## matter. Banners (COMMIT, ROLLBACK...), the dialogue box and the end-of-level tally. Overlays are components: PauseMenu,
 ## ContinueScreen, BossBar (this class keeps a small facade over them).
 
 ## CONTINUE screen outcome.
@@ -11,10 +12,14 @@ signal continue_expired
 ## Pause menu: back to the title requested.
 signal quit_to_title_requested
 
-const PIP_SIZE := Vector2(6, 6)
+const PIP_SIZE := Vector2(8, 8)
 const PIP_FULL := Color(1, 1, 1, 1)
 const PIP_EMPTY := Color(1, 1, 1, 0.2)
 const DEADLINE_WARNING := 30
+## The deadline shows up only in its last minute.
+const DEADLINE_SHOWN_FROM := 60
+## Seconds a changed counter (lives, budget, data) stays on screen.
+const POP_SECONDS := 2.0
 const WARNING_COLOR := Palette.DANGER
 const BANNER_SECONDS := 1.2
 const DIALOGUE_SECONDS := 4.5
@@ -27,6 +32,10 @@ var pause: PauseMenu
 var continue_screen: ContinueScreen
 var boss_bar: BossBar
 var touch_controls: TouchControls
+var _deadline_enabled: bool = false
+var _pops: Dictionary[Label, Tween] = {}
+var _last_budget: int = 0
+var _last_records: int = 0
 
 @onready var _energy_label: Label = %EnergyLabel
 @onready var _pips: HBoxContainer = %Pips
@@ -51,7 +60,10 @@ var touch_controls: TouchControls
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_energy_label.text = tr("HUD_ENERGY")
+	_energy_label.visible = false            # the pips say it
+	_pips.position.y = 6
+	_lives.position.y = 18
+	_hi.visible = false                       # the record lives in the leaderboard
 	_pause_label.text = tr("HUD_PAUSE")
 	_pause_label.visible = false
 	_banner.visible = false
@@ -88,6 +100,8 @@ func _ready() -> void:
 	_on_records_changed()
 	_on_lives_changed(GameManager.lives)
 	_on_badges_changed(GameManager.badges)
+	_budget.visible = false
+	_records.visible = false
 
 
 func bind_player(player: Player) -> void:
@@ -96,8 +110,23 @@ func bind_player(player: Player) -> void:
 	_on_health_changed(player.health.current, player.health.max_health)
 
 
+## The level has a deadline: it shows up in its last minute (see _on_deadline_changed).
 func set_deadline_visible(shown: bool) -> void:
-	_deadline.visible = shown
+	_deadline_enabled = shown
+	_deadline.visible = false
+
+
+## Shows a counter for a moment, then fades it out.
+func _pop(label: Label) -> void:
+	label.visible = true
+	label.modulate.a = 1.0
+	if _pops.has(label) and _pops[label]:
+		_pops[label].kill()
+	var tween := create_tween()
+	tween.tween_interval(POP_SECONDS)
+	tween.tween_property(label, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(label.hide)
+	_pops[label] = tween
 
 
 func _process(_delta: float) -> void:
@@ -234,6 +263,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 func _on_lives_changed(lives: int) -> void:
 	_lives.text = tr("HUD_LIVES") % lives
+	_pop(_lives)
 
 
 func _on_badges_changed(badges: int) -> void:
@@ -243,6 +273,7 @@ func _on_badges_changed(badges: int) -> void:
 
 func _on_deadline_changed(seconds_left: int) -> void:
 	_deadline.text = tr("HUD_DEADLINE") % [seconds_left / 60, seconds_left % 60]
+	_deadline.visible = _deadline_enabled and seconds_left <= DEADLINE_SHOWN_FROM
 	var warning := seconds_left <= DEADLINE_WARNING
 	_deadline.modulate = WARNING_COLOR if warning else Color.WHITE
 	# Blink in the last seconds.
@@ -269,7 +300,14 @@ func _on_score_changed(score: int) -> void:
 
 func _on_budget_changed(budget: int) -> void:
 	_budget.text = tr("HUD_BUDGET") % budget
+	if is_node_ready() and budget != _last_budget:
+		_pop(_budget)
+	_last_budget = budget
 
 
 func _on_records_changed() -> void:
-	_records.text = tr("HUD_RECORDS") % GameManager.records_percent()
+	var percent := GameManager.records_percent()
+	_records.text = tr("HUD_RECORDS") % percent
+	if is_node_ready() and percent > _last_records:
+		_pop(_records)
+	_last_records = percent

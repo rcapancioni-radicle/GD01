@@ -378,6 +378,11 @@ Per il pubblico il rimando resta chiaro, ma si evitano problemi di diritti d'imm
   manager, dei soci e delle sagome; si azzera se il cliente viene colpito o dopo 3 s senza colpi.
 - **Grafica:** contorno scuro di 1 px su personaggi, oggetti e proiettili; ombre a due toni sugli abiti.
 
+## 4quater-ter. HUD essenziale (prova su telefono: "troppe informazioni")
+Sempre a schermo solo **energia** (indicatori più grandi, senza scritta) e **punti**. La **deadline** compare
+nell'ultimo minuto; **vite**, **budget** e **dati %** compaiono 2 s quando cambiano (le vite anche a inizio
+livello); badge, SELECT e combo solo quando contano. Il record resta in classifica.
+
 ## 4quater-bis. Aiuto invisibile (per lo stand)
 Dopo **2 morti dallo stesso COMMIT** (`mercy_deaths` in `game_config.tres`, 0 = spento) i manager ancora in giro
 perdono 1 energia e il socio riparte con il **25% di vita in meno** (`mercy_boss_damage`; la barra lo mostra).
