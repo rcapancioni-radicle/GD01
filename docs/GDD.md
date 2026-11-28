@@ -567,6 +567,18 @@ all'atrio moderno. Il contrasto caldo (rame, ottone) → freddo (Radicle) raccon
 - **Getti di vapore** (`~`): pericolo a tempo (pausa 2 s, sbuffi di avviso 0,6 s, getto 1 s); i getti vicini sono
   sfasati. Regola della zona: aspetta lo sbuffo, passa nella pausa.
 
+### 7.4 Il nome Radicle negli ambienti
+- **Grande, tono su tono, periodico:** ogni fondale porta la scritta RADICLE (font del gioco ×2, con le radici della
+  I) nel materiale della zona; si ripete con il fondale, una volta per schermata. Ingresso: incisa nel marmo; open
+  space: adesivo sulla parete; archivio: stencil spruzzato; Legacy: in rilievo sui pannelli; atrio Radicle:
+  pellicola satinata sul vetro; magazzino: stencil sopra le scaffalature (`wall_name` in `backdrops.py`).
+- **Targa per zona** (`Z`, `BrandMark`): una targa vestita sul tema (ottone, poster, stencil, targa di macchina
+  rivettata, pannello retroilluminato), una per zona, anche nei livelli dei soci e all'inizio della COMMESSA.
+- Regola: dietro gli attori, niente luccichio, non interattivo; i personaggi si leggono sempre per primi.
+- **Schemi di livello diversi per zona, niente buchi** (prova sul telefono: "i buchi sono difficili"): ingresso
+  scalinata al mezzanino, open space scrivanie + sala a vetri + pila di scatoloni, archivio torri di scaffali,
+  Legacy due corsie, atrio pannelli sospesi. Un test vieta i buchi nei pavimenti di livelli e blocchi.
+
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).
 - **Colore:** rosso Radicle **`#AF2318`**, unico colore del brand.

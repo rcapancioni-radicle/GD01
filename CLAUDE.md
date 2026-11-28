@@ -11,6 +11,9 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
 - Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
 - Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
+- Anteprima del link (LinkedIn, Open Graph): `tools/make_social_card.sh` → `docs/promo/social_card.png`; l'export
+  Web la copia accanto al gioco e scrive l'URL assoluto (`GAME_URL=https://… tools/export.sh Web`).
+  Render promozionali senza etichetta di debug: aggiungere `-- --no-debug-hud`.
 - Trailer promozionale di 30 s (LinkedIn/YouTube): `tools/make_trailer.sh` → `build/trailer/radicle_trailer_16x9.mp4` e
   `_1x1.mp4` (regia in `tools/trailer/trailer.gd`, serve `ffmpeg`; musica = tema zona A, SFX registrati dal gioco).
   A schermo i boss sono solo ruoli (**IL DEVELOPER**, **IL COMMERCIALE**), mai i nomi.
@@ -35,7 +38,8 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (`--quit-after 780`).
   Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
   `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`);
-  zona Legacy (vapore, Custode): `tests/visual/legacy_demo.tscn` (`--quit-after 300`).
+  zona Legacy (vapore, Custode): `tests/visual/legacy_demo.tscn` (`--quit-after 300`; `-- <col> <riga>` per un altro punto
+  del livello 1); un blocco COMMESSA: `tests/visual/chunk_preview.tscn` (`-- <id blocco>`).
   Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
 
 ## Controlli (input map)
@@ -130,7 +134,7 @@ docs/          GDD e note di design
 - Caratteri del livello 1 in più: `B` scatoloni (solido), `b` cassetta d'archivio (si rompe con un colpo e lascia budget),
   `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
   `K` terminale COMMIT, `1`-`5` icone della Silicon Valley, `o` neon, `w` monitor, `p` pianta, `f` schedario,
-  `S` insegna dello Store, `E` ascensore (fine livello), `O` caldaia (il database della sala macchine Legacy), `T` Custode del Legacy (tuba, schede perforate), `~` getto di vapore (pericolo a tempo). Le mappe si possono generare con uno script, ma quello che
+  `S` insegna dello Store, `E` ascensore (fine livello), `O` caldaia (il database della sala macchine Legacy), `T` Custode del Legacy (tuba, schede perforate), `~` getto di vapore (pericolo a tempo), `Z` marchio Radicle (targa vestita sul tema della zona, `BrandMark`). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
   (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; fondali **spaziali** in %Backdrops: `Level._build_backdrops` stende il PNG del tema

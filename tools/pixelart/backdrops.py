@@ -83,6 +83,52 @@ class Img:
         return out
 
 
+# --- Radicle's name on the walls ----------------------------------------------------
+_MARK = None
+
+
+def _wordmark():
+    global _MARK
+    if _MARK is None:
+        import brand_marks
+        _MARK = brand_marks.wordmark()
+    return _MARK
+
+
+def _shade(c, k):
+    """k > 0 lightens, k < 0 darkens (keeps the wall's own texture under the letters)."""
+    return tuple(max(0, min(255, int(v + k))) for v in c[:3]) + (c[3],)
+
+
+def _blend(c, color, a):
+    t = hex_rgba(color)
+    return tuple(int(c[i] + (t[i] - c[i]) * a) for i in range(3)) + (c[3],)
+
+
+def wall_name(img, cx, top, letters, roots, scale=2, mode="tint", edge=0, with_roots=True):
+    """RADICLE painted big on a backdrop (centered on cx), tone on tone so the actors
+    still read first; it repeats with the backdrop, once per screen.
+    letters / roots: (color, alpha) to tint toward; edge: a 1 px lit (+) or shadow (-)
+    line under each letter stroke (engraved or embossed)."""
+    pixels, w, h = _wordmark()
+    ox = cx - w * scale // 2
+    for (x, y) in pixels:
+        is_root = y >= 9
+        if is_root and not with_roots:
+            continue
+        color, alpha = roots if is_root else letters
+        for dy in range(scale):
+            for dx in range(scale):
+                px, py = (ox + x * scale + dx) % W, top + y * scale + dy
+                if 0 <= py < H:
+                    img.px[py][px] = _blend(img.px[py][px], color, alpha)
+        if edge and not is_root and (x, y + 1) not in pixels:
+            for dx in range(scale):
+                px, py = (ox + x * scale + dx) % W, top + (y + 1) * scale
+                if 0 <= py < H:
+                    img.px[py][px] = _shade(img.px[py][px], edge)
+
+
 # --- Sky and far skyline ------------------------------------------------------------
 def skyline_far():
     img = Img("#141E3C")
@@ -301,6 +347,8 @@ def windows_office():
     # Skirting.
     img.rect(0, 198, W - 1, 223, "#2E3648")
     img.rect(0, 198, W - 1, 198, "#6E7A90")
+    # Radicle's name as a wall decal on the partition (grey-blue, roots in red).
+    wall_name(img, 202, 150, ("#7E8AA0", 0.6), ("#B04A42", 0.6))
     return img
 
 
@@ -361,15 +409,9 @@ def wall_lobby():
     img.rect(ax + 18, ay + 14, ax + 41, ay + 29, "#D8A040")
     img.rect(ax + 30, ay + 6, ax + 45, ay + 12, "#2E2A26")
     img.rect(ax + 8, ay + 25, ax + 15, ay + 29, "#6A8A5A")
-    for k, (hx, hy) in enumerate(((0, -4), (3, 0), (-3, -2))):
-        cx, cy = 222 + k * 24, 132
-        for y in range(cy - 7, cy + 8):
-            for x in range(cx - 7, cx + 8):
-                d2 = (x - cx) ** 2 + (y - cy) ** 2
-                if d2 <= 49:
-                    img.put(x, y, "#6A5434" if d2 > 32 else "#F4F0E6")
-        img.rect(min(cx, cx + hx), min(cy, cy + hy), max(cx, cx + hx), max(cy, cy + hy), "#2E2A26")
-        img.rect(cx - 6, cy + 10, cx + 6, cy + 11, "#8A7048")       # brass plate
+    # Radicle's name engraved in the marble of the right bay (darker letters, lit lower
+    # edge), the roots inlaid in a muted red.
+    wall_name(img, 292, 132, ("#7E6E54", 0.6), ("#8E3A2A", 0.65), edge=20)
     # Dark wood skirting with a brass line.
     img.rect(0, 198, W - 1, 223, "#3A2A1C")
     img.rect(0, 198, W - 1, 198, "#B08A58")
@@ -578,6 +620,8 @@ def wall_archive():
     img.rect(0, 199, W - 1, 199, "#8A7028")
     for x in range(0, W, 7):
         img.put(x + (x // 7) % 3, 198, "#7A6630")                    # worn paint
+    # Radicle's name sprayed big through a stencil above the door (faded red on concrete).
+    wall_name(img, 286, 54, ("#8E3A2E", 0.5), ("#8E3A2E", 0.5))
     return img
 
 
@@ -641,6 +685,8 @@ def wall_radicle():
         img.rect(lx, 7, lx + 15, 7, "#38C8E0")
     img.rect(0, 212, W - 1, 223, "#232C40")
     img.rect(0, 212, W - 1, 212, "#38C8E0")
+    # Radicle's name as a frosted film on the glass, over the racks (roots in red).
+    wall_name(img, 192, 56, ("#C8D4F0", 0.35), ("#D8402E", 0.6))
     return img
 
 
@@ -687,6 +733,8 @@ def wall_warehouse():
                 if rnd.random() < 0.5:
                     img.rect(bx + 3, top + 4, bx + 8, top + 7, "#E8E8E0")         # label
                 bx += w + rnd.randrange(3, 8)
+    # Radicle's name stencilled big on the wall band above the racks.
+    wall_name(img, 160, 20, ("#8A96A4", 0.45), ("#8A96A4", 0.45), with_roots=False)
     # Hanging lamps.
     for lx in range(48, W, 96):
         img.rect(lx, 0, lx, 26, "#1E2630")
@@ -819,6 +867,9 @@ def wall_legacy():
     _gear(img, 318, 92, 34, 12, 0.15, ["#3E2E24", "#5A4232", "#7A5A40", "#9A7448"])
     _gear(img, 276, 46, 15, 8, 0.4, ["#3E2E24", "#6B5020", "#8E6C28", "#C69B3E"])
 
+    # Radicle's name embossed on the panels under the gear (lighter copper, shadow below),
+    # the roots in copper red.
+    wall_name(img, 300, 146, ("#B08A68", 0.75), ("#B8482E", 0.7), edge=-24)
     # Vertical pipes with gauges and collars.
     for px in (30, 360):
         for y in range(26, 204):
