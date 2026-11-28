@@ -13,7 +13,7 @@ extends RefCounted
 ##
 ## Directives:
 ##   @name <translation key>            @deadline <seconds>
-##   @theme <lobby|office|archive|radicle|datacenter|sales|warehouse> <first column>
+##   @theme <lobby|office|archive|legacy|radicle|datacenter|sales|warehouse> <first column>
 ##   @arena <first col> <last col>      boss arena (the boss entity stands inside)
 ##   @spawner <col> <row> <entity char> <interval s> <max alive>
 
@@ -49,6 +49,10 @@ const TILE_SHELF_BOXES := Vector2i(3, 2)
 const TILE_SHELF_GAP := Vector2i(4, 2)
 const TILE_FLOOR_ARCHIVE_DRAIN := Vector2i(5, 2)
 const TILE_FLOOR_ARCHIVE_STAIN := Vector2i(6, 2)
+const TILE_FLOOR_LEGACY := Vector2i(7, 2)
+const TILE_WALL_LEGACY := Vector2i(0, 3)
+const TILE_GIRDER := Vector2i(1, 3)
+const TILE_FLOOR_LEGACY_GRATE := Vector2i(2, 3)
 const NO_TILE := Vector2i(-1, -1)
 
 ## Look-alike variants of a tile (same collision), picked per cell so long runs of
@@ -58,6 +62,7 @@ const VARIANTS := {
 	TILE_SHELF: [TILE_SHELF, TILE_SHELF, TILE_SHELF_BOXES, TILE_SHELF_GAP],
 	TILE_FLOOR_ARCHIVE: [TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE, TILE_FLOOR_ARCHIVE,
 		TILE_FLOOR_ARCHIVE_DRAIN, TILE_FLOOR_ARCHIVE_STAIN],
+	TILE_FLOOR_LEGACY: [TILE_FLOOR_LEGACY, TILE_FLOOR_LEGACY, TILE_FLOOR_LEGACY, TILE_FLOOR_LEGACY_GRATE],
 }
 
 ## Theme without @theme directives (the sandbox): the original zone A tiles.
@@ -71,6 +76,7 @@ const THEME_TILES := {
 	&"datacenter": {"floor": TILE_FLOOR_B, "wall": TILE_WALL_B, "platform": TILE_PLATFORM_B},
 	&"sales": {"floor": TILE_FLOOR_LOBBY, "wall": TILE_WALL_LOBBY, "platform": TILE_PLATFORM_A},
 	&"warehouse": {"floor": TILE_FLOOR_WAREHOUSE, "wall": TILE_WALL_WAREHOUSE, "platform": TILE_RACK},
+	&"legacy": {"floor": TILE_FLOOR_LEGACY, "wall": TILE_WALL_LEGACY, "platform": TILE_GIRDER},
 }
 
 var rows: PackedStringArray = []

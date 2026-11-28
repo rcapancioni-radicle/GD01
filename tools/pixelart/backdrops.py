@@ -10,6 +10,7 @@ Outputs (paths fixed by src/level/level_base.tscn):
   border_pillar.png  24 px pillar that Level draws where the theme changes
   wall_archive.png   basement archive: ceiling beams and duct, warm concrete, shelving bay, lamp
   wall_radicle.png   Radicle floor: glass panels, racks behind, the red roots
+  wall_legacy.png    legacy machine hall (steampunk): riveted panels, arched opening, gears, pipes
 Usage: tools/pixelart/backdrops.py [--preview DIR]
 """
 import os
@@ -698,6 +699,153 @@ def wall_warehouse():
     return img
 
 
+# --- Legacy machine hall (steampunk zone) -------------------------------------------
+def _gear(img, cx, cy, r, teeth, angle, tones):
+    """A spoked gear, lit from the upper left; tones dark -> light (4)."""
+    import math
+    for y in range(int(cy - r - 5), int(cy + r + 6)):
+        for x in range(int(cx - r - 5), int(cx + r + 6)):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            a = math.atan2(dy, dx) - angle
+            outer = r + (4 if math.cos(a * teeth) > 0.2 else 0)
+            if d > outer or d < r * 0.2:
+                continue
+            spoke = any(abs(math.sin(math.atan2(dy, dx) - angle - k * math.pi / 3)) * d < 3 for k in range(3))
+            if r * 0.36 < d < r * 0.76 and not spoke:
+                continue
+            light = -(dx / max(d, 1)) * 0.6 - (dy / max(d, 1)) * 0.8
+            level = 1 + (1 if light > 0.25 else 0) - (1 if light < -0.4 else 0)
+            if d > outer - 1.2 or abs(d - r * 0.76) < 0.8 or abs(d - r * 0.36) < 0.8:
+                level = 0
+            img.put(x, y, tones[max(0, min(3, level))])
+    img.rect(int(cx) - 1, int(cy) - 1, int(cx) + 1, int(cy) + 1, tones[0])
+
+
+def _gauge(img, cx, cy, r, value):
+    import math
+    for y in range(cy - r - 1, cy + r + 2):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = math.hypot(x - cx, y - cy)
+            if d <= r + 1:
+                img.put(x, y, "#1A1410" if d > r else "#C69B3E" if d > r - 1.5 else "#E9DDBF")
+    a = math.pi * (0.8 + value * 1.4)
+    for k in range(r - 1):
+        img.put(round(cx + math.cos(a) * k), round(cy + math.sin(a) * k), "#AF2318")
+    img.put(cx, cy, "#1A1410")
+
+
+def wall_legacy():
+    """Legacy machine hall. Same value plan as the other zones: dark ceiling with the
+    copper pipe bundle, then a warm mid-light wall of riveted panels behind the actors
+    (dark suits read on it); an arched opening on the furnace hall at dusk, a big gear,
+    pipes with gauges. The steampunk mood of the zone the client must leave behind."""
+    import math
+    img = Img("#6A5040")
+    rnd = random.Random(9)
+    # Riveted panels: close warm tones, lit top/left edge, soft seams, brass rivets.
+    tones = ["#6A5040", "#6E5343", "#725746", "#66503F"]
+    for row, by in enumerate(range(26, 204, 30)):
+        off = 24 if row % 2 else 0
+        for bx in range(-off, W, 48):
+            img.rect(bx, by, bx + 47, by + 29, tones[rnd.randrange(len(tones))])
+            img.rect(bx, by, bx + 46, by, "#86664E")
+            img.rect(bx, by, bx, by + 28, "#7E604A")
+            img.rect(bx + 47, by, bx + 47, by + 29, "#4E3A2E")
+            img.rect(bx, by + 29, bx + 47, by + 29, "#4E3A2E")
+            for rx, ry in ((4, 4), (43, 4), (4, 25), (43, 25)):
+                img.put(bx + rx, by + ry, "#B08A3A")
+                img.put(bx + rx, by + ry + 1, "#4E3A2E")
+    for _ in range(22):                                              # verdigris streaks
+        x, y = rnd.randrange(W), rnd.randrange(40, 180)
+        for k in range(rnd.randint(4, 10)):
+            if k % 2 == 0:
+                img.put(x, y + k, "#56766A")
+
+    # Arched opening on the furnace hall (x 120..232): dusk glow, chimneys, flywheel.
+    x0, x1, y0, y1 = 122, 230, 44, 176
+    cx, r = (x0 + x1) / 2, (x1 - x0) / 2
+
+    def inside(x, y):
+        return x0 <= x <= x1 and y <= y1 and (y >= y0 + r or (x - cx) ** 2 + (y - (y0 + r)) ** 2 <= r * r)
+
+    sky = ["#5C4A3A", "#8A6E50", "#C39A68", "#F2C987"]
+    for y in range(y0 - 2, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if inside(x, y):
+                t = (y - y0 + 6) / (y1 - y0) * 3.0
+                i = min(int(t), 3)
+                img.put(x, y, sky[min(i + 1, 3)] if (t - int(t)) * 16 > BAYER[y % 4][x % 4] else sky[i])
+    for y in range(int(y1 - 70), y1 + 1):                            # furnace glow, low
+        for x in range(x0, x1 + 1):
+            d = math.hypot((x - 160) / 1.6, y - (y1 - 8))
+            if inside(x, y) and d < 46 and (1 - d / 46) * 16 > BAYER[y % 4][x % 4] * 0.7:
+                img.put(x, y, "#FFE6A8")
+    _gear(img, 204, 120, 30, 10, 0.3, ["#4A3324", "#5C4030", "#6E4E38", "#7E5C42"])   # far flywheel
+    x = x0
+    while x < x1:                                                    # chimneys, factory line
+        w, h = rnd.randint(6, 12), rnd.randint(10, 30)
+        for yy in range(y1 - h, y1 + 1):
+            for xx in range(x, min(x + w, x1 + 1)):
+                if inside(xx, yy):
+                    img.put(xx, yy, "#4A3324")
+        if rnd.random() < 0.5:
+            for yy in range(y1 - h - rnd.randint(10, 24), y1 - h):
+                for xx in (x + w // 2, x + w // 2 + 1):
+                    if inside(xx, yy):
+                        img.put(xx, yy, "#4A3324")
+        x += w + rnd.randint(1, 5)
+    for yy in range(58, 72):                                         # the dirigible
+        for xx in range(134, 178):
+            e = ((xx - 156) / 21) ** 2 + ((yy - 65) / 6.5) ** 2
+            if e <= 1 and inside(xx, yy):
+                img.put(xx, yy, "#8A6E50" if yy < 62 else "#5C4A3A" if yy < 69 else "#4A3324")
+    img.rect(150, 72, 162, 74, "#4A3324")
+    for y in range(y0 - 4, y1 + 5):                                  # iron frame, brass rivets
+        for x in range(x0 - 5, x1 + 6):
+            if not inside(x, y) and any(inside(x + ox, y + oy) for ox, oy in ((4, 0), (-4, 0), (0, 4), (0, -4))):
+                img.put(x, y, "#B08A3A" if (x + y) % 9 == 0 else "#3A3F40")
+    for y in range(y0, y1 + 1):                                      # mullions
+        for xx in (int(cx), x0 + 36, x1 - 36):
+            if inside(xx, y) and (xx == int(cx) or y > y0 + r - 24):
+                img.put(xx, y, "#3A3F40")
+    for x in range(x0, x1 + 1):
+        if inside(x, 110):
+            img.put(x, 110, "#3A3F40")
+    img.rect(x0 - 8, y1 + 1, x1 + 8, y1 + 5, "#5A605C")              # sill
+    img.rect(x0 - 8, y1 + 1, x1 + 8, y1 + 1, "#7E847E")
+
+    # Big gear on the wall, half in shadow, and a small one meshing.
+    _gear(img, 318, 92, 34, 12, 0.15, ["#3E2E24", "#5A4232", "#7A5A40", "#9A7448"])
+    _gear(img, 276, 46, 15, 8, 0.4, ["#3E2E24", "#6B5020", "#8E6C28", "#C69B3E"])
+
+    # Vertical pipes with gauges and collars.
+    for px in (30, 360):
+        for y in range(26, 204):
+            for dx in range(-3, 4):
+                t = (dx + 3) / 6
+                c = ["#DE965A", "#AD5F30", "#7A3C20", "#4A2416"][min(3, int(t * 4))]
+                if y % 44 in (10, 11, 12):
+                    c = ["#F0D584", "#C69B3E", "#8E6C28", "#5A4219"][min(3, int(t * 4))]
+                img.put(px + dx, y, c)
+    _gauge(img, 30, 84, 7, 0.65)
+    _gauge(img, 360, 140, 6, 0.3)
+
+    # Ceiling: dark slab and the copper pipe bundle (backing of the HUD).
+    img.vgradient(0, 25, ["#140F0C", "#1C1511", "#241B16"])
+    for i, (yc, rr) in enumerate([(5, 3), (13, 4), (21, 2)]):
+        for x in range(W):
+            for dy in range(-rr, rr + 1):
+                t = (dy + rr) / (2 * rr + 1)
+                c = ["#DE965A", "#AD5F30", "#7A3C20", "#4A2416"][min(3, int(t * 4))]
+                if x % 64 in range(i * 9 + 18, i * 9 + 22):
+                    c = ["#F0D584", "#C69B3E", "#8E6C28", "#5A4219"][min(3, int(t * 4))]
+                img.put(x, yc + dy, c)
+    img.rect(0, 25, W - 1, 25, "#3E2E24")
+    return img
+
+
+
 OUTPUTS = {
     "skyline_far": skyline_far,
     "city_mid": city_mid,
@@ -707,6 +855,7 @@ OUTPUTS = {
     "wall_archive": wall_archive,
     "wall_radicle": wall_radicle,
     "wall_warehouse": wall_warehouse,
+    "wall_legacy": wall_legacy,
 }
 
 

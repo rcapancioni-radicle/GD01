@@ -473,6 +473,90 @@ eeeeeeeeeeeeeeee
 ]
 TILES += [("\n".join(["." * 16] * 16), {})] * 1
 
+# --- Legacy machine hall (steampunk zone): riveted iron, brass trims, girders ------
+LEGACY = dict(a="#E8C46A", b="#A8802E", c="#4A3618", d="#1E2224", e="#7A817C", f="#545B58",
+              g="#6A716D", h="#383E3D", r="#D4AA4C", s="#2A2F2F", v="#3D6E62")
+TILES[23] = (
+    # 23 floor_legacy: a brass edge over a riveted iron plate.
+    """
+aaaaaaaaaaaaaaaa
+bbbbbbbbbbbbbbbb
+cccccccccccccccc
+deeeeeeeeeeeeeed
+dfrffffffffffrfd
+dffffffffffffffd
+dffgfffffffffffd
+dffffffffffffgfd
+dffffffffffffffd
+dfffffffgffffffd
+dffffffffffffffd
+dffffffffffffffd
+dfrffffffffffrfd
+dhhhhhhhhhhhhhhd
+dhhhhhhhhhhhhhhd
+dddddddddddddddd
+""", LEGACY)
+TILES += [
+    # 24 wall_legacy: dark iron plates, staggered, rivets and a streak of verdigris.
+    ("""
+dddddddddddddddd
+hfffffffdhfffffh
+hfrfffffdhfffrfh
+hfffffffdhfffffh
+hffvffffdhfffffh
+hffvffffdhfffffh
+hfffffffdhffffvh
+hssssssssssssssh
+dddddddddddddddd
+fffdhffffffffdhf
+frfdhffffffrfdhf
+fffdhffffffffdhf
+fffdhfffvffffdhf
+fffdhfffvffffdhf
+sssssssssssssssh
+dddddddddddddddd
+""", LEGACY),
+    # 25 girder_legacy: riveted flange on an X lattice (one-way platform).
+    ("""
+aaaaaaaaaaaaaaaa
+eeeeeeeeeeeeeeee
+frffffffrfffffff
+hhhhhhhhhhhhhhhh
+ef....feef....fe
+.ef..fe..ef..fe.
+..effe....effe..
+...ff......ff...
+..fhhf....fhhf..
+.fh..hf..fh..hf.
+fh....hffh....hf
+ffffffffffffffff
+hhhhhhhhhhhhhhhh
+................
+................
+................
+""", LEGACY),
+    # 26 floor_legacy_grate: the floor with a vent grate (variant).
+    ("""
+aaaaaaaaaaaaaaaa
+bbbbbbbbbbbbbbbb
+cccccccccccccccc
+deeeeeeeeeeeeeed
+dfrffffffffffrfd
+dffffffffffffffd
+dffddddddddddffd
+dffdsdsdsdsdsffd
+dffdsdsdsdsdsffd
+dffdsdsdsdsdsffd
+dffddddddddddffd
+dffffffffffffffd
+dfrffffffffffrfd
+dhhhhhhhhhhhhhhd
+dhhhhhhhhhhhhhhd
+dddddddddddddddd
+""", LEGACY),
+]
+TILES += [("\n".join(["." * 16] * 16), {})] * 5
+
 # Glass panes get a translucent fill where the grid is '.' inside the frame.
 GLASS_FILL = {15: "#9FB4C866"}
 
@@ -497,12 +581,12 @@ def main(argv):
     tiles = [render_tile(i, t, p) for i, (t, p) in enumerate(TILES)]
     # Rows of 8: write each row as a strip, then stack.
     atlas = bytearray()
-    for row in (tiles[:8], tiles[8:16], tiles[16:24]):
+    for row in (tiles[:8], tiles[8:16], tiles[16:24], tiles[24:32]):
         for y in range(16):
             for t in row:
                 atlas += t[y * 64:(y + 1) * 64]
     out = os.path.join(preview, "tiles.png") if preview else os.path.join(ROOT, OUT)
-    write_png([atlas], 128, 48, out, scale=6 if preview else 1)
+    write_png([atlas], 128, 64, out, scale=6 if preview else 1)
     print(out)
 
 
