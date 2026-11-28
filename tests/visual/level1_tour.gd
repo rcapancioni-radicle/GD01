@@ -6,9 +6,9 @@ extends Node
 const LEVEL := preload("res://src/level/level_1/level_1.tscn")
 ## Stops in cell coordinates (feet on the cell bottom).
 const STOPS: Array[Vector2i] = [
-	Vector2i(3, 12), Vector2i(31, 7), Vector2i(43, 12), Vector2i(62, 12),
-	Vector2i(89, 6), Vector2i(101, 12), Vector2i(121, 12), Vector2i(130, 10),
-	Vector2i(157, 4), Vector2i(169, 12), Vector2i(192, 12), Vector2i(204, 12),
+	Vector2i(3, 12), Vector2i(31, 6), Vector2i(40, 4), Vector2i(62, 12),
+	Vector2i(87, 10), Vector2i(102, 9), Vector2i(120, 12), Vector2i(130, 4),
+	Vector2i(157, 7), Vector2i(169, 12), Vector2i(192, 12), Vector2i(204, 12),
 ]
 
 var level: Level

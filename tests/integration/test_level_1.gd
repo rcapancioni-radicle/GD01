@@ -182,3 +182,40 @@ func test_mercy_after_two_deaths_weakens_the_managers() -> void:
 	await wait_physics_frames(int(level.player.stats.death_delay * 60) + 5)
 	assert_eq(enemy.health.current, maxi(1, full - 1), "two deaths since the COMMIT: one hit point less")
 	assert_eq(level.deaths_since_commit, 2)
+
+
+## One jump: hold jump, push `dir` for `push` frames, then wait to land.
+func _jump(dir: float, push: int) -> void:
+	var p := level.player
+	p.input.jump_pressed = true
+	p.input.jump_held = true
+	p.input.move = Vector2(dir, 0)
+	await wait_physics_frames(push)
+	p.input.move = Vector2.ZERO
+	await wait_physics_frames(45)
+	p.input.jump_held = false
+	await wait_physics_frames(5)
+
+
+func _feet_row() -> int:
+	return roundi(level.player.global_position.y / LevelMap.TILE_SIZE)
+
+
+func test_the_lobby_staircase_is_climbed_by_jumping() -> void:
+	var p := level.player
+	p.use_device_input = false
+	p.health.invulnerable = true
+	await _move_player_to(level.map.cell_bottom_center(Vector2i(21, 12)))
+	for target in [11, 9, 7, 5]:
+		await _jump(1.0, 26)
+		assert_eq(_feet_row(), target, "step at row %d" % target)
+
+
+func test_the_archive_towers_are_climbed_tier_by_tier() -> void:
+	var p := level.player
+	p.use_device_input = false
+	p.health.invulnerable = true
+	await _move_player_to(level.map.cell_bottom_center(Vector2i(130, 12)))
+	for target in [11, 9, 7, 5]:
+		await _jump(0.0, 1)
+		assert_eq(_feet_row(), target, "shelf at row %d" % target)
