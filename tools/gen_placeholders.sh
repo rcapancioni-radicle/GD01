@@ -92,6 +92,9 @@ python3 tools/pixelart/backdrops.py >/dev/null
 # --- Brand: pixel logo + app icon -------------------------------------------
 magick assets/brand/radicle_logo.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel.png"
 magick assets/brand/radicle_logo_white.png -resize 192x -channel A -threshold 50% +channel "PNG32:assets/brand/radicle_logo_pixel_white.png"
+# Boot splash (web loading page and desktop start): the white logo on the dark brand ground.
+magick -size 384x160 xc:"#0E0A09" assets/brand/radicle_logo_pixel_white.png -gravity center -geometry +0-8 -composite \
+  "PNG32:assets/brand/boot_splash.png"
 magick -size 128x128 xc:"$RADICLE_RED" -font assets/fonts/PressStart2P-Regular.ttf -pointsize 72 \
   -fill white -gravity center -annotate +4+4 "R" "PNG32:icon.png"
 
@@ -121,7 +124,7 @@ assets/sprites/deco/elevator.png 32 48
 LIST
 
 # Strip timestamps/metadata so regenerating produces byte-identical files (clean git diffs).
-OUTPUTS=(assets/sprites/*/*.png assets/ui/touch/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png
+OUTPUTS=(assets/sprites/*/*.png assets/ui/touch/*.png assets/tiles/*.png assets/backgrounds/*.png assets/brand/radicle_logo_pixel*.png assets/brand/boot_splash.png
          icon.png)
 for f in "${OUTPUTS[@]}"; do
   magick "$f" -strip -define png:exclude-chunk=date,time "PNG32:$f"
