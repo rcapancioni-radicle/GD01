@@ -11,6 +11,9 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
 - Import headless (va rifatto dopo nuovi asset o nuove `class_name`): `godot --headless --path . --import`
 - Test: `tools/run_tests.sh` (import + GUT headless; `-gselect=test_save_manager` per un solo file)
 - Rigenera asset placeholder: `tools/gen_placeholders.sh` (grafica) e `tools/gen_audio.py` (SFX + musica chiptune)
+- **Pubblicazione web:** `tools/publish_pages.sh` esporta e pubblica la build su GitHub Pages nel repository pubblico
+  `rcapancioni-radicle/radicle-gioco` (solo build) → https://rcapancioni-radicle.github.io/radicle-gioco/
+  (anche GD01 è pubblico: niente segreti, foto o dati personali nel repository).
 - Anteprima del link (LinkedIn, Open Graph): `tools/make_social_card.sh` → `docs/promo/social_card.png`; l'export
   Web la copia accanto al gioco e scrive l'URL assoluto (`GAME_URL=https://… tools/export.sh Web`).
   Render promozionali senza etichetta di debug: aggiungere `-- --no-debug-hud`.

@@ -14,7 +14,7 @@ extends Resource
 @export var contact_link_on_desktop: bool = false
 ## Where the web game lives: challenge links point here when the page address is
 ## unknown (desktop builds, tests). In the browser the current page is used.
-@export var game_url: String = "https://radicle.it/gioco/"
+@export var game_url: String = "https://rcapancioni-radicle.github.io/radicle-gioco/"
 ## Contact page in the note a player forwards to their manager (tracked apart).
 @export var manager_contact_url: String = "https://radicle.it/contatti/?utm_source=gioco&utm_medium=manager&utm_campaign=gd01"
 ## Sharing (challenge a colleague, tell your manager) exists in the web build; at a

@@ -24,7 +24,7 @@ for preset in "${presets[@]}"; do
     # Link preview (LinkedIn, Teams, WhatsApp): absolute image URL where the game is hosted.
     # GAME_URL overrides GameConfig.game_url (e.g. GAME_URL=https://example.org/gioco/).
     url="${GAME_URL:-$(sed -n 's/^game_url = "\(.*\)"$/\1/p' src/data/game_config.tres)}"
-    url="${url:-https://radicle.it/gioco/}"
+    url="${url:-https://rcapancioni-radicle.github.io/radicle-gioco/}"
     sed -i '' "s#__GAME_URL__#${url}#g" "$out"
     cp docs/promo/social_card.png "$(dirname "$out")/social_card.png"
     echo "Link preview: ${url}social_card.png"
