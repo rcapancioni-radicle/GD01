@@ -32,5 +32,6 @@ func _throw() -> void:
 	for launch in FAN:
 		var sheet: ExcelSheet = SHEET_SCENE.instantiate()
 		sheet.velocity = Vector2(launch.x * e.facing, launch.y)
+		sheet.sprite_id = e.data.projectile_sprite
 		e.get_parent().add_child(sheet)
 		sheet.global_position = hand.global_position

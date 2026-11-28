@@ -1,11 +1,14 @@
 class_name ExcelSheet
 extends Hitbox
-## Spreadsheet thrown by the Excel Keeper: arcs with gravity, breaks on walls.
+## Spreadsheet thrown by the Excel Keeper (a punch card from the Legacy keeper):
+## arcs with gravity, breaks on walls.
 
 const GRAVITY := 380.0
 const LIFETIME := 3.0
 
 var velocity: Vector2 = Vector2.ZERO
+## Sprite sheet id (set before entering the tree).
+var sprite_id: StringName = &"excel_sheet"
 var _life: float = LIFETIME
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
@@ -13,7 +16,7 @@ var _life: float = LIFETIME
 
 func _ready() -> void:
 	monitoring = true
-	_sprite.sprite_frames = SpriteSheets.get_frames(&"excel_sheet")
+	_sprite.sprite_frames = SpriteSheets.get_frames(sprite_id)
 	_sprite.play(&"spin")
 	body_entered.connect(_on_body_entered)
 	hit_landed.connect(func(_hurtbox: Area2D) -> void: queue_free())

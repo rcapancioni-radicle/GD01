@@ -305,6 +305,9 @@ def draw_head(cv, spec, x, y, wear_glasses):
     if wear_glasses:
         art, gdx, gdy = body["glasses"][spec["glasses"]]
         cv.stamp(art, x + gdx, y + gdy)
+    if spec.get("hat"):
+        art, tdx, tdy = parts.HERO_HATS[spec["hat"]]
+        cv.stamp(art, x + tdx, y + tdy)
 
 
 def draw_smear(cv, smear):
@@ -505,6 +508,16 @@ CAST = {
         glasses="square", prop="sheet_big",
         palette=palette(skin=SKIN, hair=ramp("#3A2E24", "#6B5A4A", "#8A7862", "#A8967E"), coat=SUIT_GREEN,
                         shirt=WHITE_SHIRT, tie=ramp("#12502C", "#1E7A45"), pants=DARK_PANTS)),
+    # The Legacy keeper (steampunk machine hall): frock coat, top hat, monocle, a
+    # stack of punch cards for shield and ammunition.
+    "legacy_keeper": person(
+        "assets/sprites/enemies/legacy_keeper.png", KEEPER_POSES, body="heroic", torso="suit", hair="short",
+        glasses="monocle", hat="top", prop="punch_cards",
+        palette=palette(skin=SKIN, hair=ramp("#4A4A50", "#7A7A82", "#A2A2AA", "#C4C4CC"),
+                        coat=ramp("#140E12", "#24181F", "#3A2832", "#563C4A"), shirt=WHITE_SHIRT,
+                        tie=ramp("#6B5020", "#C69B3E"), pants=ramp("#140E12", "#24181F", "#3A2832"),
+                        prop=["#0E0A0C", "#2A2026", "#3E3038", "#5A4652"], accent=["#7E170F", "#C8301E"],
+                        paper=["#6E5A3A", "#E9DDBF", "#3A2C1E"])),
     "micromanager_f": person(
         "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", torso="blazer_f", hair="bob",
         skirt="short", prop="clipboard",

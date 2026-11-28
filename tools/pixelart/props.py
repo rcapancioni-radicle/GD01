@@ -536,6 +536,27 @@ abcbbbba
 ...aa...
 """]
 
+# Punch card thrown by the Legacy keeper: beige card, cut corner, holes; spinning.
+PUNCH = ["""
+.aaaaaaa
+abbbbbba
+abcbbcba
+abbcbbba
+acbbbcba
+abbcbbba
+abcbbbca
+aaaaaaaa
+""", """
+...aa...
+..abba..
+.abcbba.
+abbbbcba
+acbbbbba
+.abcbba.
+..abba..
+...aa...
+"""]
+
 HAZARD = ["""
 ................
 ................
@@ -724,6 +745,7 @@ PALETTES = {
     "backup": dict(a="#3A4250", b="#1C2230", c="#101418", w="#E8ECF0", k="#1C2230", r="#AF2318", f="#FFFFFF"),
     "card": dict(r="#AF2318", a="#FFFFFF", b="#EEEEEE", c="#8A96A8"),
     "xls": dict(a="#1E7A45", b="#CFEBD9", c="#5CB080"),
+    "punch": dict(a="#6E5A3A", b="#E9DDBF", c="#3A2C1E"),
     "hazard": dict(a="#F2C230", b="#1A1A1A", c="#3A3A3A", d="#2A2A2A", s="#FFF3A0", S="#FF9A3C"),
     "quote": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", d="#2FA35A"),
     "invoice": dict(a="#8A96A8", b="#FFFFFF", c="#9FB4C8", r="#FF9A3C", w="#FFFFFF"),
@@ -784,6 +806,7 @@ SHEETS = [
     ("assets/sprites/pickups/backup.png", "backup", BACKUP),
     ("assets/sprites/projectiles/business_card.png", "card", CARD),
     ("assets/sprites/projectiles/excel_sheet.png", "xls", XLS),
+    ("assets/sprites/projectiles/punch_card.png", "punch", PUNCH),
     ("assets/sprites/props/hazard.png", "hazard", HAZARD),
     ("assets/sprites/boss_fx/quote.png", "quote", [QUOTE]),
     ("assets/sprites/boss_fx/invoice.png", "invoice", [INVOICE]),

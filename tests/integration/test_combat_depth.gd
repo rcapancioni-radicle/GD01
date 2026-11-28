@@ -262,6 +262,6 @@ func test_weak_spot_doubles_the_damage() -> void:
 
 func test_every_manager_has_a_module_weakness() -> void:
 	for id in ["micromanager", "micromanager_f", "micromanager_senior", "excel_keeper", "excel_keeper_f",
-			"manager_in_call", "manager_in_call_f"]:
+			"legacy_keeper", "manager_in_call", "manager_in_call_f"]:
 		var data := load("res://src/data/enemies/%s.tres" % id) as EnemyData
 		assert_has([&"charged", &"select", &"card"], data.weakness, "%s has a weak spot" % id)

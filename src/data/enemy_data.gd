@@ -22,6 +22,8 @@ extends Resource
 @export var weakness_multiplier: int = 2
 ## Localization key of the line shown in the speech bubble ("" = none).
 @export var bubble_key: String = ""
+## Sprite of what it throws (the Excel keepers: spreadsheets; the Legacy keeper: punch cards).
+@export var projectile_sprite: StringName = &"excel_sheet"
 @export var drops: Array[DropEntry] = []
 
 

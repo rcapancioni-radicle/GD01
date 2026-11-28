@@ -727,6 +727,14 @@ HERO_GLASSES = {
     "square": ("""
 ......gGegG
 """, 0, 4),
+    # Gold monocle on the eye facing the light, with its chain.
+    "monocle": ("""
+.........yYy
+.........y.Y
+.........yYy
+..........y.
+..........y.
+""", 0, 3),
 }
 
 # Clipboard (the Micromanager), held by its clip. Anchor (3, 0).
@@ -758,6 +766,35 @@ dDDDDDDDd
 ddddddddd
 """, 4, 5)
 
+
+# A stack of punch cards (the Legacy keeper's shield): beige cards, punched holes,
+# the cut corner. Same size and anchor as sheet_big.
+PROPS["punch_cards"] = ("""
+.dddddddd
+dDDDDDDDd
+dDfDDfDDd
+dDDfDDDfd
+dfDDDfDDd
+dDDDfDDfd
+dDfDDDfDd
+dDDDDfDDd
+dfDfDDDfd
+dDDDDDDDd
+ddddddddd
+""", 4, 5)
+
+# Hats, drawn over the hair (heroic head, 11 px wide). Top hat: crown lit from the
+# right, accent band, wide brim.
+HERO_HATS = {
+    "top": ("""
+...ccccccc...
+..cCCCCCkKc..
+..cCCCCCkKc..
+..crrrrrrRc..
+ccccccccccccc
+.cCCCCCCCkkc.
+""", -1, -3),
+}
 
 # --- Heroic versions of the other parts (the Silicon Valley icons, the dummy) -----------
 def heroize_torso(text):

@@ -36,7 +36,7 @@ func test_guaranteed_records_count_only_certain_records() -> void:
 
 
 func test_enemy_resources_load_and_reference_existing_sprites() -> void:
-	for id in ["micromanager", "manager_in_call", "excel_keeper"]:
+	for id in ["micromanager", "manager_in_call", "excel_keeper", "legacy_keeper"]:
 		var data := load("res://src/data/enemies/%s.tres" % id) as EnemyData
 		assert_not_null(data, id)
 		assert_eq(String(data.id), id)
