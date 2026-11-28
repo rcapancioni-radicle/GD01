@@ -16,7 +16,7 @@ const SFX_IDS: Array[StringName] = [
 	&"dash", &"charge_ready", &"charge_full", &"charged_shot", &"heavy_swing", &"parry",
 	&"hit", &"enemy_out", &"grab", &"throw", &"swoop",
 	&"coin", &"record", &"patch", &"badge", &"backup", &"extension",
-	&"commit", &"rollback", &"cabinet", &"icon", &"deadline_tick",
+	&"commit", &"rollback", &"cabinet", &"icon", &"deadline_tick", &"steam",
 	&"menu_move", &"menu_confirm", &"menu_back", &"coin_insert", &"buy", &"denied",
 	&"game_over", &"level_clear",
 ]

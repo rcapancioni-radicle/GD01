@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/level/props/steam_vent.gd" id="1_vent"]
+
+[sub_resource type="RectangleShape2D" id="Shape_vent"]
+size = Vector2(12, 52)
+
+[node name="SteamVent" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_vent")
+damage = 1
+repeat_hits = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("Shape_vent")

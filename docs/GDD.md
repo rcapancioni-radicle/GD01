@@ -422,7 +422,24 @@ La storia arcade resta com'è (per lo stand); dal titolo si sceglie anche **COMM
 - **Moduli Radicle** (1 tra 3 dopo ogni fase, offerte dal seme): ERP (colpo +1), CRM (biglietti a ricerca), DB
   (SELECT), Firewall (energia +1, fino a 2), Workflow (scatto pronto in metà tempo), API (i biglietti trapassano),
   Backup (una vita), Cloud (+30 s di deadline).
-- **Consegna:** punti delle fasi × triangolo; migliori punteggi (sempre e del giorno) salvati; poi iniziali e classifica.
+- **Tipo di progetto** (dal seme), ognuno premia un modo diverso di giocare le stesse stanze; il bonus si somma
+  prima del triangolo:
+  | Progetto | Obiettivo | Bonus |
+  |---|---|---|
+  | App low-code | finire prima: secondi di deadline avanzati | 40 punti/s |
+  | ERP in cloud | zero regressioni: fasi senza perdere vite | 4.000 a fase |
+  | Migrazione in cloud | nessun dato perso: % di record raccolti | 120 punti/% |
+- **Consegna:** obiettivo + punti delle fasi × triangolo; migliori punteggi (sempre e del giorno) salvati; poi
+  iniziali e classifica.
+- **Passaparola (solo web):** nei risultati, menu **SFIDA UN COLLEGA** (link con seme, punteggio da battere e
+  versione: `?sfida=…&punti=…&v=…`; sul telefono il foglio di condivisione nativo, altrove copia negli appunti),
+  **SEGNALA RADICLE AL TUO MANAGER** (testo pronto con i servizi e la pagina contatti, `utm_medium=manager`;
+  email sul desktop) e CONTINUA. Chi apre un link vede **SFIDA DI UN COLLEGA** nel titolo; nel briefing
+  "DA BATTERE", nei risultati "SFIDA VINTA!" o "MANCANO N PUNTI". Pensato per gli specialisti che giocano e poi
+  girano il gioco ai colleghi e ai manager.
+- **Link versionati:** lo stesso seme deve dare la stessa commessa. `challenge_version` nella configurazione va
+  alzata a ogni cambio di blocchi, settori, progetti o moduli (un test confronta l'impronta del contenuto); un link
+  di una versione vecchia mostra "SFIDA SCADUTA: OGGI" e fa giocare la sfida del giorno.
 - Dati in `src/data/commessa/commessa_config.tres`; logica in `src/level/commessa/` (`CommessaRun`, `CommessaBuilder`,
   `CommessaLevel`), schermate in `src/ui/commessa/`.
 
@@ -533,6 +550,22 @@ Confronto con Black Tiger: tecnica corretta (contorno, luce da destra, 3-4 toni)
   onda del DEPLOY), `pull` ("la logica sta nel DB"), `special` (Angelo: hotfix al portatile aperto davanti al petto;
   Roberto: un trancio di pizza portato alla bocca, il pranzo di lavoro), `offer` (sconfitto: la mano tesa).
   In **SCEGLI IL TUO AVVERSARIO** i soci sono ritratti in posa `tell` (la sfida); quello già battuto con la mano tesa.
+
+### 7.3 La zona Legacy (sala macchine steampunk)
+Bozzetto di direzione artistica: `docs/art/mockup_steampunk_vs_today.png` (script in
+`tools/pixelart/mockups/steampunk.py`). Decisione: lo steampunk **solo in una zona**, non in tutto il gioco. Il
+Legacy è il mondo dei sistemi vecchi da cui il cliente fugge; le radici rosse di Radicle lo attraversano e portano
+all'atrio moderno. Il contrasto caldo (rame, ottone) → freddo (Radicle) racconta la migrazione.
+- **Livello 1:** colonne 144-175, tra l'archivio e l'atrio Radicle (`@theme legacy 144`).
+- **Ambiente:** fondale `wall_legacy` (pannelli rivettati caldi e chiari dietro gli attori, soffitto scuro con il
+  fascio di tubi di rame, apertura ad arco sulla fonderia al tramonto con ciminiere e dirigibile, ingranaggi,
+  manometri); tile di ferro rivettato con bordo d'ottone (variante con griglia), travi reticolari come piattaforme,
+  scale di ferro; lampadine in gabbia d'ottone al posto dei neon (alcune tremolano).
+- **Il database è una caldaia d'ottone** (`O`): vetro d'ispezione verde con i record che salgono, manometri.
+- **Custode del Legacy** (`T`): tuba con fascia rossa, monocolo d'oro, finanziera; lancia un ventaglio di **schede
+  perforate** (comportamento del Custode dell'Excel, 4 energia, 300 punti). Battuta: "ABBIAMO SEMPRE FATTO COSI'!".
+- **Getti di vapore** (`~`): pericolo a tempo (pausa 2 s, sbuffi di avviso 0,6 s, getto 1 s); i getti vicini sono
+  sfasati. Regola della zona: aspetta lo sbuffo, passa nella pausa.
 
 ## 7bis. Brand Radicle
 - **Logo:** `assets/brand/radicle_logo.png` (rosso, sfondo trasparente) e `radicle_logo_white.png` (per fondali scuri).

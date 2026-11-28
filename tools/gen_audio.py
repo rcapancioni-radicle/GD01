@@ -142,6 +142,7 @@ def sfx():
         "land": tone(0.06, 400, 200, "noise", volume=0.25),
         "hurt": tone(0.24, 420, 140, duty=0.5, volume=0.5, vibrato=30),
         "death": seq(*[tone(0.12, note_freq(n), duty=0.5, volume=0.45) for n in ["E5", "C5", "A4", "F4", "D4", "A3"]]),
+        "steam": mix(tone(0.55, 5200, 2400, "noise", volume=0.35, attack=0.03), tone(0.5, 900, 600, "noise", volume=0.15)),
         "dash": mix(tone(0.12, 1800, 500, "noise", volume=0.4), tone(0.1, 330, 660, duty=0.125, volume=0.2)),
         "charge_ready": arpeggio(["E6", "B6"], 0.05, wave_fn="triangle", volume=0.35),
         "charge_full": mix(arpeggio(["E6", "G#6", "B6", "E7"], 0.04, wave_fn="triangle", volume=0.4),

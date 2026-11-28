@@ -34,7 +34,8 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   Modalità COMMESSA (briefing, fase Logistica, modulo, arena, risultati): `tests/visual/commessa_tour.tscn`
   (`--quit-after 780`).
   Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
-  `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`).
+  `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`);
+  zona Legacy (vapore, Custode): `tests/visual/legacy_demo.tscn` (`--quit-after 300`).
   Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
 
 ## Controlli (input map)
@@ -124,12 +125,12 @@ docs/          GDD e note di design
   `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala, `r` radici,
   `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes`: `D` sagoma, `^` cavi scoperti,
   `m` Micromanager, `c` Manager in Call, `x` Custode dell'Excel, `$` budget, `*` record, `+` patch.
-- Direttive in testa alla mappa: `@name <chiave>`, `@deadline <s>`, `@theme <lobby|office|archive|radicle> <colonna>`
+- Direttive in testa alla mappa: `@name <chiave>`, `@deadline <s>`, `@theme <lobby|office|archive|legacy|radicle> <colonna>`
   (tile, luce ambiente e sfondo per tema), `@spawner <col> <riga> <carattere> <intervallo> <max>`.
 - Caratteri del livello 1 in più: `B` scatoloni (solido), `b` cassetta d'archivio (si rompe con un colpo e lascia budget),
   `g` vetrata (decorazione), `k` badge, `C` armadio chiuso,
   `K` terminale COMMIT, `1`-`5` icone della Silicon Valley, `o` neon, `w` monitor, `p` pianta, `f` schedario,
-  `S` insegna dello Store, `E` ascensore (fine livello), `O` caldaia (il database della sala macchine Legacy). Le mappe si possono generare con uno script, ma quello che
+  `S` insegna dello Store, `E` ascensore (fine livello), `O` caldaia (il database della sala macchine Legacy), `T` Custode del Legacy (tuba, schede perforate), `~` getto di vapore (pericolo a tempo). Le mappe si possono generare con uno script, ma quello che
   si versiona è il `.txt`.
 - `Level` costruisce tile, scale ed entità, imposta i limiti della camera e applica le regole: tema corrente
   (luce della stanza su tile, fondali e arredi con `Level._set_room_tint`, **mai sui personaggi**; fondali **spaziali** in %Backdrops: `Level._build_backdrops` stende il PNG del tema
