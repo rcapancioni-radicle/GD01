@@ -8,6 +8,7 @@ signal freed(icon: SiliconIcon)
 @export var data: IconData
 
 var is_frozen: bool = true
+var _glint: Glint
 
 var _sprite: AnimatedSprite2D
 var _health: HealthComponent
@@ -33,6 +34,7 @@ func _ready() -> void:
 	hurtbox.add_child(shape)
 	add_child(hurtbox)
 	_health.died.connect(free_icon)
+	_glint = Glint.attach(self, Rect2(-10, -44, 20, 36), 1.4)
 
 
 func guaranteed_records() -> int:
@@ -43,6 +45,7 @@ func free_icon() -> void:
 	if not is_frozen:
 		return
 	is_frozen = false
+	_glint.queue_free()
 	_sprite.play(&"idle")
 	AudioManager.sfx(&"icon")
 	Fx.paper_burst(self, global_position + Vector2(0, -24), 10)

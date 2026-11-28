@@ -26,6 +26,7 @@ func _ready() -> void:
 	_sprite.play(&"idle")
 	_hurtbox.hurt.connect(_on_hurt)
 	_health.died.connect(_on_died)
+	Glint.attach(self, Rect2(-6, -15, 12, 10))
 
 
 func guaranteed_records() -> int:

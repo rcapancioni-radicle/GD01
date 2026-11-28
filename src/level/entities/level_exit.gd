@@ -26,6 +26,7 @@ func _ready() -> void:
 	shape.position = Vector2(0, -20)
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
+	Glint.attach(self, Rect2(-12, -44, 24, 40), 1.4)
 
 
 ## Hidden and inactive until enabled (e.g. after the boss of the floor).

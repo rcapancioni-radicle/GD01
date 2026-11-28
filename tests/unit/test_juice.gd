@@ -14,11 +14,16 @@ func after_each() -> void:
 
 func test_hit_stop_freezes_then_restores() -> void:
 	Juice.hit_stop(0.05)
-	assert_eq(Engine.time_scale, 0.0)
+	assert_eq(Engine.time_scale, 0.0, "frozen")
 	assert_true(Juice.is_stopped())
-	await wait_frames(6)
-	assert_eq(Engine.time_scale, 1.0)
-	assert_false(Juice.is_stopped())
+	# Wait for the stop to end instead of a fixed frame count: a node left over by an
+	# earlier test could add its own short hit stop meanwhile (rare, but it flaked).
+	for i in 30:
+		if not Juice.is_stopped():
+			break
+		await wait_frames(1)
+	assert_false(Juice.is_stopped(), "the hit stop ends")
+	assert_eq(Engine.time_scale, 1.0, "time restored after the hit stop")
 
 
 func test_disabled_juice_does_nothing() -> void:

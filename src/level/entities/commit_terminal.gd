@@ -9,6 +9,7 @@ const IDLE_LIGHT := Palette.CYAN
 const COMMITTED_LIGHT := Palette.RADICLE_RED
 
 var is_committed: bool = false
+var _glint: Glint
 
 var _sprite: AnimatedSprite2D
 var _light: PointLight2D
@@ -34,12 +35,14 @@ func _ready() -> void:
 	shape.position = Vector2(0, -12)
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
+	_glint = Glint.attach(self, Rect2(-6, -22, 12, 10))
 
 
 func commit() -> void:
 	if is_committed:
 		return
 	is_committed = true
+	_glint.queue_free()
 	_sprite.play(&"committed")
 	_light.color = COMMITTED_LIGHT
 	_light.energy = 1.0

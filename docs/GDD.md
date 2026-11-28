@@ -383,6 +383,12 @@ Sempre a schermo solo **energia** (indicatori più grandi, senza scritta) e **pu
 nell'ultimo minuto; **vite**, **budget** e **dati %** compaiono 2 s quando cambiano (le vite anche a inizio
 livello); badge, SELECT e combo solo quando contano. Il record resta in classifica.
 
+## 4quater-quater. Cosa è interattivo (una regola sola)
+**Interattivo = contorno scuro + luccichio dorato periodico** (`Glint`): cassette, armadi chiusi, terminali COMMIT
+non ancora salvati, icone da liberare, Store, ascensore (oltre ai pickup, già contornati e animati); il luccichio
+si spegne quando l'oggetto è stato usato. **Arredo = più scuro, senza contorno né luccichio** (`Deco.decor`: monitor,
+piante, schedari); restano accesi i riferimenti (insegna dello Store, Database, neon).
+
 ## 4quater-bis. Aiuto invisibile (per lo stand)
 Dopo **2 morti dallo stesso COMMIT** (`mercy_deaths` in `game_config.tres`, 0 = spento) i manager ancora in giro
 perdono 1 energia e il socio riparte con il **25% di vita in meno** (`mercy_boss_damage`; la barra lo mostra).

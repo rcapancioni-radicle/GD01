@@ -10,6 +10,12 @@ extends Node2D
 @export var light_energy: float = 0.8
 @export var light_radius: float = 24.0
 @export var light_offset: Vector2 = Vector2.ZERO
+## Plain furniture (monitor, plant, filing cabinet...) is drawn a step darker, no
+## outline, no glint: it reads as background. Off for landmarks (Store sign, Database).
+@export var decor: bool = true
+
+## Tint of plain furniture.
+const DECOR_TINT := Color(0.68, 0.7, 0.76)
 
 var light: PointLight2D
 
@@ -22,6 +28,8 @@ func _ready() -> void:
 		center = Vector2(0, -SpriteSheets.frame_size(sheet_id).y * 0.5)
 		sprite.position = center
 		sprite.name = "Sprite"
+		if decor:
+			sprite.self_modulate = DECOR_TINT
 		add_child(sprite)
 	if light_color.a > 0.0:
 		light = Lights.point(light_color, light_energy, light_radius)

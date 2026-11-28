@@ -14,6 +14,7 @@ func _ready() -> void:
 	light_energy = 1.0
 	light_radius = 110.0
 	light_offset = Vector2(0, 56)
+	decor = false            # a light source, not furniture
 	super()
 	# Hang from the top of the cell instead of standing on its bottom.
 	for child in get_children():

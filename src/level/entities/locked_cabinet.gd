@@ -9,6 +9,7 @@ const OPEN_SCORE := 100
 @export var contents: Array[StringName] = [&"budget", &"budget", &"budget", &"record", &"extension"]
 
 var is_open: bool = false
+var _glint: Glint
 
 var _sprite: AnimatedSprite2D
 var _bubble_ready_at: float = 0.0
@@ -32,6 +33,7 @@ func _ready() -> void:
 	shape.position = Vector2(0, -16)
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
+	_glint = Glint.attach(self, Rect2(-10, -30, 20, 26))
 
 
 func guaranteed_records() -> int:
@@ -42,6 +44,7 @@ func open() -> void:
 	if is_open:
 		return
 	is_open = true
+	_glint.queue_free()
 	_sprite.play(&"open")
 	AudioManager.sfx(&"cabinet")
 	GameManager.add_score(OPEN_SCORE)

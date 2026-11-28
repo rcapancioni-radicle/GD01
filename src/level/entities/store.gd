@@ -31,6 +31,7 @@ func _ready() -> void:
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	Glint.attach(self, Rect2(-18, -28, 36, 20), 1.4)
 
 
 func _physics_process(_delta: float) -> void:
