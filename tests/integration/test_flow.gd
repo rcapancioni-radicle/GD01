@@ -71,12 +71,26 @@ func test_title_menu_starts_a_run() -> void:
 	add_child_autofree(title)
 	watch_signals(EventBus)
 	title.menu().sounds = false
+	title.menu().index = 1   # GIOCA (row 0 is the quick migration)
 	title.menu().handle(_action(&"ui_accept"))
 	var select: CharacterSelect = title.get_children().filter(func(n: Node) -> bool: return n is CharacterSelect)[0]
 	select.select(1)
 	select.choose()
 	assert_eq(GameManager.client_skin, &"client_f", "she plays")
 	assert_signal_emitted(EventBus, "game_started")
+	GameManager.client_skin = &"client"
+
+
+func test_quick_migration_is_first_and_one_tap() -> void:
+	var title: Control = load("res://src/ui/title/title.tscn").instantiate()
+	title.change_scene_on_start = false
+	add_child_autofree(title)
+	watch_signals(EventBus)
+	title.menu().sounds = false
+	assert_eq(title.menu().index, 0)
+	title.menu().handle(_action(&"ui_accept"))
+	assert_signal_emitted(EventBus, "game_started", "no character choice in between")
+	assert_eq(title.get_children().filter(func(n: Node) -> bool: return n is CharacterSelect).size(), 0)
 	GameManager.client_skin = &"client"
 
 

@@ -52,6 +52,8 @@ const ICON_BONUS := 1000
 @export var tally_title_key: String = "TALLY_TITLE"
 ## First-steps hints over the client's head (the first level a visitor meets).
 @export var tutorial_hints: bool = false
+## Seconds the end-of-level tally stays up.
+@export var tally_seconds: float = TALLY_SECONDS
 ## Map as text, instead of `map_path` (COMMESSA phases are built from chunks).
 var map_text: String = ""
 
@@ -522,6 +524,6 @@ func complete() -> void:
 	EventBus.level_completed.emit(level_id)
 	if not end_of_level_side_effects:
 		return
-	await get_tree().create_timer(TALLY_SECONDS).timeout
+	await get_tree().create_timer(tally_seconds).timeout
 	hud.hide_tally()
 	_after_tally()

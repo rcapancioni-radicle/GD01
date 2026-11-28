@@ -43,6 +43,10 @@ func default_data() -> Dictionary:
 			"daily_date": 0,
 			"daily_best": 0,
 		},
+		# MIGRAZIONE IN 90 SECONDI: best score.
+		"migration": {
+			"best": 0,
+		},
 	}
 
 
@@ -133,6 +137,16 @@ func record_commessa(score: int, daily_date: int = 0) -> Dictionary:
 
 
 ## Best score of today's challenge (0 if not played today).
+## Records a quick migration. Returns {"best", "new_best"}.
+func record_migration(score: int) -> Dictionary:
+	var m: Dictionary = data["migration"]
+	var new_best := score > int(m.get("best", 0))
+	if new_best:
+		m["best"] = score
+		save_game()
+	return {"best": int(m["best"]), "new_best": new_best}
+
+
 func daily_best(daily_date: int) -> int:
 	var c: Dictionary = data["commessa"]
 	return int(c["daily_best"]) if int(c["daily_date"]) == daily_date else 0

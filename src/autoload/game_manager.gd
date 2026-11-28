@@ -42,6 +42,8 @@ var commessa: CommessaRun = null
 ## A colleague's challenge from the web page address ({"seed", "score"}), offered
 ## on the title until it is played.
 var pending_challenge: Dictionary = {}
+## Score to beat in the quick migration (a colleague's link; 0 = none).
+var migration_to_beat: int = 0
 
 
 ## "SOFTWARE GESTIONALI - RADICLE.IT": claim and website for on-screen credits.

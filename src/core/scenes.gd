@@ -15,6 +15,8 @@ const FINALE := "res://src/ui/finale/finale.tscn"
 ## COMMESSA mode: the briefing (project triangle), then each phase.
 const COMMESSA_BRIEFING := "res://src/ui/commessa/commessa_briefing.tscn"
 const COMMESSA := "res://src/level/commessa/commessa_level.tscn"
+## MIGRAZIONE IN 90 SECONDI: the quick entry (web).
+const MIGRATION := "res://src/level/migration/migration_level.tscn"
 ## Each partner's floor (the order is up to the player).
 const BRANCHES := {
 	&"angelo": "res://src/level/datacenter/datacenter.tscn",

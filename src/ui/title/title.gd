@@ -10,7 +10,7 @@ const BLINK_TIME := 0.5
 const TELL_INTERVAL := 3.0
 const TELL_TIME := 1.0
 const ATTRACT_AFTER := 20.0
-enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT, CHALLENGE }
+enum Row { PLAY, COMMESSA, DAILY, HOW_TO, LEADERBOARD, OPTIONS, QUIT, CHALLENGE, QUICK }
 
 ## Disabled by tests, which must not replace the running scene.
 @export var change_scene_on_start: bool = true
@@ -49,7 +49,9 @@ func _ready() -> void:
 	var rows: Array[Callable] = []
 	if not GameManager.pending_challenge.is_empty():
 		_add_row(rows, Row.CHALLENGE, func() -> String:
-			return tr("MENU_CHALLENGE") if Share.is_current(GameManager.pending_challenge) else tr("MENU_CHALLENGE_EXPIRED"))
+			var ok: bool = GameManager.pending_challenge.get("mode", &"") == &"migration" or Share.is_current(GameManager.pending_challenge)
+			return tr("MENU_CHALLENGE") if ok else tr("MENU_CHALLENGE_EXPIRED"))
+	_add_row(rows, Row.QUICK, func() -> String: return tr("MENU_QUICK"))
 	_add_row(rows, Row.PLAY, func() -> String: return tr("MENU_PLAY"))
 	_add_row(rows, Row.COMMESSA, func() -> String: return tr("MENU_COMMESSA"))
 	_add_row(rows, Row.DAILY, func() -> String: return tr("MENU_DAILY"))
@@ -149,10 +151,28 @@ func _start_commessa(skin: StringName, daily: bool, challenge: Dictionary = {}) 
 		SceneLoader.change_scene(Scenes.COMMESSA_BRIEFING)
 
 
+## MIGRAZIONE IN 90 SECONDI: one tap, no character choice (the client alternates).
+func _start_quick(to_beat: int) -> void:
+	if SceneLoader.is_busy() or not GameManager.new_game():
+		AudioManager.sfx(&"denied")
+		return
+	GameManager.client_skin = CharacterSelect.SKINS[randi() % CharacterSelect.SKINS.size()]
+	GameManager.migration_to_beat = to_beat
+	AudioManager.music(&"")
+	if change_scene_on_start:
+		SceneLoader.change_scene(Scenes.MIGRATION)
+
+
 func _on_chosen(row: int) -> void:
 	match _row_ids[row]:
+		Row.QUICK:
+			_start_quick(0)
 		Row.CHALLENGE:
-			if Share.is_current(GameManager.pending_challenge):
+			if GameManager.pending_challenge.get("mode", &"") == &"migration":
+				var to_beat := maxi(int(GameManager.pending_challenge["score"]), 1)
+				GameManager.pending_challenge = {}
+				_start_quick(to_beat)
+			elif Share.is_current(GameManager.pending_challenge):
 				_try_start(_start_commessa.bind(false, GameManager.pending_challenge.duplicate()))
 			else:
 				# Made for older content: the same seed would build another commessa.

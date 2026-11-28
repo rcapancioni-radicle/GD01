@@ -38,6 +38,7 @@ Action-platform 2D stile coin-op Capcom anni '80 (gameplay alla **Black Tiger**)
   (`--quit-after 780`).
   Livello 1: `tests/visual/level1_tour.tscn` (12 punti chiave, `--quit-after 740`) e
   `tests/visual/level1_moments.tscn` (badge, armadio, COMMIT, icona, tally; `--quit-after 480`);
+  Migrazione rapida: `tests/visual/migration_tour.tscn` (`--quit-after 460`).
   zona Legacy (vapore, Custode): `tests/visual/legacy_demo.tscn` (`--quit-after 300`; `-- <col> <riga>` per un altro punto
   del livello 1); un blocco COMMESSA: `tests/visual/chunk_preview.tscn` (`-- <id blocco>`).
   Nota: la finestra del Movie Maker riceve input reali dal sistema; per verifiche esatte usare la versione headless.
@@ -160,6 +161,11 @@ docs/          GDD e note di design
   `@spawner`, `@arena`, `@theme`). `CommessaLevel` (estende `Level`, usa `map_text`) gestisce modulo e risultati.
   La configurazione si carica con `CommessaConfig.default()` (non con preload: evita cicli con il livello).
   I blocchi sono file di testo: sono nell'`include_filter` dell'export.
+- **MIGRAZIONE IN 90 SECONDI** (entrata rapida, prima voce del titolo, un tocco): `MigrationLevel` su
+  `src/data/levels/migration.txt` (Legacy → cloud, deadline 90 s, terminale `V` "verifica ripristino" da 2 s),
+  risultati `MigrationResults` (dati migrati, tempo, ripristino, condivisione, storia completa). Link-sfida
+  `?migrazione=1&punti=N`. Eventi del funnel con `Metrics.event()` (nel browser passati a `window.gd01Metrics` se la
+  pagina lo definisce; il gioco non invia nulla da solo).
 - Scene del flusso in `Scenes` (`src/core/scenes.gd`): titolo → livello → (CONTINUE / tally) → iniziali se record →
   classifica → titolo. COMMESSA: titolo → briefing → 3 fasi (modulo tra una e l'altra) → risultati → iniziali/classifica. Attract mode: titolo inattivo 20 s → classifica → demo (`src/ui/attract/`) → titolo.
 - Menu: `MenuList` (righe = callable, cursore, `ui_*` + `start`), `OptionsPanel` (volumi, lingua, schermo; salva

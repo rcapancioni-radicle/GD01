@@ -11,6 +11,8 @@ enum Sent { NONE, SHEET, CLIPBOARD, MAIL }
 const SEED_PARAM := "sfida"
 const SCORE_PARAM := "punti"
 const VERSION_PARAM := "v"
+## Quick migration challenge: ?migrazione=1&punti=N (no seed: one map for everyone).
+const MIGRATION_PARAM := "migrazione"
 const UTM := "utm_source=gioco&utm_medium=sfida&utm_campaign=gd01"
 
 
@@ -40,6 +42,9 @@ static func parse_challenge(query: String) -> Dictionary:
 		var kv := pair.split("=", true, 1)
 		if kv.size() == 2:
 			values[kv[0]] = kv[1].uri_decode()
+	if values.has(MIGRATION_PARAM):
+		var to_beat := String(values.get(SCORE_PARAM, "0"))
+		return {"mode": &"migration", "score": maxi(to_beat.to_int(), 0) if to_beat.is_valid_int() else 0}
 	var seed_text := String(values.get(SEED_PARAM, ""))
 	if not seed_text.is_valid_int():
 		return {}
@@ -78,8 +83,21 @@ static func manager_mailto() -> String:
 
 ## Challenge a colleague: the share sheet, else the clipboard.
 static func send_challenge(run: CommessaRun, score: int) -> Sent:
-	var text := challenge_text(run, score)
-	var url := challenge_url(run.seed_value, score)
+	return send_text(challenge_text(run, score), challenge_url(run.seed_value, score))
+
+
+static func migration_url(score: int, base: String = page_url()) -> String:
+	return "%s?%s=1&%s=%d&%s" % [base, MIGRATION_PARAM, SCORE_PARAM, score, UTM]
+
+
+static func send_migration(data_percent: int, seconds: int, score: int) -> Sent:
+	var text := TranslationServer.translate("SHARE_MIGRATION") % [data_percent, seconds, score]
+	return send_text(text, migration_url(score))
+
+
+## A text and a link: the share sheet on phones, else the clipboard.
+static func send_text(text: String, url: String) -> Sent:
+	Metrics.event(&"share_challenge")
 	if _share_sheet(text, url):
 		return Sent.SHEET
 	DisplayServer.clipboard_set("%s %s" % [text, url])
@@ -88,6 +106,7 @@ static func send_challenge(run: CommessaRun, score: int) -> Sent:
 
 ## Tell your manager: the share sheet, else a ready email.
 static func send_to_manager() -> Sent:
+	Metrics.event(&"share_manager")
 	if _share_sheet(manager_text(), ""):
 		return Sent.SHEET
 	OS.shell_open(manager_mailto())

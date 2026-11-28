@@ -68,6 +68,7 @@ static func _on_contact_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	var tap := event as InputEventScreenTouch
 	if (click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT) or (tap and tap.pressed):
+		Metrics.event(&"contact_click")
 		OS.shell_open(GameManager.config.contact_url)   # web: a new tab
 
 

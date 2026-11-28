@@ -56,6 +56,10 @@ extends Resource
 @export var mercy_deaths: int = 2
 @export_range(0.0, 0.9) var mercy_boss_damage: float = 0.25
 
+@export_group("Quick migration")
+## Bonus for verifying the restore (standing at the terminal costs time).
+@export var migration_verify_bonus: int = 3000
+
 @export_group("Game")
 ## Silicon Valley icons in the whole game (for the final tally).
 @export var icons_total: int = 7

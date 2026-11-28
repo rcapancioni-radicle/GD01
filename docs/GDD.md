@@ -443,6 +443,19 @@ La storia arcade resta com'è (per lo stand); dal titolo si sceglie anche **COMM
 - Dati in `src/data/commessa/commessa_config.tres`; logica in `src/level/commessa/` (`CommessaRun`, `CommessaBuilder`,
   `CommessaLevel`), schermate in `src/ui/commessa/`.
 
+## 4sexies. MIGRAZIONE IN 90 SECONDI (entrata web)
+Valutazione con Codex: su LinkedIn da telefono il gioco completo chiede troppo prima di divertire, e il mestiere di
+Radicle resta sullo sfondo. L'entrata rapida risolve entrambe le cose.
+- **Un tocco dal titolo** (prima voce, niente scelta del personaggio), 90 secondi, una mappa uguale per tutti:
+  dalla sala Legacy al cloud di Radicle, raccogliendo i record (i dati da migrare); suggerimenti dei primi passi.
+- **La scelta:** il terminale **VERIFICA RIPRISTINO** chiede 2 secondi fermi (barra che si riempie): costa tempo,
+  vale +3.000 punti e "RIPRISTINO VERIFICATO" nel risultato. Cutover veloce o sicuro, come nella realtà.
+- **Risultato da girare:** dati migrati %, tempo, ripristino sì/no, punti e record, la frase "Radicle porta dati e
+  gestionali in cloud", QR dei contatti; menu SFIDA UN COLLEGA (`?migrazione=1&punti=N`), SEGNALA RADICLE AL TUO
+  MANAGER, GIOCA LA STORIA COMPLETA, CONTINUA.
+- **Misure:** `Metrics.event()` per avvio, fine, condivisioni, clic sul contatto, storia dalla migrazione; il gioco non
+  invia dati, la pagina che lo ospita decide lo strumento e il consenso (`window.gd01Metrics`).
+
 ## 5. Livello 1 (vertical slice) — "Il Progetto"
 
 **Zona A — L'azienda del cliente** (il caos da cui fuggire)

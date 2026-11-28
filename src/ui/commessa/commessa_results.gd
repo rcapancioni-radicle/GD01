@@ -118,10 +118,10 @@ func _on_row_chosen(row: int) -> void:
 	match row:
 		Row.CHALLENGE:
 			var sent := Share.send_challenge(_run, _total)
-			_status.text = tr("SHARE_COPIED") if sent == Share.Sent.CLIPBOARD else tr("SHARE_THANKS")
+			_status.text = tr("SHARE_COPIED") if sent == Share.Sent.CLIPBOARD else tr("SHARE_OPENED")
 		Row.MANAGER:
 			var sent := Share.send_to_manager()
-			_status.text = tr("SHARE_MAIL") if sent == Share.Sent.MAIL else tr("SHARE_THANKS")
+			_status.text = tr("SHARE_MAIL") if sent == Share.Sent.MAIL else tr("SHARE_OPENED")
 		Row.CONTINUE:
 			close()
 
