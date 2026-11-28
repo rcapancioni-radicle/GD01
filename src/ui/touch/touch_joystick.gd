@@ -5,8 +5,10 @@ extends Node2D
 ## presses the same actions as the keyboard (move_left...), so gameplay is unchanged.
 ## Play-tested: four separate arrow buttons were the hardest part on a phone.
 
-## Touches starting left of this x (and below the HUD) belong to the stick.
-const ZONE := Rect2(0, 56, 176, 168)
+## Touches starting left of this x and below this y belong to the stick, also on the
+## black bar beside the picture (phones are wider than the game).
+const ZONE_RIGHT := 176.0
+const ZONE_TOP := 56.0
 const RADIUS := 18.0
 const DEAD_ZONE := 5.0
 ## A direction counts when its share of the drag is above this (cos 67.5°): 8 ways.
@@ -21,14 +23,22 @@ var _index: int = -1
 var _origin: Vector2 = Vector2.ZERO
 var _vector: Vector2 = Vector2.ZERO
 var _held: Dictionary[StringName, bool] = {}
+## Reads input on its own; TouchControls turns it off and feeds it (one place decides).
+var standalone: bool = true
 
 
 func _input(event: InputEvent) -> void:
+	if standalone and handle(event):
+		get_viewport().set_input_as_handled()
+
+
+## Handles a touch event; true when it belongs to the stick.
+func handle(event: InputEvent) -> bool:
 	if not is_visible_in_tree():
-		return
+		return false
 	var touch := event as InputEventScreenTouch
 	var drag := event as InputEventScreenDrag
-	if touch and touch.pressed and _index == -1 and ZONE.has_point(touch.position):
+	if touch and touch.pressed and _index == -1 and in_zone(touch.position):
 		_index = touch.index
 		_origin = touch.position
 		_vector = Vector2.ZERO
@@ -38,10 +48,14 @@ func _input(event: InputEvent) -> void:
 	elif drag and drag.index == _index:
 		_vector = (drag.position - _origin).limit_length(RADIUS)
 	else:
-		return
+		return false
 	_apply()
 	queue_redraw()
-	get_viewport().set_input_as_handled()
+	return true
+
+
+static func in_zone(at: Vector2) -> bool:
+	return at.x < ZONE_RIGHT and at.y >= ZONE_TOP
 
 
 ## Current direction (each axis -1, 0 or 1).

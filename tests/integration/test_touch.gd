@@ -10,7 +10,8 @@ func before_each() -> void:
 
 func after_each() -> void:
 	SaveManager.set_setting("touch_controls", _saved_setting)
-	Input.action_release(&"jump")
+	for action in [&"jump", &"attack"]:
+		Input.action_release(action)
 
 
 func _touch(at: Vector2, pressed: bool) -> void:
@@ -35,14 +36,50 @@ func test_jump_button_fires_the_jump_action() -> void:
 	SaveManager.set_setting("touch_controls", "on")
 	var controls: TouchControls = add_child_autofree(TouchControls.new())
 	await wait_frames(2)
-	var jump := controls.buttons[&"jump"]
-	var center := jump.position + jump.texture_normal.get_size() * 0.5
+	var center := controls.buttons[&"jump"].center
 	_touch(center, true)
 	await wait_frames(2)
 	assert_true(Input.is_action_pressed(&"jump"), "touching the button presses jump")
 	_touch(center, false)
-	await wait_frames(2)
+	await wait_physics_frames(3)
 	assert_false(Input.is_action_pressed(&"jump"), "and releasing it releases jump")
+
+
+func test_forgiving_buttons() -> void:
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	assert_eq(controls.button_at(Vector2(410, 186)), &"jump", "on the black bar right of the picture")
+	assert_eq(controls.button_at(Vector2(330, 236)), &"attack", "below the picture")
+	assert_eq(controls.button_at(Vector2(250, 130)), &"dash", "anywhere in the lower right: the nearest")
+	assert_eq(controls.button_at(Vector2(200, 60)), &"", "not in the middle of the screen")
+	assert_eq(controls.button_at(Vector2(366, 52)), &"pause")
+	assert_true(TouchJoystick.in_zone(Vector2(-30, 200)), "the stick works on the left bar too")
+
+
+func test_a_quick_tap_still_jumps() -> void:
+	SaveManager.set_setting("touch_controls", "on")
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	await wait_physics_frames(1)
+	var center := controls.buttons[&"jump"].center
+	_touch(center, true)
+	_touch(center, false)                 # press and release in the same frame
+	await wait_frames(1)
+	assert_true(Input.is_action_pressed(&"jump"), "held until a physics step has seen it")
+	await wait_physics_frames(3)
+	assert_false(Input.is_action_pressed(&"jump"), "then released")
+
+
+func test_sliding_the_thumb_from_attack_to_jump() -> void:
+	SaveManager.set_setting("touch_controls", "on")
+	var controls: TouchControls = add_child_autofree(TouchControls.new())
+	await wait_physics_frames(1)
+	_touch(controls.buttons[&"attack"].center, true)
+	await wait_physics_frames(2)
+	_drag(controls.buttons[&"jump"].center)
+	await wait_physics_frames(3)
+	assert_true(Input.is_action_pressed(&"jump"))
+	assert_false(Input.is_action_pressed(&"attack"))
+	_touch(controls.buttons[&"jump"].center, false)
+	await wait_physics_frames(3)
 
 
 func test_every_action_has_a_control() -> void:
