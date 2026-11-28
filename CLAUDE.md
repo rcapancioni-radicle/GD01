@@ -130,7 +130,7 @@ docs/          GDD e note di design
 
 ## Livelli
 - Formato testo in `src/data/levels/*.txt`, un carattere per cella 16×16 (legenda in `src/level/level_map.gd`):
-  `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala, `r` radici,
+  `#`/`%` solido zona A/B, `=`/`-` piattaforma one-way A/B, `H` scala, `L`/`l` piattaforma+scala,
   `P` spawn; ogni altro carattere è un'entità mappata in `Level.entity_scenes`: `D` sagoma, `^` cavi scoperti,
   `m` Micromanager, `c` Manager in Call, `x` Custode dell'Excel, `$` budget, `*` record, `+` patch.
 - Direttive in testa alla mappa: `@name <chiave>`, `@deadline <s>`, `@theme <lobby|office|archive|legacy|radicle> <colonna>`

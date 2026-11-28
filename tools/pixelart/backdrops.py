@@ -658,10 +658,7 @@ def wall_radicle():
         img.rect(i, 0, i, 223, "#56688A")
         img.rect(i + 3, 0, i + 3, 223, "#2C3852")
     # The red accent stripe with its glow.
-    img.vgradient(140, 149, ["#AF231800", "#AF231840"])
-    img.rect(0, 150, W - 1, 151, RED)
-    img.rect(0, 150, W - 1, 150, RED_LIGHT)
-    img.vgradient(152, 161, ["#AF231840", "#AF231800"])
+    # (No red band across the wall: play-tested, it read as a laser to avoid.)
     # The roots motif (faint, big) descending from the top.
     def root(x0, y0, x1, y1, width):
         steps = max(abs(x1 - x0), abs(y1 - y0))
@@ -669,7 +666,7 @@ def wall_radicle():
             x = x0 + (x1 - x0) * s // max(1, steps)
             y = y0 + (y1 - y0) * s // max(1, steps)
             for k in range(width):
-                img.put(x + k, y, "#AF231866" if k else "#D8402E66")
+                img.put(x + k, y, "#6E2A3044" if k else "#8A343844")   # faint: decoration, not a hazard
     root(192, 0, 192, 60, 3)
     root(192, 60, 160, 100, 2)
     root(193, 60, 224, 100, 2)

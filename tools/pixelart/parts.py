@@ -581,45 +581,45 @@ sSSlsSSSSSL
 """
 
 # Character faces for the heroic head (same 11x10 box, light from the right, 3/4 view
-# facing right). Brows in the hair colour, the near eye with its white and pupil, the
-# far eye a dot, the ear on the back side, the nose catching the light, a shadow under
-# it, the mouth and a drawn jaw. Play-tested: "the faces could be more refined and
+# facing right). Brows in the hair colour over two dark pupils (no eye white: at this
+# size it read as "a white stripe in front of the eyes"), the ear on the back side,
+# the light only on cheekbone and nose, a shadow under the nose, the mouth, a drawn jaw. Play-tested: "the faces could be more refined and
 # characteristic".
 HERO_FACES = {
     # Men: square jaw, straight brows.
     "square": """
 ...SSSSSS..
-..SSSSSSSl.
-.SSSSSSSSlL
-.sSSShhShhl
-sSSSSoeSeSL
-ssSSSSSSSlL
+..SSSSSSSS.
+.SSSSSSSSSl
+.sSSShhShhS
+sSSSSSeSSeS
+ssSSSSSSSlS
 sSlsSSSSSSl
 .sSSSSSSss.
 .sSSSSSmmS.
 ..ssSSSSSs.
 """,
-    # Women: rounder cheek and chin, lashes over the eyes, fuller lips.
+    # Women: rounder cheek and chin, finer brows, red lips.
     "soft": """
 ...SSSSSS..
-..SSSSSSSl.
-.SSSSSSSSlL
-.sSSSSeSSeL
-sSSSSoeSeSL
-ssSSSSSSSlL
-sSlsSSSSSlL
+..SSSSSSSS.
+.SSSSSSSSSl
+.sSSSShhShS
+sSSSSSeSSeS
+ssSSSSSSSlS
+sSlsSSSSSlS
 .sSSSSSSsS.
 ..sSSSSmmS.
 ...ssSSSs..
 """,
-    # Seniority: the same jaw with expression lines and heavier brows.
+    # Seniority: heavier brows and expression lines.
     "old": """
 ...SSSSSS..
-..SSSSSSSl.
-.SSSSSSSSlL
-.sSSShhhhhl
-sSSSSoeSeSL
-ssSSSsSSSlL
+..SSSSSSSS.
+.SSSSSSSSSl
+.sSSShhhhhS
+sSSSSSeSSeS
+ssSSSsSSSlS
 sSlsSsSSSSl
 .sSSSsSSss.
 .sSSSSsmmS.
@@ -772,8 +772,10 @@ hHHHh......
 
 # Thin rectangular frames over the heroic face (top bar on the brow, rims at the eyes).
 HERO_GLASSES = {
+    # Just the temple and the bridge, the eyes show: light lenses read as a white stripe,
+    # full frames as sunglasses at this size.
     "square": ("""
-......gGegG
+....g..g...
 """, 0, 4),
     # Gold monocle on the eye facing the light, with its chain.
     "monocle": ("""
