@@ -37,6 +37,9 @@ static func build(run: CommessaRun, config: CommessaConfig) -> String:
 			rows[y] += chunk.rows[y]
 		for d in chunk.directives_named("theme"):
 			directives.append("theme %s %d" % [d[1], column + int(d[2])])
+		if not chunk.directives_named("theme").is_empty():
+			# A themed room (the legacy hall) ends where it ends: the phase's look comes back.
+			directives.append("theme %s %d" % [run.phase_theme(), column + chunk.width])
 		for d in chunk.directives_named("spawner"):
 			directives.append("spawner %d %s %s %s %s" % [column + int(d[1]), d[2], d[3], d[4], d[5]])
 		for d in chunk.directives_named("arena"):
