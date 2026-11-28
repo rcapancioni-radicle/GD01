@@ -19,6 +19,7 @@ func _init() -> void:
 	add_child(_label)
 	z_index = 60
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group(&"speech_bubbles")
 
 
 ## Shows `text` centered above `anchor_offset` (local to `owner_node`, which

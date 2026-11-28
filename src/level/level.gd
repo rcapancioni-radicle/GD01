@@ -93,6 +93,7 @@ var _theme_tween: Tween
 
 func _ready() -> void:
 	effects.add_to_group(&"fx_layer")
+	Enemy.said_lines.clear()   # every level tells its jokes once
 	map = LevelMap.parse(map_text) if map_text != "" else LevelMap.load_file(map_path)
 	# Map files are plain text: they must be listed in the export include_filter.
 	assert(map.height > 0, "Level %s: map '%s' is missing or empty" % [level_id, map_path])

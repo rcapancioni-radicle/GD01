@@ -100,50 +100,50 @@ PLAYER_POSES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "windup", 
 ENEMY_POSES = ["walk0", "walk1", "walk2", "walk3", "windup", "swing", "hurt"]
 
 # --- Heroic body plan: ~4.5 heads, broad shoulders, longer legs, a guard stance --------
-HERO_SHOULDER_B, HERO_SHOULDER_F = (11.0, 16.5), (22.0, 16.5)
+HERO_SHOULDER_B, HERO_SHOULDER_F = (12.5, 17.0), (22.0, 16.5)
 HERO_HIP_B, HERO_HIP_F = (12.5, 27.5), (18.5, 27.5)
 # Smear of a swing: (center, radius, from_deg, to_deg), angles clockwise from +x (down
 # is +90), drawn as a pale crescent behind the arm.
 HERO_POSES = {
     # Guard: weight forward, feet apart, the case held low in front.
-    "idle0": pose(head_dx=1, back_arm=((9.5, 22.5), (11.5, 27.5)), front_arm=((23.5, 22.0), (25.0, 27.0)),
+    "idle0": pose(head_dx=0, back_arm=((10.5, 23.0), (11.5, 27.5)), front_arm=((23.5, 22.0), (25.0, 27.0)),
                   back_leg=((11.5, 36.0), (10.0, 44.0), "flat"), front_leg=((21.0, 35.5), (22.5, 44.0), "flat")),
-    "idle1": pose(dy=1, head_dx=1, back_arm=((9.5, 23.0), (11.5, 28.0)), front_arm=((23.5, 22.5), (25.0, 27.5)),
+    "idle1": pose(dy=1, head_dx=0, back_arm=((10.5, 23.0), (11.5, 28.0)), front_arm=((23.5, 22.5), (25.0, 27.5)),
                   back_leg=((11.5, 36.5), (10.0, 44.0), "flat"), front_leg=((21.0, 36.0), (22.5, 44.0), "flat")),
     # Long stride, arms opposite to the legs.
-    "walk0": pose(dy=1, head_dx=1, back_arm=((12.5, 22.5), (16.0, 26.5)), front_arm=((20.5, 22.5), (18.0, 27.5)),
+    "walk0": pose(dy=1, head_dx=0, back_arm=((12.5, 23.0), (16.0, 26.5)), front_arm=((20.5, 22.5), (18.0, 27.5)),
                   back_leg=((10.5, 36.0), (7.0, 43.0), "toe"), front_leg=((21.5, 35.0), (24.5, 44.0), "flat")),
-    "walk1": pose(head_dx=1, back_arm=((10.5, 22.5), (12.0, 27.5)), front_arm=((22.0, 22.5), (22.5, 27.5)),
+    "walk1": pose(head_dx=0, back_arm=((10.5, 23.0), (12.0, 27.5)), front_arm=((22.0, 22.5), (22.5, 27.5)),
                   back_leg=((16.5, 34.5), (12.5, 40.0), "toe"), front_leg=((18.5, 36.0), (18.0, 44.0), "flat")),
-    "walk2": pose(dy=1, head_dx=1, back_arm=((8.5, 22.5), (6.5, 27.0)), front_arm=((24.0, 22.0), (27.0, 26.0)),
+    "walk2": pose(dy=1, head_dx=0, back_arm=((10.5, 23.0), (9.0, 27.0)), front_arm=((24.0, 22.0), (27.0, 26.0)),
                   back_leg=((18.0, 35.5), (22.0, 44.0), "flat"), front_leg=((13.5, 36.0), (9.5, 43.0), "toe")),
-    "walk3": pose(head_dx=1, back_arm=((10.0, 22.5), (11.0, 27.5)), front_arm=((22.5, 22.5), (23.0, 27.5)),
+    "walk3": pose(head_dx=0, back_arm=((10.5, 23.0), (11.0, 27.5)), front_arm=((22.5, 22.5), (23.0, 27.5)),
                   back_leg=((13.5, 36.0), (13.5, 44.0), "flat"), front_leg=((20.5, 34.5), (17.0, 40.0), "toe")),
     # Swing in four beats: coil (case raised behind the shoulder), hit (arm straight,
     # crescent smear), follow-through (arm down, smear tail), recover.
-    "windup": pose(dy=1, head_dx=0, back_arm=((12.5, 22.0), (16.5, 24.0)), front_arm=((16.0, 18.5), (11.5, 13.5)),
+    "windup": pose(dy=1, head_dx=0, back_arm=((12.5, 23.0), (16.5, 24.0)), front_arm=((16.0, 18.5), (11.5, 13.5)),
                    back_leg=((10.0, 36.5), (7.5, 44.0), "flat"), front_leg=((21.5, 35.5), (23.5, 44.0), "flat"),
                    prop="up"),
-    "swing": dict(pose(dy=1, head_dx=2, back_arm=((8.5, 21.0), (6.0, 25.0)), front_arm=((26.0, 17.5), (29.5, 17.5)),
+    "swing": dict(pose(dy=1, head_dx=2, back_arm=((10.5, 23.0), (9.0, 25.0)), front_arm=((26.0, 17.5), (29.5, 17.5)),
                        back_leg=((9.0, 36.5), (5.5, 44.0), "flat"), front_leg=((23.0, 35.0), (25.5, 44.0), "flat"),
                        prop="forward"), smear=((19.0, 22.0), 12.5, -72, 38)),
-    "follow": dict(pose(dy=2, head_dx=2, back_arm=((8.5, 22.0), (6.5, 26.5)), front_arm=((25.0, 22.0), (27.0, 27.5)),
+    "follow": dict(pose(dy=2, head_dx=2, back_arm=((10.5, 23.0), (9.0, 26.5)), front_arm=((25.0, 22.0), (27.0, 27.5)),
                         back_leg=((9.0, 36.5), (5.5, 44.0), "flat"), front_leg=((23.0, 35.5), (25.5, 44.0), "flat"),
                         prop="down"), smear=((19.0, 22.0), 12.5, 30, 80)),
-    "recover": pose(dy=1, head_dx=1, back_arm=((9.5, 23.0), (11.0, 28.0)), front_arm=((24.0, 22.5), (25.5, 27.5)),
+    "recover": pose(dy=1, head_dx=0, back_arm=((10.5, 23.0), (11.0, 28.0)), front_arm=((24.0, 22.5), (25.5, 27.5)),
                     back_leg=((10.5, 36.5), (8.5, 44.0), "flat"), front_leg=((22.0, 35.5), (23.5, 44.0), "flat")),
     # Tucked jump, the case up in front.
-    "jump": pose(head_dx=1, back_arm=((8.5, 20.0), (6.0, 15.5)), front_arm=((24.0, 13.5), (25.0, 8.5)),
+    "jump": pose(head_dx=1, back_arm=((10.5, 23.0), (9.0, 15.5)), front_arm=((24.0, 13.5), (25.0, 8.5)),
                  back_leg=((15.5, 32.5), (11.0, 37.5), "toe"), front_leg=((23.0, 32.0), (21.0, 38.5), "toe"),
                  prop="up_front"),
     # Hit: thrown back, arms flung, the case lost for a moment.
-    "hurt": pose(dy=1, head_dx=-2, back_arm=((7.5, 20.5), (5.0, 16.0)), front_arm=((23.5, 19.5), (26.0, 15.0)),
+    "hurt": pose(dy=1, head_dx=-2, back_arm=((10.5, 23.0), (9.0, 16.0)), front_arm=((23.5, 19.5), (26.0, 15.0)),
                  back_leg=((11.0, 36.5), (8.0, 44.0), "flat"), front_leg=((19.5, 36.0), (21.0, 43.0), "toe"),
                  prop="none", tint=DANGER),
-    "crouch": dict(pose(dy=8, head_dx=1, back_arm=((10.0, 30.5), (12.0, 35.5)), front_arm=((24.0, 30.0), (25.5, 35.0)),
+    "crouch": dict(pose(dy=8, head_dx=0, back_arm=((10.5, 30.5), (12.0, 35.5)), front_arm=((24.0, 30.0), (25.5, 35.0)),
                         back_leg=((16.5, 39.5), (11.5, 44.0), "toe"), front_leg=((24.5, 38.0), (24.0, 44.0), "flat")),
                    arms_absolute=True),
-    "crouch_swing": dict(pose(dy=8, head_dx=2, back_arm=((9.0, 29.5), (6.5, 33.5)), front_arm=((26.0, 25.5), (29.5, 25.5)),
+    "crouch_swing": dict(pose(dy=8, head_dx=2, back_arm=((10.5, 29.5), (9.0, 33.5)), front_arm=((26.0, 25.5), (29.5, 25.5)),
                               back_leg=((16.5, 39.5), (11.5, 44.0), "toe"), front_leg=((24.5, 38.0), (24.0, 44.0), "flat"),
                               prop="forward"), arms_absolute=True, smear=((19.5, 30.0), 11.5, -62, 32)),
 }
@@ -152,20 +152,20 @@ HERO_POSES = {
 _HURT = dict(dy=1, head_dx=-2, back_arm=((7.5, 20.5), (5.0, 16.0)), front_arm=((23.5, 19.5), (26.0, 15.0)),
              back_leg=((11.0, 36.5), (8.0, 44.0), "flat"), front_leg=((19.5, 36.0), (21.0, 43.0), "toe"),
              prop="none", tint=DANGER)
-_MM_BACK = ((9.0, 22.5), (7.5, 27.5))           # clipboard held low behind
+_MM_BACK = ((10.5, 23.0), (9.0, 27.5))           # clipboard held low behind
 _XK_SHIELD = dict(back_arm=((19.5, 23.0), (22.5, 23.5)), front_arm=((22.5, 22.5), (24.5, 22.0)), prop="front")
 HERO_POSES.update({
     # Micromanager: leaning in, finger pointed, clipboard in the other hand.
-    "mm_walk0": dict(pose(dy=1, head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
+    "mm_walk0": dict(pose(dy=1, head_dx=0, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
                           back_leg=((12.0, 36.0), (9.5, 43.5), "toe"), front_leg=((20.5, 35.5), (22.5, 44.0), "flat")),
                      point=True, prop_hand="back"),
-    "mm_walk1": dict(pose(head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
+    "mm_walk1": dict(pose(head_dx=0, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
                           back_leg=((16.0, 35.0), (13.5, 40.5), "toe"), front_leg=((18.5, 36.0), (18.0, 44.0), "flat")),
                      point=True, prop_hand="back"),
-    "mm_walk2": dict(pose(dy=1, head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
+    "mm_walk2": dict(pose(dy=1, head_dx=0, back_arm=_MM_BACK, front_arm=((24.5, 20.5), (28.0, 20.0)),
                           back_leg=((17.5, 35.5), (20.5, 44.0), "flat"), front_leg=((14.0, 36.0), (11.0, 43.5), "toe")),
                      point=True, prop_hand="back"),
-    "mm_walk3": dict(pose(head_dx=2, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
+    "mm_walk3": dict(pose(head_dx=0, back_arm=_MM_BACK, front_arm=((24.5, 20.0), (28.0, 19.0)),
                           back_leg=((14.0, 36.0), (14.0, 44.0), "flat"), front_leg=((20.0, 35.0), (17.5, 40.5), "toe")),
                      point=True, prop_hand="back"),
     # "Hai un minuto?": the finger goes up.
@@ -186,10 +186,10 @@ HERO_POSES.update({
                           **_XK_SHIELD)),
     "xk_walk3": dict(pose(back_leg=((14.0, 36.0), (14.0, 44.0), "flat"), front_leg=((19.0, 35.5), (17.0, 41.0), "toe"),
                           **_XK_SHIELD)),
-    "xk_windup": dict(pose(head_dx=-1, back_arm=((14.0, 12.5), (17.0, 6.0)), front_arm=((22.0, 12.5), (20.5, 5.0)),
+    "xk_windup": dict(pose(head_dx=-1, back_arm=((14.0, 23.0), (17.0, 6.0)), front_arm=((22.0, 12.5), (20.5, 5.0)),
                            back_leg=((11.5, 36.0), (9.5, 44.0), "flat"), front_leg=((20.0, 36.0), (21.5, 44.0), "flat"),
                            prop="front")),
-    "xk_swing": dict(pose(dy=1, head_dx=2, back_arm=((8.5, 21.0), (6.5, 25.0)), front_arm=((25.5, 20.5), (29.0, 23.0)),
+    "xk_swing": dict(pose(dy=1, head_dx=2, back_arm=((10.5, 23.0), (9.0, 25.0)), front_arm=((25.5, 20.5), (29.0, 23.0)),
                           back_leg=((9.5, 36.5), (6.5, 44.0), "flat"), front_leg=((23.0, 35.0), (25.5, 44.0), "flat"),
                           prop="none")),
     "xk_hurt": dict(pose(**_HURT)),
@@ -293,7 +293,10 @@ def skirt_remap(spec):
 
 def draw_head(cv, spec, x, y, wear_glasses):
     body = body_of(spec)
-    cv.stamp(body["face"], x, y)
+    face = body["face"]
+    if spec.get("body") == "heroic":
+        face = parts.HERO_FACES.get(spec.get("face", "square"), face)
+    cv.stamp(face, x, y)
     hair, hdx, hdy = body["hair"][spec["hair"]]
     extra = body["hair_extra"].get(spec.get("hair_extra"))
     if extra:
@@ -494,7 +497,7 @@ CAST = {
     # The client (woman): teal suit with a skirt, ponytail.
     # Heroic body plan, like the client: Radicle-red lapel pin, wider teal ramp.
     "client_f": person(
-        "assets/sprites/player/client_f.png", HERO_PLAYER_POSES, body="heroic", torso="blazer_f", hair="tied",
+        "assets/sprites/player/client_f.png", HERO_PLAYER_POSES, body="heroic", face="soft", torso="blazer_f", hair="tied",
         hair_extra="ponytail", skirt="short", prop="briefcase",
         palette=palette(skin=SKIN, hair=ramp("#2E160C", "#5A3018", "#7E4826", "#A06638"), lips=["#B8404A"],
                         coat=ramp("#0E2026", "#1E4450", "#326E80", "#5AA4B8"), shirt=WHITE_SHIRT,
@@ -522,19 +525,19 @@ CAST = {
                         prop=["#0E0A0C", "#2A2026", "#3E3038", "#5A4652"], accent=["#7E170F", "#C8301E"],
                         paper=["#6E5A3A", "#E9DDBF", "#3A2C1E"])),
     "micromanager_f": person(
-        "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", torso="blazer_f", hair="long",
+        "assets/sprites/enemies/micromanager_f.png", MICRO_POSES, body="heroic", face="soft", torso="blazer_f", hair="long",
         skirt="short", prop="clipboard",
         palette=palette(skin=SKIN, hair=ramp("#4A140C", "#7E2814", "#A8401E", "#CC6232"), lips=["#B8303A"],
                         coat=ramp("#24101E", "#3E1C34", "#5C2C4E", "#80446E"), shirt=WHITE_SHIRT,
                         skirt=ramp("#24101E", "#3E1C34", "#5C2C4E"), pants=SHEER)),
     "excel_keeper_f": person(
-        "assets/sprites/enemies/excel_keeper_f.png", KEEPER_POSES, body="heroic", torso="blazer_f", hair="long",
+        "assets/sprites/enemies/excel_keeper_f.png", KEEPER_POSES, body="heroic", face="soft", torso="blazer_f", hair="long",
         skirt="short", prop="sheet_big",
         palette=palette(skin=SKIN, hair=ramp("#7A5A2A", "#B08A48", "#D2AE66", "#EED08A"), lips=["#B8404A"],
                         coat=SUIT_GREEN, shirt=WHITE_SHIRT, skirt=ramp("#232B22", "#38453A", "#4E5E4E"),
                         pants=SHEER)),
     "micromanager_senior": person(
-        "assets/sprites/enemies/micromanager_senior.png", MICRO_POSES, body="heroic", torso="suit", hair="tied",
+        "assets/sprites/enemies/micromanager_senior.png", MICRO_POSES, body="heroic", face="old", torso="suit", hair="tied",
         prop="clipboard",
         hair_extra="bun", skirt="short", glasses="square",
         palette=palette(skin=SKIN, hair=ramp("#6E6E72", "#A2A2A8", "#C4C4CA", "#E2E2E6"), lips=["#A8384A"],

@@ -580,6 +580,54 @@ sSSlsSSSSSL
 ...ssSSSs..
 """
 
+# Character faces for the heroic head (same 11x10 box, light from the right, 3/4 view
+# facing right). Brows in the hair colour, the near eye with its white and pupil, the
+# far eye a dot, the ear on the back side, the nose catching the light, a shadow under
+# it, the mouth and a drawn jaw. Play-tested: "the faces could be more refined and
+# characteristic".
+HERO_FACES = {
+    # Men: square jaw, straight brows.
+    "square": """
+...SSSSSS..
+..SSSSSSSl.
+.SSSSSSSSlL
+.sSSShhShhl
+sSSSSoeSeSL
+ssSSSSSSSlL
+sSlsSSSSSSl
+.sSSSSSSss.
+.sSSSSSmmS.
+..ssSSSSSs.
+""",
+    # Women: rounder cheek and chin, lashes over the eyes, fuller lips.
+    "soft": """
+...SSSSSS..
+..SSSSSSSl.
+.SSSSSSSSlL
+.sSSSSeSSeL
+sSSSSoeSeSL
+ssSSSSSSSlL
+sSlsSSSSSlL
+.sSSSSSSsS.
+..sSSSSmmS.
+...ssSSSs..
+""",
+    # Seniority: the same jaw with expression lines and heavier brows.
+    "old": """
+...SSSSSS..
+..SSSSSSSl.
+.SSSSSSSSlL
+.sSSShhhhhl
+sSSSSoeSeSL
+ssSSSsSSSlL
+sSlsSsSSSSl
+.sSSSsSSss.
+.sSSSSsmmS.
+..ssSSSSSs.
+""",
+}
+HERO_FACES["default"] = HERO_FACE
+
 HERO_HAIR = {
     # Short, side-parted, swept back: a sharper silhouette than "short".
     "short": ("""
@@ -796,6 +844,23 @@ ccccccccccccc
 """, -1, -3),
 }
 
+# A straight back (play-tested: "they look hunchbacked when they walk"): below the
+# shoulders no torso row may stick out behind the shoulder line, or the profile bulges
+# behind the neck. Clips the back edge to the first column of the shoulder row (row 2).
+def straighten_back(text):
+    rows = text.strip("\n").split("\n")
+    edge = next(i for i, ch in enumerate(rows[2]) if ch != ".")
+    out = rows[:3]
+    for r in rows[3:]:
+        first = next((i for i, ch in enumerate(r) if ch != "."), len(r))
+        if first < edge:
+            r = "." * edge + r[edge:]
+            if r[edge] not in ".PpJ":
+                r = r[:edge] + "J" + r[edge + 1:]
+        out.append(r)
+    return "\n" + "\n".join(out) + "\n"
+
+
 # --- Heroic versions of the other parts (the Silicon Valley icons, the dummy) -----------
 def heroize_torso(text):
     """Classic torso (14x16) -> heroic (16x14): drop two plain middle rows (shorter
@@ -888,3 +953,7 @@ HERO_GLASSES["big"] = ("""
 
 # Long dress skirt to the ankles (the first programmer), from the heroic hip line.
 HERO_SKIRT_LONG = "\n".join(["..PPPPPPPPPPPp.."] + [".JjjjjjjjjjjjjuJ"] * 16 + [".JJJJJJJJJJJJJJ."])
+
+
+for _name in list(HERO_TORSO):
+    HERO_TORSO[_name] = straighten_back(HERO_TORSO[_name])

@@ -13,6 +13,7 @@ var player: Player
 
 
 func before_each() -> void:
+	Enemy.said_lines.clear()
 	Juice.enabled = false
 	GameManager.reset_run()
 	world = Node2D.new()
@@ -147,3 +148,17 @@ func test_patch_heals_the_client() -> void:
 	_spawn(PATCH, player.global_position + Vector2(0, -2))
 	await wait_physics_frames(5)
 	assert_eq(player.health.current, player.stats.max_health - 1)
+
+
+func test_each_line_once_and_one_bubble_at_a_time() -> void:
+	Enemy.said_lines.clear()
+	var a: Enemy = add_child_autofree(load("res://src/actors/enemies/micromanager/micromanager.tscn").instantiate())
+	var b: Enemy = add_child_autofree(load("res://src/actors/enemies/micromanager/micromanager.tscn").instantiate())
+	await wait_physics_frames(1)
+	a.say("BUBBLE_GOT_A_MINUTE")
+	b.say("BUBBLE_WHO_EDITED")
+	assert_eq(get_tree().get_nodes_in_group(&"speech_bubbles").size(), 1, "never two bubbles at once")
+	for node in get_tree().get_nodes_in_group(&"speech_bubbles"):
+		node.free()
+	a.say("BUBBLE_GOT_A_MINUTE")
+	assert_eq(get_tree().get_nodes_in_group(&"speech_bubbles").size(), 0, "a joke is told once")

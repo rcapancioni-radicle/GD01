@@ -117,13 +117,18 @@ func blocked_ahead() -> bool:
 	return _floor_ray != null and is_on_floor() and not _floor_ray.is_colliding()
 
 
-## Shows a line above the manager, replacing the previous one.
+## Lines already said in this level (Level clears it): each joke is told once.
+static var said_lines: Dictionary[String, bool] = {}
+
+
+## Shows a line above the manager (or partner), the first time only and never over
+## another bubble. Play-tested: repeated bubbles "confuse and annoy".
 func say(key: String) -> void:
-	if key == "":
+	if key == "" or said_lines.has(key):
 		return
-	for child in get_children():
-		if child is SpeechBubble:
-			child.queue_free()
+	if not get_tree().get_nodes_in_group(&"speech_bubbles").is_empty():
+		return
+	said_lines[key] = true
 	SpeechBubble.show_line(self, tr(key), Vector2(0, -sprite_height()))
 
 
